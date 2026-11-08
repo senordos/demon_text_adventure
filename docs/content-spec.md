@@ -8,7 +8,7 @@ This is a new game built from the surviving original design, not an attempt to p
 
 **Original design promises to retain:** follow the map; navigate the city; find clues; collect objects; stay alive; numbered choices; a game that can be learned through replay.
 
-**Canonical new mechanic:** the player's sword is enchanted to perform forms when a known maxim is correctly completed. During the adventure, people may offer an opening from a proverb, idiom, local saying, or family saying. The player learns these maxims through exploration and later selects the appropriate completion in a maxim duel. This is a language-and-memory challenge, not an insult contest. The detailed rule set is in [the maxim-duel system](maxim-duel-spec.md).
+**Canonical new mechanic:** Old Customs are English, northern, local, or family sayings whose practical meaning matters in the world. The player learns them through exploration or can demonstrate pre-existing knowledge through a deterministic, spelling-free recognition challenge. Customs unlock social and practical puzzle actions; they are not insult exchanges or sword-fight responses. The sword remains available for ordinary physical adventure. The detailed rule set is in [the Old Customs, puzzles, and hints specification](old-customs-puzzle-spec.md).
 
 ## 2. Tone
 
@@ -32,18 +32,18 @@ The city is Gaalway. Its recovered street names are:
 - **Andy Street** and **Christian Street** as the upper west/east boundaries.
 - **High Street** and **Heath Lane** along the northern edge.
 
-The schematic topology in `content/world.yaml` is intentionally an initial interpretation of the hand-drawn map, rather than a claim to exact historical reconstruction. It is easy to amend once the original code is found.
+The schematic topology in `games/demon/map.json` is intentionally an initial interpretation of the hand-drawn map, rather than a claim to exact historical reconstruction. It is easy to amend once the original code is found.
 
 The canonical street graph and placement metadata live in `docs/world-graph.md`. The playable map, content data, and future navigation choices must follow that document.
 
-The narrative dependency graph lives separately in `content/story-map.yaml` and is rendered for review in `docs/story-map.md`. Add new route requirements, character contributions, maxim learning, and rewards there before implementing their screens.
+The narrative dependency graph lives separately in `docs/story-map.md`. Add new route requirements, character contributions, Old Custom teaching, puzzle hint trails, and rewards there before implementing their screens.
 
 ## 4. Story arc (first draft)
 
 | Act | Player goal | Tentative comic material |
 | --- | --- | --- |
 | I — Getting in | Find out why the gates are unattended and enter the city | A gatekeeper on an unpaid tea break; a guard who insists the sword needs a library card |
-| II — Getting wise | Assemble clues, allies, maxims, and the means to reach Puzo | Bureaucratic market traders, an overconfident harbour ferryman, a suspiciously literal street musician, and sayings that turn into sword forms |
+| II — Getting wise | Assemble clues, allies, Old Customs, and the means to reach Puzo | Bureaucratic market traders, an overconfident harbour ferryman, a suspiciously literal street musician, and sayings whose practical meaning unlocks the right action |
 | III — Getting there | Pass the villain's layered defences | Puzzles that reward attention to prior jokes and map knowledge |
 | IV — Getting out | Rescue the Princess and resolve the final bargain | The Princess has a competent escape plan, but needs one ridiculous missing component |
 
@@ -61,7 +61,7 @@ Every location file will define:
 - effects (move, add/remove item, adjust gold/health, set flag, ending);
 - an explicit response for a choice that becomes unavailable after discovery, if that is funny or useful.
 
-Where a location teaches a maxim, author the speaker or source, the opening, the completion, its Book of Questionable Wisdom note, and the later encounter(s) in which it is useful. Where a character challenges the player, author their poise, their openings, the correct completions, and both comic success and recoverable failure text.
+Where a location teaches an Old Custom, author the speaker or source, wording, practical meaning, Book of Old Customs note, and later puzzle(s) in which it is useful. Every important puzzle must also author its first failure response, normal learning route, optional knowledge shortcut, and three voluntary hints. See [the Old Customs, puzzles, and hints specification](old-customs-puzzle-spec.md).
 
 Every item needs a unique ID, display name, short description, and a purpose or deliberate red-herring label. Every non-player character needs a role, voice note, location(s), and state flags that record meaningful changes. Named characters additionally need a profile and story-anchor record in [the character bible](character-bible.md) before their first dialogue-heavy scene is authored.
 
@@ -73,7 +73,7 @@ No prose should silently modify state. No choice should dead-end the player with
 2. Create a one-screen “story card” for each location: purpose, resident, clue/item, exits, and possible joke.
 3. Draw the critical path in a route diagram before writing full prose.
 4. Write the playable scenes as data, including state variants and choices.
-5. Create maxim cards and place each learning route before its required encounter.
+5. Create Old Custom cards and place each teaching route before its required puzzle; author the optional shortcut and voluntary hint trail.
 6. Add a short original EGA-style 320×200 scene only after each scene works in text.
 7. Play through the route from a clean save, then test the wrong-but-plausible choices and every duel outcome.
 8. Mark every new invention as `new` in author notes, so recovered GW-BASIC code can be reconciled respectfully.

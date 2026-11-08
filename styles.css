@@ -111,16 +111,29 @@ dialog::backdrop { background: rgba(0, 0, 0, .8); }
 .map-header h2 { margin: 0; color: var(--red); font: 2.2rem/1 Georgia, "Times New Roman", serif; }
 .map-header button { border: 1px solid var(--line); padding: .55rem .7rem; color: var(--gold); background: transparent; font: inherit; cursor: pointer; }
 .map-header button:hover, .map-header button:focus-visible { border-color: var(--gold); color: var(--paper); outline: none; }
-.ega-map { width: 100%; aspect-ratio: 16 / 10; border: 4px solid #090c0d; background: #1d5c5b url("assets/maps/gaalway-ega-map-background.png") center / cover; image-rendering: pixelated; image-rendering: crisp-edges; box-shadow: inset 0 0 0 2px var(--gold); }
-.ega-map svg { width: 100%; height: 100%; overflow: visible; }
+.ega-map { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 4px solid #090c0d; background: #1d5c5b; image-rendering: pixelated; image-rendering: crisp-edges; box-shadow: inset 0 0 0 2px var(--gold); }
+.ega-map img { display: block; width: 100%; height: 100%; object-fit: fill; image-rendering: pixelated; image-rendering: crisp-edges; }
 .roads path { fill: none; stroke: #080b13; stroke-width: 24; stroke-linejoin: square; }
 .road-centres path { fill: none; stroke: #d7b257; stroke-width: 3; stroke-dasharray: 5 4; }
 .map-labels text, .gates text { fill: #e7dc9f; font: 700 12px ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .7px; text-anchor: middle; paint-order: stroke; stroke: #102b2d; stroke-width: 4px; stroke-linejoin: round; }
-.gates path { fill: #bd373e; stroke: #080b13; stroke-width: 4; }
+.gate-tower, .gate-wall { fill: #8d9297; stroke: #080b13; stroke-width: 3; stroke-linejoin: miter; }
+.gate-opening { fill: #171313; stroke: #080b13; stroke-width: 3; }
+.gate-door { fill: #d58b2a; stroke: #080b13; stroke-width: 2; }
+.gate-stones { fill: none; stroke: #545d62; stroke-width: 2; }
+.gate-road { fill: none; stroke: #d7b257; stroke-width: 3; stroke-dasharray: 3 2; }
 .gates text { fill: #e6b44c; font-size: 11px; }
-.player-marker rect { fill: #e6b44c; stroke: #080b13; stroke-width: 3; }
-.player-marker path { stroke: #080b13; stroke-width: 2; }
+.player-marker { position: absolute; z-index: 2; display: grid; width: 1.25rem; height: 1.25rem; place-items: center; border: 2px solid #080b13; color: #080b13; background: #e6b44c; font-weight: 900; line-height: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.player-marker[hidden] { display: none; }
 .map-caption { margin: 1rem 0 .2rem; color: #b7a98c; font-size: .75rem; line-height: 1.5; }
+.custom-book { display: grid; gap: .7rem; }
+.custom-entry { margin: 0; padding: .8rem; border: 1px solid var(--line); color: var(--paper); background: #171313; }
+.custom-entry strong { display: block; color: var(--green-bright); font-weight: 400; }
+.custom-entry span { display: block; margin-top: .35rem; color: #b7a98c; font-size: .8rem; line-height: 1.5; }
+.custom-book-empty { margin: 0; color: #b7a98c; line-height: 1.5; }
+.custom-prompt { margin: 0 0 1rem; color: var(--paper); line-height: 1.5; }
+.custom-options { display: grid; gap: .55rem; }
+.custom-options button { width: 100%; min-height: 2.75rem; padding: .55rem .7rem; border: 1px solid #315337; color: var(--green); background: #1d2a21; font: inherit; text-align: left; cursor: pointer; }
+.custom-options button:hover, .custom-options button:focus-visible { border-color: var(--green); color: var(--green-bright); outline: none; }
 
 @media (max-width: 44rem) {
   .game-shell { width: 100%; padding: 0; background: #171313; }
@@ -181,7 +194,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .8); }
   .status strong { font-size: .7rem; }
   .footer-actions { gap: .2rem; padding: .25rem .3rem .25rem 0; }
   .choice-toggle { display: block; min-width: auto; padding: 0 .55rem; font-size: .68rem; }
-  .icon-button { width: 2.6rem; min-width: 2.6rem; }
+  .icon-button { width: 2.4rem; min-width: 2.4rem; }
   .is-splash .game-screen { display: flex; }
   .is-splash .art { width: min(100%, 512px); height: auto; }
 }

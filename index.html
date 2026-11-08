@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171313" />
-    <title>Demon: The Ultimate Text Adventure</title>
+    <title>Page Adventure</title>
     <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <main class="game-shell">
-      <header class="masthead">
-        <p class="eyebrow">CTS SOFTWARE PRESENTS</p>
-        <h1>DEMON</h1>
-        <p class="subtitle">THE ULTIMATE TEXT ADVENTURE</p>
-        <p class="byline">A game by Christian Timms and Andrew Davies</p>
+      <header class="masthead" aria-label="Game title">
+        <p id="splash-eyebrow" class="eyebrow"></p>
+        <h1 id="splash-title"></h1>
+        <p id="splash-subtitle" class="subtitle"></p>
+        <p id="splash-byline" class="byline"></p>
       </header>
 
       <section class="game-screen" aria-live="polite" aria-atomic="true">
@@ -28,16 +28,19 @@
 
       <footer class="game-footer">
         <aside class="status" aria-label="Current adventure status">
-          <div><span>GOLD</span><strong id="gold">100</strong></div>
-          <div><span>HEALTH</span><strong id="health">♥ ♥ ♥</strong></div>
-          <div class="inventory"><span>IN YOUR HANDS</span><strong id="inventory">Sword</strong></div>
+          <div><span id="gold-label">GOLD</span><strong id="gold">0</strong></div>
+          <div><span id="health-label">HEALTH</span><strong id="health"></strong></div>
+          <div class="inventory"><span id="inventory-label">CARRYING</span><strong id="inventory"></strong></div>
         </aside>
         <div class="footer-actions">
           <button id="choice-toggle" class="choice-toggle" type="button" aria-controls="choices" aria-expanded="false">Choices</button>
-          <button id="restart" class="icon-button" type="button" aria-label="Start again" title="Start again">
+          <button id="book-button" class="icon-button" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5c3.2-1.1 5.7-.5 8 1.6 2.3-2.1 4.8-2.7 8-1.6v15c-3.1-1.1-5.7-.5-8 1.6-2.3-2.1-4.9-2.7-8-1.6v-15zm8 1.6v15" /></svg>
+          </button>
+          <button id="restart" class="icon-button" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V3l-2.2 2.2A8 8 0 1 0 20 12h-2.5a5.5 5.5 0 1 1-2.45-4.58L12 10h7z" /></svg>
           </button>
-          <button id="map-button" class="icon-button" type="button" aria-haspopup="dialog" aria-label="View street map" title="View street map">
+          <button id="map-button" class="icon-button" type="button" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 5-2 8 3 5-2v15l-5 2-8-3-5 2V5zm5-2v15m8-12v15" /><path d="M8 7c2 1 4 1.8 8 1" /></svg>
           </button>
         </div>
@@ -47,44 +50,36 @@
     <dialog id="map-dialog" aria-labelledby="map-title">
       <div class="map-header">
         <div>
-          <p class="eyebrow">GAALWAY NAVIGATION AUTHORITY</p>
-          <h2 id="map-title">Street map</h2>
+          <p id="map-eyebrow" class="eyebrow"></p>
+          <h2 id="map-title"></h2>
         </div>
-        <button id="close-map" type="button" aria-label="Close street map">Close ×</button>
+        <button id="close-map" type="button"></button>
       </div>
-      <div class="ega-map" role="img" aria-label="Digitised street map of Gaalway, showing City Gates, High Street, Heath Lane, Low Street, Harbour Street, Wigan Street, Market Street, West Street, East Street, Andy Street, Christian Street, Acton Avenue, and Manchester Road.">
-        <svg viewBox="0 0 640 400" aria-hidden="true">
-          <g class="roads">
-            <path d="M82 44H558 M82 180H558 M82 340H558 M82 44V340 M300 44V340 M340 44V340 M558 44V340" />
-          </g>
-          <g class="road-centres">
-            <path d="M82 44H558 M82 180H558 M82 340H558 M82 44V340 M300 44V340 M340 44V340 M558 44V340" />
-          </g>
-          <g class="map-labels">
-            <text x="190" y="33">HIGH STREET</text>
-            <text x="446" y="33">HEATH LANE</text>
-            <text x="190" y="167">WEST STREET</text>
-            <text x="449" y="167">EAST STREET</text>
-            <text x="189" y="365">LOW STREET</text>
-            <text x="452" y="365">HARBOUR STREET</text>
-            <text class="vertical" x="68" y="112" transform="rotate(-90 68 112)">ANDY STREET</text>
-            <text class="vertical" x="286" y="112" transform="rotate(-90 286 112)">WIGAN STREET</text>
-            <text class="vertical" x="544" y="112" transform="rotate(-90 544 112)">CHRISTIAN STREET</text>
-            <text class="vertical" x="68" y="260" transform="rotate(-90 68 260)">ACTON AVENUE</text>
-            <text class="vertical" x="286" y="260" transform="rotate(-90 286 260)">MARKET STREET</text>
-            <text class="vertical" x="544" y="260" transform="rotate(-90 544 260)">MANCHESTER ROAD</text>
-          </g>
-          <g class="gates">
-            <path d="M292 378V346H348V378 M307 378V356 M333 378V356" />
-            <text x="320" y="397">GATES</text>
-          </g>
-          <g class="player-marker" aria-label="Current starting point">
-            <rect x="312" y="326" width="16" height="16" />
-            <path d="M316 334H324 M320 330V338" />
-          </g>
-        </svg>
+      <div id="map-visual" class="ega-map" role="img">
+        <img id="map-art" alt="" />
+        <span id="player-marker" class="player-marker" aria-hidden="true">+</span>
       </div>
-      <p class="map-caption">Digitised from the original city map. The gold marker shows your starting point; it will follow your journey as the world grows.</p>
+    </dialog>
+    <dialog id="book-dialog" aria-labelledby="book-title">
+      <div class="map-header">
+        <div>
+          <p id="book-eyebrow" class="eyebrow"></p>
+          <h2 id="book-title"></h2>
+        </div>
+        <button id="close-book" type="button"></button>
+      </div>
+      <div id="custom-book" class="custom-book"></div>
+    </dialog>
+    <dialog id="custom-dialog" aria-labelledby="custom-title">
+      <div class="map-header">
+        <div>
+          <p id="custom-eyebrow" class="eyebrow"></p>
+          <h2 id="custom-title"></h2>
+        </div>
+        <button id="close-custom" type="button"></button>
+      </div>
+      <p id="custom-prompt" class="custom-prompt"></p>
+      <div id="custom-options" class="custom-options"></div>
     </dialog>
     <script src="game.js"></script>
   </body>

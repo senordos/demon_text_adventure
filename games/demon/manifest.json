@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "id": "demon",
+  "engine": { "id": "page-adventure", "minimumVersion": 1 },
+  "content": { "game": "game.json", "world": "map.json" },
+  "assets": {
+    "root": "assets",
+    "required": [
+      "assets/scenes/title-splash.png",
+      "assets/scenes/city-gates.png",
+      "assets/scenes/low-street.png",
+      "assets/scenes/market-street.png",
+      "assets/scenes/harbour-street.png",
+      "assets/scenes/locked-road.png",
+      "assets/scenes/senor-dos-garage.png",
+      "assets/maps/gaalway-map.svg"
+    ]
+  },
+  "start": {
+    "splashPage": "splash",
+    "introductionPage": "introduction",
+    "restartPage": "splash",
+    "resumeDestination": "playerStart"
+  },
+  "save": { "key": "demon-page-engine-v4" },
+  "presentation": {
+    "documentTitle": "Demon: The Ultimate Text Adventure",
+    "splash": {
+      "eyebrow": "CTS SOFTWARE PRESENTS",
+      "title": "DEMON",
+      "subtitle": "THE ULTIMATE TEXT ADVENTURE",
+      "byline": "A game by Christian Timms and Andrew Davies"
+    },
+    "labels": {
+      "gold": "GOLD",
+      "health": "HEALTH",
+      "inventory": "IN YOUR HANDS",
+      "choices": "Choices",
+      "readStory": "Read story",
+      "mapTitle": "Street map",
+      "mapEyebrow": "GAALWAY NAVIGATION AUTHORITY",
+      "bookTitle": "Book of Old Customs",
+      "bookEyebrow": "A SMALL BOOK WITH LARGE OPINIONS",
+      "bookEmpty": "You have not yet recorded any Old Customs. People, signs, and successful shortcuts may teach you one.",
+      "customTitle": "Old Custom",
+      "customEyebrow": "TRY A CUSTOM YOU KNOW",
+      "close": "Close ×",
+      "restart": "Start again"
+    },
+    "map": {
+      "image": "assets/maps/gaalway-map.svg",
+      "alt": "Street map of Gaalway.",
+      "markerLabel": "Current location"
+    }
+  }
+}

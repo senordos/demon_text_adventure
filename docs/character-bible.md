@@ -14,7 +14,7 @@ The supplied original photographs and character-reference images are private wor
 
 Each named character supplies one or more **story anchors**: a capability, clue, object, authority, relationship, or maxim that makes a later part of the adventure possible. Scenes remain baked game content, but scene authors refer back to this document rather than recreating a person's personality each time.
 
-The eventual data model will contain a generic `characters` catalogue and let a screen list its present cast by stable character ID. The engine does not need to know who Claire or Christian is; it only loads character data, checks availability rules, and renders the scene content written for the current state.
+Character profiles do not need to become runtime data until gameplay needs a reusable character rule. The engine does not need to know who Claire or Christian is; package scenes contain the required text, requirements, and effects.
 
 ## Profile template
 
@@ -97,5 +97,5 @@ This is intentionally not a finished plot. It establishes that each named charac
 2. Complete a profile before writing that character's first dialogue-heavy scene.
 3. Give each named character a first scene, a useful scene, and a changed-or-return scene where appropriate.
 4. Connect each maxim to a discoverable speaker, place, or document before requiring it.
-5. Add scene-specific text and choices to `content/demon.json` only after the profile and route dependency are clear.
+5. Add scene-specific text and choices to `games/demon/game.json` only after the profile and route dependency are clear.
 6. Keep a character's public name, visual depiction, and personal references under review before publication.

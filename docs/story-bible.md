@@ -8,20 +8,21 @@ The story bible is an authoring artifact, not game code. It should remain clear 
 
 ## Canonical premise
 
-The Princess of Gaalway has been kidnapped by Mario Puzo. The King gives the player one hundred gold pieces and a sword, then sends them into Gaalway to rescue her. The sword's fuller purpose is gradually revealed: it is enchanted to respond to correctly completed maxims.
+The Princess of Gaalway has been kidnapped by Mario Puzo. The King gives the player one hundred gold pieces and a sword, then sends them into Gaalway to rescue her. The sword is a useful comic adventure item; Old Customs are cultural knowledge used for practical and social obstacles, not sword-duel replies.
 
 ## Current playable chapter
 
-The existing prototype is a deliberately small first chapter, not the complete plot:
+The current package has a playable route through the rescue sequence:
 
 1. The player leaves the City Gates and may explore Low Street, Market Street, or Harbour Street.
-2. Market Street supplies a brass key blank and the Gatekeeper's clue towards East Street and Christian Street.
-3. On East Street, the brass key safely chocks a runaway delivery cart; its driver rewards the player with a rubbing of the lock pattern.
-4. Christian at Señor Dos' Garage uses the brass key blank and rubbing to cut the specific Heath Lane key.
-5. The Heath Lane gate visibly remains a blocked opportunity until the newly cut key is held.
-6. Heath Lane is the current chapter goal while the larger rescue remains unresolved.
+2. Market Street supplies the Gatekeeper's advice, a brass key blank, and the route to Wigan Street.
+3. Claire's missing legal file can be recovered from Harbour Street. Returning it earns legal authorisation for the brass exchange.
+4. On East Street, applying `many hands make light work` to a runaway delivery cart earns a rubbing of the lock pattern.
+5. Christian at Señor Dos' Garage uses the brass key blank and rubbing to cut the specific Heath Lane key.
+6. The Heath Lane gate visibly remains a blocked opportunity until the newly cut key is held.
+7. 10 Heath Lane contains the rescue sequence; `a trouble shared is a trouble halved` is the intended final solution.
 
-The current graph is in [the story map](story-map.md). The Gatekeeper's advice is useful direction, but the only presently enforced checkpoint is the brass key.
+The current narrative reference is [the story map](story-map.md). The physical navigation graph is `games/demon/map.json`, not this document.
 
 ## Future story structure
 
@@ -36,7 +37,7 @@ Find the route to the Princess
   → reach the final defence and rescue the Princess
 ```
 
-Claire is a draft story anchor, not yet part of the playable slice. She will make a legal restriction intelligible and may provide formal authority once the player supplies the right evidence. Christian is now the first implemented named-character anchor: he resolves the Heath Lane key problem only after the player brings the brass key blank and lock-pattern rubbing. The player still assembles the solution; no character should solve the game on their behalf.
+Claire and Christian are implemented story anchors. Claire makes legal authority available after the player recovers her file; Christian resolves the mechanical key problem only after the player brings the brass key blank and lock-pattern rubbing. The player still assembles the solution; no character should solve the game on their behalf.
 
 ## Backbone rules
 
@@ -46,12 +47,12 @@ Claire is a draft story anchor, not yet part of the playable slice. She will mak
 - Optional branches can grant shortcuts, comic scenes, alternate solutions, or richer character context, but must rejoin the main route cleanly.
 - A wrong choice may cost health, time, dignity, or position, but must lead to a recoverable state or an explicit comic failure/restart.
 - Character contributions are bounded: advice, authority, object, service, maxim, or witness information. This preserves the player's role as problem solver.
-- The maxim-duel system must reward prior learning rather than general-knowledge guessing. See [the maxim-duel specification](maxim-duel-spec.md).
+- Old Customs should reward prior learning rather than general-knowledge guessing. See [the Old Customs puzzle specification](old-customs-puzzle-spec.md).
 
 ## Authoring sequence
 
-1. Add or revise a node and its edges in `content/story-map.yaml`.
-2. Regenerate `docs/story-map.md` and inspect the Mermaid view for missing routes or circular dependencies.
+1. Add or revise a node and its edges in `docs/story-map.md` or the adventure design book.
+2. Inspect the Mermaid view for missing routes or circular dependencies, then verify physical travel separately in `games/demon/map.json`.
 3. Record the story reason, character anchor, and any maxim/item dependency here and in the character bible.
-4. Implement or revise the corresponding screens in `content/demon.json`.
+4. Implement or revise the corresponding screens in `games/demon/game.json`.
 5. Play the route from a clean save and test at least one wrong-but-plausible route.

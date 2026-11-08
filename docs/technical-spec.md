@@ -2,7 +2,7 @@
 
 ## 1. Product decision
 
-**Demon will be an installable, offline-capable static web game (a Progressive Web App).** It opens in a browser, can be installed to a phone or desktop home screen, and has no server, account, database, or ongoing hosting cost beyond static-file hosting.
+**The Page Adventure engine will run installable, offline-capable static web games (a Progressive Web App).** Demon is its first package. It opens in a browser, can be installed to a phone or desktop home screen, and has no server, account, database, or ongoing hosting cost beyond static-file hosting.
 
 After a player's first successful visit, all game code, fonts, 320×200 scene art, and content will be cached locally. Starting or continuing a game must therefore work with the device completely offline.
 
@@ -31,55 +31,58 @@ The deliberate non-framework choice keeps the game close to its GW-BASIC roots: 
 - Preserve the original palette principle: situation/location in red, choices in green, with accessible contrast and no colour-only meaning.
 - Support restart, undo last decision (where technically safe), save/continue, and an optional “start fresh” mode.
 - Be deterministic by default: the same choices from the same state yield the same result. Any later randomness must be declared in content and seeded for replayability.
-- Support data-driven maxim duels: a character presents a maxim opening, the player selects a learned completion, and the sword applies the corresponding form. Correct completions reduce opponent poise; incorrect completions create comic, recoverable health or story consequences. This must be a learned language puzzle, never an insult-exchange system.
+- Support data-driven **Old Customs**: learnable English, northern, local, or family sayings whose practical meaning unlocks a social or physical puzzle action. They are not insult exchanges or sword-fight responses. Players may discover a custom in the game or demonstrate that they already know it through a deterministic, spelling-free recognition challenge.
+- Support data-driven attemptable puzzles with voluntary staged hints. A first unsuccessful attempt records progress but offers no hint; later visits may offer a player-chosen sequence of authored hints. The runtime must remain deterministic and must not punish a player for requesting help.
 - Keep gated actions visible when their conditions are unmet. A content-owned `blockedHint` gives the player an in-world clue without revealing the hidden machine requirement; the disabled action cannot be selected.
 - Use responsive layout, readable font sizing, reduced-motion support, screen-reader labels, and keyboard focus.
-- Use a dedicated splash screen for the title, original-style creator credit, and one named title image only—no story text, choices, status, or footer controls. Gameplay screens must not repeat the large title masthead. The splash is shown on every page load and restart for **3 seconds**, then automatically opens the introduction screen. Its duration is a named, easily editable configuration value in the client code. The current replaceable title image is `assets/scenes/title-splash.png`.
+- Use a dedicated splash screen for the title, original-style creator credit, and one named title image only—no story text, choices, status, or footer controls. Gameplay screens must not repeat the large title masthead. The splash is shown on every page load and restart for **3 seconds**, then automatically opens the introduction screen. Its duration and title image are package configuration; Demon currently uses `games/demon/assets/scenes/title-splash.png`.
 - The introduction screen contains the opening premise and exactly one **Continue the adventure** choice. It then starts a new game at City Gates or resumes the saved game when one exists.
-- The status strip and footer controls are one compact persistent row anchored to the bottom of the game viewport. It shows gold, health, and held inventory, followed by square restart and street-map icon buttons. It must stay visible and must never drift below the active screen. Do not display a redundant input hint.
+- The status strip and footer controls are one compact persistent row anchored to the bottom of the game viewport. It shows gold, health, and held inventory, followed by compact choices, Book of Old Customs, restart, and street-map controls. It must stay visible and must never drift below the active screen. Do not display a redundant input hint.
 - The game occupies one locked, non-scrollable viewport. There must be no document-level vertical scrolling; scenes must be authored and laid out to fit.
 - On a typical laptop viewport (minimum target: 1280×720), keep an active gameplay screen—including scene art, narrative, choices, status, and controls—within one viewport. Use a two-column composition: 320×200 scene art on the left, description on the right, choices beneath the description, and the compact status/footer controls below.
 - On modern-phone portrait screens, use **iPhone 14 Pro portrait (393×852 CSS pixels)** as the baseline. The scene art is a full-width, un-cropped 16:10 visual header anchored to the top, with no separate gameplay masthead. The location and narrative always remain in a distinct panel beneath the image. The bottom of that panel shows a preview of the first available choice, suffixed **(+ more)** when further choices exist; this preview opens the full choice drawer but does not take the displayed action. The full list slides up from above the footer over the lower story panel, while the image and story remain in place behind it. The footer becomes **Read story** while open and is the control for closing the drawer. Keep real choices at least 44 CSS pixels high for comfortable touch input. The anchored status/footer remains visible at the bottom.
 - Fixed-screen content budget: a normal mobile gameplay scene should use no more than two short narrative paragraphs and four choices. A scene requiring more should be split into a follow-on scene or use a short deliberate “continue” choice; it must not introduce scrolling or clip essential controls. Narrative is intentionally replaced, never partly obscured, while the choice drawer is open.
-- The live scene files in `assets/scenes/` are strict 16-colour EGA PNGs at 320×200. Their original full-colour source versions are retained unchanged in `assets/scenes/original-colour/` for comparison or future reworking. Palette conversion uses the standard EGA sixteen colours with no dithering, so all scene pixels remain crisp and legible.
+- Demon’s live scene files in `games/demon/assets/scenes/` are strict 16-colour EGA PNGs at 320×200. Palette conversion uses the standard EGA sixteen colours with no dithering, so all scene pixels remain crisp and legible.
 
 ## 4. Engine model
 
 The engine is a finite state machine driven by content.
 
 ```text
-Game state = location + flags + inventory + gold + health + known maxims + history
-screen = location/state rules + narrative + scene art + available choices
-choice = visibility rules + effects + destination/outcome
+Game state = current page + flags + inventory + gold + health + known customs + puzzle attempts + hints seen + history
+page = stable story location/beat + ordered state-selected variants
+variant = art + narrative + available choices for the matching state
+choice = visibility rules + requirements + effects + destination/outcome
 ```
 
 At every turn the engine will:
 
-1. Select the applicable scene variant for the current location and state.
+1. Select the applicable page variant for the current page and state.
 2. Render its text, scene art, status, and choices.
 3. Reject unavailable input safely and explain why.
 4. Apply the selected choice's effects atomically.
 5. Persist the resulting state locally.
 
-Content owns story text, choices, requirements, effects, characters, items, endings, and scene-art references. The engine owns only generic rules, rendering, input, persistence, and validation. This separation means story changes do not require engine changes. The first implementation is `content/demon.json`; see `docs/content-format.md` for the author-facing schema. Named-character creative continuity is held in `docs/character-bible.md`; the future data catalogue will use stable character IDs so scenes can refer to profiles without duplicating them.
+Each game package owns story text, pages, variants, choices, requirements, effects, items, endings, map graph, scene-art references, title, credits, save namespace, and interface wording. The engine owns only generic rules, rendering, input, persistence, and validation. Most gates are requirements on choices rather than page entry, so a player can reach a place, see the problem, attempt it, and receive clues before returning with a solution. Story changes do not require engine changes. See `docs/engine-package-spec.md` and `docs/content-format.md`. Character creative continuity remains authoring material in `docs/character-bible.md` until gameplay needs a runtime field.
 
-The maxim-duel extension follows the same separation. The engine will understand a generic learned-maxim record and generic numeric meters such as player health and opponent poise; content will define all openings, completions, characters, outcomes, and sword forms. See `docs/maxim-duel-spec.md`.
+The Old Customs and puzzle extension follows the same separation. The engine will understand generic custom records, learned-custom requirements, puzzle attempts, and staged hints; content will define all sayings, accepted completions, characters, clues, outcomes, and routes. See `docs/old-customs-puzzle-spec.md`.
 
-## 5. Repository shape when implementation begins
+## 5. Current repository shape
 
 ```text
-content/             Author-written story source and scene-art references
-  world.yaml          World topology and initial state
-  story-map.yaml      Design-time narrative nodes, routes, gates, and rewards
-  locations/          One file per location
-  items.yaml
-  characters.yaml
-docs/                Decisions, specs, source inventory, writing notes
-  story-map.md        Generated Mermaid view of the narrative graph
-  story-bible.md      Lore and plot backbone
-src/                 Generic game engine and browser UI
-tests/               Engine and content-route tests
-public/              Manifest, icons, and other static release assets
+content/
+  packages.json       Package registry and default selection
+games/
+  <package>/
+    manifest.json     Identity, start sequence, labels, save key, asset list
+    game.json          Pages, state, choices, effects, items, knowledge, puzzles
+    map.json           World topology, locks, entry pages, marker positions
+    assets/            Package-owned art
+docs/                Engine specs and authoring material (not runtime)
+scripts/             Standalone package validation checks
+game.js              Generic game engine and browser UI logic
+index.html           Generic browser shell
+styles.css           Generic responsive EGA presentation
 original_assets/     Untouched photographs of the original material
 ```
 

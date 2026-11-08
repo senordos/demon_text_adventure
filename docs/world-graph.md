@@ -1,6 +1,6 @@
 # Gaalway street graph
 
-This is the canonical, editable interpretation of the original hand-drawn city map. It is deliberately separate from the archival photograph: if recovered GW-BASIC code proves a connection wrong, update this document and `content/world.yaml` together.
+`games/demon/map.json` is the canonical, runtime interpretation of the original hand-drawn city map. The game loads it through the Demon package and validates that every street connection is reciprocal. This document is a readable companion only; edit the package JSON map file when correcting a connection.
 
 ```mermaid
 flowchart TB
@@ -15,17 +15,13 @@ flowchart TB
   WEST --- AA[Acton Avenue]
   WEST --- MS[Market Street]
   EAST --- MS
+  WS --- MS
   EAST --- MR[Manchester Road]
-  LOW --- WEST
-  LOW --- EAST
   AA --- LOW[Low Street]
-  MS --- LOW
-  EAST --- HAR[Harbour Street]
-  MS --- HAR[Harbour Street]
-  MR --- HAR
   LOW --- GATES[City Gates]
-  HAR --- GATES
   MS --- GATES
+  HAR[Harbour Street] --- GATES
+  MR --- HAR
 ```
 
 ## Street placement
@@ -48,10 +44,11 @@ flowchart TB
 
 ## Route examples
 
-- Low Street → West Street → Acton Avenue
-- Low Street → East Street → Harbour Street
-- Low Street → East Street → Market Street
+- City Gates → Low Street
+- City Gates → Market Street
+- City Gates → Harbour Street
+- Low Street → Acton Avenue
 - High Street → Wigan Street → East Street
 - City Gates → Market Street → Harbour Street
 
-The first three routes are retained as explicit navigation checks when the full game engine is implemented.
+These are explicit navigation checks in the live map graph.

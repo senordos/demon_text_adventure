@@ -1,0 +1,542 @@
+{
+  "meta": {
+    "id": "demon",
+    "splashDurationMs": 3000
+  },
+  "playerStart": {
+    "page": "city-gates",
+    "gold": 100,
+    "health": 3,
+    "inventory": ["sword"],
+    "knownCustoms": [],
+    "flags": {},
+    "puzzles": {}
+  },
+  "items": {
+    "sword": { "name": "Sword", "description": "An old enchanted sword. It is excellent at looking decisive near a difficult door." },
+    "lost-legal-file": { "name": "Claire's legal file", "description": "A damp but determined collection of papers recovered from a harbour culvert." },
+    "legal-authorisation": { "name": "Legal authorisation", "description": "A properly stamped note proving that your brass transaction is, at least briefly, respectable." },
+    "brass-key-blank": { "name": "Brass key blank", "description": "A small brass key with potential but not enough teeth." },
+    "lock-pattern-rubbing": { "name": "Lock-pattern rubbing", "description": "A charcoal rubbing of unusually fussy lock teeth." },
+    "heath-lane-key": { "name": "Heath Lane key", "description": "A properly cut key made at Señor Dos' Garage. It looks smugly specific." }
+  },
+  "customs": {
+    "shy-bairns-get-nowt": {
+      "phrase": "Shy bairns get nowt.",
+      "opening": "Shy bairns...",
+      "completion": "get nowt.",
+      "meaning": "Ask plainly for the help or information you need."
+    },
+    "you-dont-get-owt-for-nowt": {
+      "phrase": "You don't get owt for nowt.",
+      "opening": "You don't get...",
+      "completion": "owt for nowt.",
+      "meaning": "A favour needs a fair return; look for a useful exchange."
+    },
+    "where-theres-muck-theres-brass": {
+      "phrase": "Where there's muck, there's brass.",
+      "opening": "Where there's muck...",
+      "completion": "there's brass.",
+      "meaning": "Valuable things may be found through unglamorous work or in an overlooked dirty place."
+    },
+    "many-hands-make-light-work": {
+      "phrase": "Many hands make light work.",
+      "opening": "Many hands...",
+      "completion": "make light work.",
+      "meaning": "Offer practical help when a task is too large for one person."
+    },
+    "a-trouble-shared-is-a-trouble-halved": {
+      "phrase": "A trouble shared is a trouble halved.",
+      "opening": "A trouble shared...",
+      "completion": "is a trouble halved.",
+      "meaning": "Divide a large problem into practical roles and ask trusted people to help."
+    }
+  },
+  "puzzles": {
+    "east-street-cart": {
+      "hints": [
+        "The cart driver does not need another opinion. They need another pair of hands.",
+        "A porter in the market has some practical wisdom about large jobs.",
+        "The relevant Old Custom begins: “Many hands…”"
+      ]
+    },
+    "heath-lane-lock": {
+      "hints": [
+        "The lock is not merely locked. It is waiting for one person to attempt everything.",
+        "Someone on Christian Street makes a living from things with teeth.",
+        "The East Street cart carries a rubbing of the pattern Christian needs."
+      ]
+    },
+    "ten-heath-lane-door": {
+      "hints": [
+        "The house is arranged to defeat one lone rescuer.",
+        "Think about the people who now owe you a favour.",
+        "This is a trouble best shared."
+      ]
+    }
+  },
+  "pages": {
+    "splash": {
+      "location": "",
+      "autoAdvance": "introduction",
+      "variants": [{
+        "art": { "src": "assets/scenes/title-splash.png", "alt": "The open City Gates of Gaalway at dusk." },
+        "text": [],
+        "choices": []
+      }]
+    },
+    "introduction": {
+      "location": "The King's request",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "The open City Gates of Gaalway at dusk." },
+        "text": [
+          "The Princess of Gaalway has been kidnapped by the evil Mario Puzo. The King has selected you for the rescue because you were the only person near the palace who owned a sword.",
+          "It is a perfectly adequate reason to begin an adventure."
+        ],
+        "choices": [{ "label": "Continue the adventure", "destination": "@resume" }]
+      }]
+    },
+    "city-gates": {
+      "location": "City Gates",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "The open City Gates of Gaalway at dusk." },
+        "text": [
+          "You are standing at the City Gates of Gaalway. The King has given you 100 gold pieces and a sword to rescue his daughter from Mario Puzo at 10 Heath Lane.",
+          "The gate is open, which is a surprisingly generous definition of security. Market Street is north."
+        ],
+        "choices": [
+          { "label": "Go up Market Street", "destination": "market-street" },
+          { "label": "Get so confused that you walk into the gate", "destination": "gate-failure" }
+        ]
+      }]
+    },
+    "low-street": {
+      "location": "Low Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/low-street.png", "alt": "Low Street near the City Gates of Gaalway." },
+        "text": [
+          "Low Street runs along the southern edge of Gaalway, where carts, puddles, and confident pigeons all have right of way.",
+          "Several streets lead away from here. None of them has volunteered to be sensible."
+        ],
+        "choices": []
+      }]
+    },
+    "west-street": {
+      "location": "West Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/low-street.png", "alt": "The crossroads on West Street in Gaalway." },
+        "text": [
+          "West Street is broad enough for two carts to pass, provided neither is carrying onions or a personal grievance.",
+          "The crossroads offers several perfectly respectable opportunities to get lost."
+        ],
+        "choices": []
+      }]
+    },
+    "high-street": {
+      "location": "High Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "High Street beneath the northern walls of Gaalway." },
+        "text": [
+          "High Street runs beneath the northern walls, where the stones look down on everyone with ancient disapproval.",
+          "Andy Street and Wigan Street meet here."
+        ],
+        "choices": []
+      }]
+    },
+    "andy-street": {
+      "location": "Andy Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "Andy Street beside the old walls of Gaalway." },
+        "text": [
+          "Andy Street hugs the old wall, which has endured invasions, weather, and several poorly judged notices.",
+          "It leads back towards High Street or down to West Street."
+        ],
+        "choices": []
+      }]
+    },
+    "acton-avenue": {
+      "location": "Acton Avenue",
+      "variants": [{
+        "art": { "src": "assets/scenes/low-street.png", "alt": "Acton Avenue at the western edge of Gaalway." },
+        "text": [
+          "Acton Avenue is a quieter road where even the cobbles seem to be having a lie-down.",
+          "The route returns towards West Street or Low Street."
+        ],
+        "choices": []
+      }]
+    },
+    "manchester-road": {
+      "location": "Manchester Road",
+      "variants": [{
+        "art": { "src": "assets/scenes/harbour-street.png", "alt": "Manchester Road at the eastern edge of Gaalway." },
+        "text": [
+          "Manchester Road points eastwards with the confidence of a road that expects you to bring a packed lunch.",
+          "From here, you can return to East Street or Harbour Street."
+        ],
+        "choices": []
+      }]
+    },
+    "market-street": {
+      "location": "Market Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "The busy Market Street of Gaalway." },
+        "text": [
+          "Market Street is busy with traders selling turnips, maps of other streets, and one very determined umbrella.",
+          "A brass merchant watches a tray of key blanks. The Gatekeeper wears a helmet, a teapot, and the expression of a man interrupted during both lunch and philosophy."
+        ],
+        "choices": [
+          { "label": "Ask the Gatekeeper for advice", "destination": "market-gatekeeper" },
+          { "label": "Ask the brass merchant about a key blank", "destination": "market-merchant" },
+          { "label": "Go to the Wigan Street council counter", "destination": "wigan-counter", "requires": { "customs": ["shy-bairns-get-nowt"] }, "blockedHint": "The council counter looks unlikely to help unless you know how to ask." },
+          { "label": "Trade Claire's authorisation for a brass key blank", "destination": "market-porter", "requires": { "items": ["legal-authorisation"] }, "blockedHint": "The merchant needs something fair in exchange." , "effects": [{ "type": "remove-item", "item": "legal-authorisation" }, { "type": "add-item", "item": "brass-key-blank" }] },
+          { "label": "Return to City Gates", "destination": "city-gates" }
+        ]
+      }]
+    },
+    "market-gatekeeper": {
+      "location": "Market Street",
+      "onEnter": [{ "type": "learn-custom", "custom": "shy-bairns-get-nowt" }],
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "The Market Street gatekeeper with a helmet and teapot." },
+        "text": [
+          "The Gatekeeper stares at you until it becomes clear that he is waiting to be asked a proper question.",
+          "‘Shy bairns get nowt,’ he says at last. ‘Try the council counter on Wigan Street. Claire has a head for rules and a low tolerance for nonsense.’"
+        ],
+        "choices": [{ "label": "Return to the market", "destination": "market-street" }]
+      }]
+    },
+    "market-merchant": {
+      "location": "Market Street",
+      "onEnter": [{ "type": "learn-custom", "custom": "you-dont-get-owt-for-nowt" }],
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "The brass merchant at Market Street." },
+        "text": [
+          "The brass merchant taps a key blank. ‘Useful little thing. But you don't get owt for nowt.’",
+          "He explains that a proper legal authorisation would make this a fair exchange, or at least a confusing one."
+        ],
+        "choices": [{ "label": "Return to the market", "destination": "market-street" }]
+      }]
+    },
+    "wigan-counter": {
+      "location": "Wigan Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "A municipal counter on Wigan Street." },
+        "text": [
+          "A council clerk sits behind a counter fortified with folders. They have clearly mastered the art of not volunteering information.",
+          "You remember the Gatekeeper's advice."
+        ],
+        "choices": [
+          { "label": "Ask plainly to see Claire", "destination": "claire-chambers", "requires": { "customs": ["shy-bairns-get-nowt"] }, "blockedHint": "The clerk seems unlikely to respond to vague hovering." },
+          { "label": "Return to the market", "destination": "market-street" }
+        ]
+      }]
+    },
+    "claire-chambers": {
+      "location": "Claire's chambers",
+      "worldLocation": "wigan-street",
+      "variants": [
+        {
+          "when": { "flags": [{ "flag": "claire-goodwill" }] },
+          "art": { "src": "assets/scenes/market-street.png", "alt": "Claire's orderly chambers after the return of her file." },
+          "text": [
+            "Claire has filed her recovered papers with the air of someone restoring civilisation one document at a time.",
+            "She gives you a legal authorisation for the brass merchant and says, ‘At 10 Heath Lane, do not attempt the whole rescue alone. A trouble shared is a trouble halved.’"
+          ],
+          "choices": [{ "label": "Return to the market", "destination": "market-street" }]
+        },
+        {
+          "when": { "items": ["lost-legal-file"] },
+          "art": { "src": "assets/scenes/market-street.png", "alt": "Claire receiving a recovered legal file." },
+          "text": [
+            "Claire recognises her file despite the culvert aroma. ‘You found it. That is either very kind or very alarming.’",
+            "She is now prepared to help with Puzo's legal nonsense."
+          ],
+          "choices": [{
+            "label": "Return Claire's file",
+            "destination": "claire-chambers",
+            "effects": [
+              { "type": "remove-item", "item": "lost-legal-file" },
+              { "type": "add-item", "item": "legal-authorisation" },
+              { "type": "set-flag", "flag": "claire-goodwill", "value": true },
+              { "type": "learn-custom", "custom": "a-trouble-shared-is-a-trouble-halved" }
+            ]
+          }]
+        },
+        {
+          "art": { "src": "assets/scenes/market-street.png", "alt": "Claire's chambers on Wigan Street." },
+          "text": [
+            "Claire listens to the rescue plan, then looks at a vacant space on her desk.",
+            "‘My file went missing near Harbour Street. Help me recover it, and I will help you with Puzo's paperwork.’"
+          ],
+          "choices": [
+            { "label": "Offer to recover Claire's missing file", "destination": "harbour-street", "requires": { "customs": ["you-dont-get-owt-for-nowt"] }, "blockedHint": "Claire expects a fair exchange, not a heroic speech." },
+            { "label": "Return to the market", "destination": "market-street" }
+          ]
+        }
+      ]
+    },
+    "harbour-street": {
+      "location": "Harbour Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/harbour-street.png", "alt": "Gaalway's harbour street, with a boat and tall masts." },
+        "text": [
+          "The harbour smells of salt, rope, and an argument about haddock. A cleaner points at a filthy culvert with a professional lack of enthusiasm.",
+          "‘Things go missing down there,’ she says. ‘Some of them even become valuable.’"
+        ],
+        "choices": [
+          { "label": "Listen to the cleaner's advice", "destination": "harbour-advice" },
+          { "label": "Try an Old Custom you know", "type": "custom-challenge", "custom": "where-theres-muck-theres-brass", "prompt": "Complete the Old Custom: “Where there's muck…”", "options": ["there's brass.", "there's a queue.", "there's a fish supper.", "there's a complaint form."], "destination": "harbour-file-found", "effects": [{ "type": "add-item", "item": "lost-legal-file" }] },
+          { "label": "Return to Claire's chambers", "destination": "claire-chambers" }
+        ]
+      }]
+    },
+    "harbour-advice": {
+      "location": "Harbour Street",
+      "onEnter": [{ "type": "learn-custom", "custom": "where-theres-muck-theres-brass" }],
+      "variants": [{
+        "art": { "src": "assets/scenes/harbour-street.png", "alt": "The harbour cleaner beside a culvert." },
+        "text": [
+          "The cleaner shrugs. ‘Where there's muck, there's brass. Not always actual brass, mind. Sometimes it's just something somebody needs badly enough.’",
+          "Claire's file is visible beneath a layer of civic sludge."
+        ],
+        "choices": [
+          { "label": "Search the culvert for Claire's file", "destination": "harbour-file-found", "requires": { "customs": ["where-theres-muck-theres-brass"] }, "effects": [{ "type": "add-item", "item": "lost-legal-file" }] },
+          { "label": "Return to Claire's chambers", "destination": "claire-chambers" }
+        ]
+      }]
+    },
+    "harbour-file-found": {
+      "location": "Harbour Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/harbour-street.png", "alt": "A recovered legal file at Gaalway harbour." },
+        "text": [
+          "You retrieve Claire's file. It is damp, dignified, and somehow still alphabetical.",
+          "The cleaner salutes you with a mop, which is probably a local honour."
+        ],
+        "choices": [{ "label": "Return Claire's file", "destination": "claire-chambers" }]
+      }]
+    },
+    "market-porter": {
+      "location": "Market Street",
+      "onEnter": [{ "type": "learn-custom", "custom": "many-hands-make-light-work" }],
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "A market porter beside a delivery cart." },
+        "text": [
+          "The brass merchant accepts Claire's authorisation with suspicion and gives you the key blank.",
+          "A market porter points towards East Street. ‘A cart has shed a wheel. Many hands make light work, if one of them has a sword and questionable judgement.’"
+        ],
+        "choices": [{ "label": "Go along East Street", "destination": "east-street" }]
+      }]
+    },
+    "east-street": {
+      "location": "East Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "A delivery cart blocking East Street." },
+        "text": [
+          "A delivery cart has shed a wheel and occupies the entire road with the authority of a small wooden mayor.",
+          "The driver is trying to hold the cart still while protecting an official axle-permit rubbing from the wind."
+        ],
+        "choices": [
+          { "label": "Help the driver shift the cart", "destination": "east-street-cleared", "requires": { "customs": ["many-hands-make-light-work"] }, "blockedHint": "The cart needs more than one determined person." , "effects": [{ "type": "add-item", "item": "lock-pattern-rubbing" }, { "type": "set-flag", "flag": "cart-driver-goodwill", "value": true }] },
+          { "label": "Try an Old Custom you know", "type": "custom-challenge", "custom": "many-hands-make-light-work", "prompt": "Complete the Old Custom: “Many hands…”", "options": ["make light work.", "make louder arguments.", "make a queue.", "make a kettle."], "destination": "east-street-cleared", "puzzle": "east-street-cart", "effects": [{ "type": "add-item", "item": "lock-pattern-rubbing" }, { "type": "set-flag", "flag": "cart-driver-goodwill", "value": true }] },
+          { "label": "Try to move the cart alone", "type": "attempt", "puzzle": "east-street-cart", "failureText": "The cart rolls precisely one inch, then settles more firmly than before. The driver politely suggests acquiring a second pair of hands." },
+          { "label": "Ask for a hint", "type": "hint", "puzzle": "east-street-cart", "showWhen": { "puzzles": [{ "id": "east-street-cart", "attemptsAtLeast": 1 }] } },
+          { "label": "Return to the market", "destination": "market-street" }
+        ]
+      }]
+    },
+    "east-street-cleared": {
+      "location": "East Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/market-street.png", "alt": "The delivery cart safely cleared from East Street." },
+        "text": [
+          "Together, you secure the cart. The driver finishes the axle rubbing and decides you are probably an engineer by association.",
+          "‘Take this pattern,’ she says. ‘I have two, and one keeps judging my handwriting.’"
+        ],
+        "choices": [{ "label": "Go to Christian Street", "destination": "christian-street" }]
+      }]
+    },
+    "christian-street": {
+      "location": "Christian Street",
+      "variants": [{
+        "art": { "src": "assets/scenes/senor-dos-garage.png", "alt": "The workshop doorway of Señor Dos' Garage on Christian Street." },
+        "text": [
+          "Christian Street is quieter than the market, apart from the reassuring clank of tools and a sign reading ‘SEÑOR DOS' GARAGE: WHEELS, WINCHES, WHIMS.’",
+          "Inside, someone is explaining the structural weaknesses of a wheel to the wheel itself."
+        ],
+        "choices": [
+          { "label": "Enter Señor Dos' Garage", "destination": "senor-dos-garage" },
+          { "label": "Return to East Street", "destination": "east-street" }
+        ]
+      }]
+    },
+    "senor-dos-garage": {
+      "location": "Señor Dos' Garage",
+      "worldLocation": "christian-street",
+      "variants": [
+        {
+          "when": { "flags": [{ "flag": "christian-goodwill" }] },
+          "art": { "src": "assets/scenes/senor-dos-garage.png", "alt": "Christian presenting a finished key at Señor Dos' Garage." },
+          "text": [
+            "Christian has finished the Heath Lane key. ‘It has exactly the right teeth,’ he says. ‘Which is more than I can say for most committees.’",
+            "He agrees to come to 10 Heath Lane when the time comes."
+          ],
+          "choices": [{ "label": "Go to the Heath Lane gate", "destination": "heath-lane-gate" }]
+        },
+        {
+          "when": { "items": ["brass-key-blank", "lock-pattern-rubbing"] },
+          "art": { "src": "assets/scenes/senor-dos-garage.png", "alt": "Christian studying a brass blank and lock rubbing at the garage workbench." },
+          "text": [
+            "Christian examines the brass blank and the rubbing. ‘Now that is a proper problem: a thing to cut and a pattern to trust.’",
+            "He can make the exact key the Heath Lane gate demands."
+          ],
+          "choices": [{
+            "label": "Ask Christian to cut the Heath Lane key",
+            "destination": "senor-dos-garage",
+            "effects": [
+              { "type": "remove-item", "item": "brass-key-blank" },
+              { "type": "remove-item", "item": "lock-pattern-rubbing" },
+              { "type": "add-item", "item": "heath-lane-key" },
+              { "type": "set-flag", "flag": "christian-goodwill", "value": true }
+            ]
+          }]
+        },
+        {
+          "art": { "src": "assets/scenes/senor-dos-garage.png", "alt": "Christian speaking across the workbench at Señor Dos' Garage." },
+          "text": [
+            "Christian looks up from a workbench crowded with gears, wheels, and a wrench that appears to be listening.",
+            "‘Bring me brass to cut and a pattern with the right teeth,’ he says, ‘and I can make you a key worth having.’"
+          ],
+          "choices": [{ "label": "Return to Christian Street", "destination": "christian-street" }]
+        }
+      ]
+    },
+    "heath-lane-gate": {
+      "location": "Road to Heath Lane",
+      "worldLocation": "heath-lane",
+      "variants": [
+        {
+          "when": { "items": ["heath-lane-key"] },
+          "art": { "src": "assets/scenes/locked-road.png", "alt": "A tiny locked gate on the road to Heath Lane." },
+          "text": [
+            "The properly cut key looks delighted to meet the tiny lock. The gate seems less pleased, but it has no legal objection."
+          ],
+          "choices": [{ "label": "Open the Heath Lane gate", "destination": "heath-lane" }]
+        },
+        {
+          "art": { "src": "assets/scenes/locked-road.png", "alt": "A tiny locked gate blocking the road to Heath Lane." },
+          "text": [
+            "A petite iron gate blocks the way. Its lock is no bigger than a biscuit, though likely less crumbly.",
+            "It gives the distinct impression that an ordinary key would merely offend it."
+          ],
+          "choices": [
+            { "label": "Try to align the key with the lock", "type": "attempt", "puzzle": "heath-lane-lock", "failureText": "The lock considers the attempt, then declines to become involved." },
+            { "label": "Ask for a hint", "type": "hint", "puzzle": "heath-lane-lock", "showWhen": { "puzzles": [{ "id": "heath-lane-lock", "attemptsAtLeast": 1 }] } },
+            { "label": "Return to the market", "destination": "market-street" }
+          ]
+        }
+      ]
+    },
+    "heath-lane": {
+      "location": "Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/locked-road.png", "alt": "The open gate on the road to Heath Lane." },
+        "text": [
+          "The gate clicks open with theatrical reluctance. Beyond it lies Heath Lane and, at the far end, Number 10.",
+          "Mario Puzo's house looks as though it has been designed by someone with a grudge against straightforward entrances."
+        ],
+        "choices": [{ "label": "Walk to 10 Heath Lane", "destination": "ten-heath-lane" }]
+      }]
+    },
+    "ten-heath-lane": {
+      "location": "10 Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/locked-road.png", "alt": "The imposing front door of 10 Heath Lane." },
+        "text": [
+          "The Princess calls through the letterbox. The front door has a jammed iron mechanism, Puzo's absurd legal notice, and guards waiting for one lone rescuer to try everything at once.",
+          "It is clearly a larger problem than a sword and one determined person."
+        ],
+        "choices": [
+          { "label": "Speak to the Princess through the letterbox", "destination": "ten-heath-lane-princess" },
+          { "label": "Read Puzo's warning notice", "destination": "ten-heath-lane-notice" },
+          { "label": "Try to force the front door", "type": "attempt", "puzzle": "ten-heath-lane-door", "failureText": "The door absorbs the attempt with the confidence of a house that has hired its own solicitor." },
+          { "label": "Ask for a hint", "type": "hint", "puzzle": "ten-heath-lane-door", "showWhen": { "puzzles": [{ "id": "ten-heath-lane-door", "attemptsAtLeast": 1 }] } },
+          { "label": "Share the rescue plan", "destination": "divide-trouble", "requires": { "customs": ["a-trouble-shared-is-a-trouble-halved"] }, "blockedHint": "The house expects one person to attempt everything. Perhaps that assumption is the weakness." },
+          { "label": "Try an Old Custom you know", "type": "custom-challenge", "custom": "a-trouble-shared-is-a-trouble-halved", "prompt": "Complete the Old Custom: “A trouble shared…”", "options": ["is a trouble halved.", "requires a longer ladder.", "needs a better door.", "should be reported."], "destination": "divide-trouble", "puzzle": "ten-heath-lane-door" }
+        ]
+      }]
+    },
+    "ten-heath-lane-princess": {
+      "location": "10 Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/locked-road.png", "alt": "The letterbox of 10 Heath Lane." },
+        "text": [
+          "‘I can release the inside latch,’ says the Princess, ‘but only if someone holds the ironwork, someone deals with the notice, and someone keeps the guards busy.’",
+          "She sounds less kidnapped than temporarily inconvenienced."
+        ],
+        "choices": [{ "label": "Return to the front door", "destination": "ten-heath-lane" }]
+      }]
+    },
+    "ten-heath-lane-notice": {
+      "location": "10 Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/locked-road.png", "alt": "Puzo's ridiculous legal notice at 10 Heath Lane." },
+        "text": [
+          "The notice claims that rescue attempts require a permit, three witnesses, and a neat signature in blue ink.",
+          "Claire would find this legally embarrassing."
+        ],
+        "choices": [{ "label": "Return to the front door", "destination": "ten-heath-lane" }]
+      }]
+    },
+    "divide-trouble": {
+      "location": "10 Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/locked-road.png", "alt": "Allies preparing a rescue at 10 Heath Lane." },
+        "text": [
+          "You stop trying to be heroic alone. Christian can align the ironwork; Claire can dismantle the notice; you can keep the guards occupied; and the Princess can release the inside latch.",
+          "A trouble shared is now a checklist."
+        ],
+        "choices": [
+          { "label": "Ask Christian to align the ironwork", "destination": "divide-trouble", "requires": { "flags": [{ "flag": "christian-goodwill" }] }, "showWhen": { "flagsAbsent": ["ironwork-ready"] }, "blockedHint": "Christian needs a reason to leave his workshop for this." , "effects": [{ "type": "set-flag", "flag": "ironwork-ready", "value": true }] },
+          { "label": "Ask Claire to challenge Puzo's notice", "destination": "divide-trouble", "requires": { "flags": [{ "flag": "claire-goodwill" }] }, "showWhen": { "flagsAbsent": ["notice-defeated"] }, "blockedHint": "Claire needs a reason to take on Puzo's paperwork." , "effects": [{ "type": "set-flag", "flag": "notice-defeated", "value": true }] },
+          { "label": "Distract the guards with the sword", "destination": "divide-trouble", "showWhen": { "flagsAbsent": ["guards-occupied"] }, "effects": [{ "type": "set-flag", "flag": "guards-occupied", "value": true }] },
+          { "label": "Ask the Princess to release the inner latch", "destination": "divide-trouble", "showWhen": { "flags": [{ "flag": "ironwork-ready" }, { "flag": "notice-defeated" }, { "flag": "guards-occupied" }], "flagsAbsent": ["inner-latch-ready"] }, "effects": [{ "type": "set-flag", "flag": "inner-latch-ready", "value": true }] },
+          { "label": "Open the front door and rescue the Princess", "destination": "princess-rescued", "showWhen": { "flags": [{ "flag": "ironwork-ready" }, { "flag": "notice-defeated" }, { "flag": "guards-occupied" }, { "flag": "inner-latch-ready" }] } }
+        ]
+      }]
+    },
+    "princess-rescued": {
+      "location": "10 Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "The Princess of Gaalway safely outside 10 Heath Lane." },
+        "text": [
+          "The door opens. Christian calls that the ironwork is aligned; Claire declares the notice legally embarrassing; the guards have become very interested in your sword; and the Princess releases the final latch.",
+          "The Princess of Gaalway is rescued. Mario Puzo has vanished into the house, presumably to arrange something unnecessarily complicated for the sequel."
+        ],
+        "choices": [
+          { "label": "Ask whether anyone would like tea first", "destination": "princess-tea" },
+          { "label": "Start the adventure again", "destination": "city-gates" }
+        ]
+      }]
+    },
+    "princess-tea": {
+      "location": "10 Heath Lane",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "The Princess of Gaalway after her rescue." },
+        "text": [
+          "The Princess considers this. ‘Yes. Then we can decide what to do about Mario.’",
+          "It is, everyone agrees, an excellent plan."
+        ],
+        "choices": [{ "label": "Start the adventure again", "destination": "city-gates" }]
+      }]
+    },
+    "gate-failure": {
+      "location": "City Gates",
+      "variants": [{
+        "art": { "src": "assets/scenes/city-gates.png", "alt": "The City Gates of Gaalway, shortly before an avoidable collision." },
+        "text": ["You become so confused that you walk directly into the gate. The gate wins decisively.", "The Princess remains kidnapped. The gate has no comment."],
+        "choices": [{ "label": "Try again, with less gate", "destination": "city-gates" }]
+      }]
+    }
+  }
+}

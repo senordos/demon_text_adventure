@@ -1,211 +1,44 @@
 "use strict";
 
-// Generic text-adventure runtime. All Demon-specific text, items, art, and routes
-// live in content/demon.json.
-let game;
-let state;
-let resumeState;
-let splashTimer;
-let choosing = false;
+// Deterministic reusable runtime. It contains mechanics only; packages contain games.
+const ENGINE_VERSION = 1;
+let pkg, game, world, state, resume, splashTimer, choosing = false, feedback = "", activeChallenge, directChoice, baseUrl;
+const $ = id => document.querySelector(id);
+const clone = x => JSON.parse(JSON.stringify(x));
+const url = path => new URL(path, baseUrl).href;
 
-function clone(value) { return JSON.parse(JSON.stringify(value)); }
-
-function defaultState() { return clone(game.playerStart); }
-
-function saveState() { localStorage.setItem(game.meta.saveKey, JSON.stringify(state)); }
-
-function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(game.meta.saveKey));
-    return { ...defaultState(), ...saved, inventory: saved.inventory ?? defaultState().inventory, flags: saved.flags ?? {} };
-  } catch { return defaultState(); }
+function initialState() { return { ...clone(game.playerStart), knownCustoms: clone(game.playerStart.knownCustoms ?? []), puzzles: clone(game.playerStart.puzzles ?? {}) }; }
+function save() { localStorage.setItem(pkg.save.key, JSON.stringify(state)); }
+function load() { const fallback = initialState(); try { const saved = JSON.parse(localStorage.getItem(pkg.save.key)); return { ...fallback, ...saved, page: saved.page ?? fallback.page, inventory: saved.inventory ?? fallback.inventory, flags: saved.flags ?? {}, knownCustoms: saved.knownCustoms ?? fallback.knownCustoms, puzzles: saved.puzzles ?? {} }; } catch { return fallback; } }
+function locationId(page) { return page.worldLocation ?? page.location?.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function requirementCheck(r = {}, where) { const allowed = new Set(["items","customs","flags","flagsAbsent","puzzles","goldAtLeast","healthAtLeast"]); Object.keys(r).forEach(k => { if (!allowed.has(k)) throw Error(where + " uses unsupported requirement '" + k + "'."); }); for (const id of r.items ?? []) if (!game.items[id]) throw Error(where + " requires unknown item '" + id + "'."); for (const id of r.customs ?? []) if (!game.customs?.[id]) throw Error(where + " requires unknown knowledge '" + id + "'."); for (const p of r.puzzles ?? []) if (!game.puzzles?.[p.id]) throw Error(where + " references unknown puzzle '" + p.id + "'."); }
+function effectCheck(effects = [], where) { const allowed = new Set(["add-item","remove-item","change-gold","change-health","set-flag","learn-custom"]); effects.forEach(e => { if (!allowed.has(e.type)) throw Error(where + " uses unsupported effect '" + e.type + "'."); if (["add-item","remove-item"].includes(e.type) && !game.items[e.item]) throw Error(where + " references unknown item '" + e.item + "'."); if (e.type === "learn-custom" && !game.customs?.[e.custom]) throw Error(where + " references unknown knowledge '" + e.custom + "'."); }); }
+function requirementsMet(r = {}) { return (r.items ?? []).every(x => state.inventory.includes(x)) && (r.customs ?? []).every(x => state.knownCustoms.includes(x)) && (r.flags ?? []).every(({flag,value=true}) => state.flags[flag] === value) && (r.flagsAbsent ?? []).every(x => state.flags[x] === undefined) && (r.puzzles ?? []).every(({id,attemptsAtLeast=0,hintsSeenAtLeast=0}) => { const p=state.puzzles[id] ?? {attempts:0,hintsSeen:0}; return p.attempts >= attemptsAtLeast && p.hintsSeen >= hintsSeenAtLeast; }) && (r.goldAtLeast === undefined || state.gold >= r.goldAtLeast) && (r.healthAtLeast === undefined || state.health >= r.healthAtLeast); }
+function validate(manifest, definition, map) {
+  if (manifest?.formatVersion !== 1) throw Error("Unsupported package format; engine supports formatVersion 1.");
+  if (manifest?.engine?.id !== "page-adventure" || manifest.engine.minimumVersion > ENGINE_VERSION) throw Error("This package needs an unsupported engine.");
+  if (!manifest.content?.game || !manifest.content?.world || !manifest.save?.key || !manifest.start?.splashPage || !manifest.start?.introductionPage || !Array.isArray(manifest.assets?.required)) throw Error("Package manifest is incomplete.");
+  pkg = manifest; game = definition; world = map;
+  if (!game?.meta || !game?.playerStart || !game?.pages || !game?.items) throw Error("Game content needs meta, playerStart, pages, and items.");
+  if (!game.pages[game.playerStart.page] || !game.pages[pkg.start.splashPage] || !game.pages[pkg.start.introductionPage]) throw Error("Package start pages do not exist.");
+  if (!world?.locations) throw Error("Game content needs a world map.");
+  for (const [id, node] of Object.entries(world.locations)) { if (!node.name || !node.entryPage || !game.pages[node.entryPage] || !Array.isArray(node.exits)) throw Error("Map location '"+id+"' needs name, entryPage, and exits."); if (!Number.isFinite(node.position?.x) || !Number.isFinite(node.position?.y)) throw Error("Map location '"+id+"' needs numeric marker coordinates."); for (const edge of node.exits) { const target=typeof edge === "string" ? edge : edge.to, targetNode=world.locations[target]; if (!targetNode) throw Error("Map location '"+id+"' exits to unknown location '"+target+"'."); if (typeof edge !== "string" && edge.entryPage && !game.pages[edge.entryPage]) throw Error("Map exit from '"+id+"' names an unknown entry page."); requirementCheck(typeof edge === "string" ? {} : edge.requires, "Map exit from '"+id+"'"); if (!targetNode.exits.some(other => (typeof other === "string" ? other : other.to) === id)) throw Error("Map exit '"+id+"' → '"+target+"' must be reciprocal."); } }
+  for (const [pageId,page] of Object.entries(game.pages)) { if (!Array.isArray(page.variants) || !page.variants.length) throw Error("Page '"+pageId+"' needs at least one variant."); effectCheck(page.onEnter,"Page '"+pageId+"'"); for (const variant of page.variants) { requirementCheck(variant.when,"Variant on '"+pageId+"'"); if (!variant.art?.src || !Array.isArray(variant.text) || !Array.isArray(variant.choices)) throw Error("Variant on '"+pageId+"' is incomplete."); for (const choice of variant.choices) { requirementCheck(choice.requires,"Choice '"+choice.label+"' on '"+pageId+"'"); requirementCheck(choice.showWhen,"Visibility rule on '"+choice.label+"'"); effectCheck(choice.effects,"Choice '"+choice.label+"'"); if (choice.destination && !["@resume","@restart"].includes(choice.destination) && !game.pages[choice.destination]) throw Error("Choice '"+choice.label+"' points to an unknown page."); if (["attempt","hint"].includes(choice.type) && !game.puzzles?.[choice.puzzle]) throw Error("Choice '"+choice.label+"' references unknown puzzle."); if (choice.type === "custom-challenge" && (!game.customs?.[choice.custom] || !Array.isArray(choice.options) || choice.options.length < 2)) throw Error("Knowledge challenge '"+choice.label+"' is incomplete."); if (choice.navigation === "travel") { const from=locationId(page), to=locationId(game.pages[choice.destination]); const edge=world.locations[from]?.exits.some(x => (typeof x === "string" ? x : x.to) === to); if (!edge) throw Error("Travel choice '"+choice.label+"' is not an edge in the map graph."); } } } }
 }
-
-function validateGame(definition) {
-  if (!definition?.meta?.saveKey || !definition?.playerStart || !definition?.screens || !definition?.items) {
-    throw new Error("The game definition is missing meta, playerStart, items, or screens.");
-  }
-  if (!definition.screens[definition.playerStart.screen]) throw new Error("The starting screen does not exist.");
-  for (const itemId of definition.playerStart.inventory ?? []) {
-    if (!definition.items[itemId]) throw new Error(`The starting inventory references an unknown item: '${itemId}'.`);
-  }
-  const validateEffects = (effects, context) => {
-    for (const effect of effects ?? []) {
-      if (!["add-item", "remove-item", "change-gold", "change-health", "set-flag"].includes(effect.type)) {
-        throw new Error(`${context} uses an unknown effect type.`);
-      }
-      if (["add-item", "remove-item"].includes(effect.type) && !definition.items[effect.item]) {
-        throw new Error(`${context} references an unknown item.`);
-      }
-    }
-  };
-  for (const [screenId, screen] of Object.entries(definition.screens)) {
-    if (!screen.art?.src || !Array.isArray(screen.text) || !Array.isArray(screen.choices)) {
-      throw new Error(`Screen '${screenId}' is incomplete.`);
-    }
-    for (const choice of screen.choices) {
-      if (choice.destination !== "@resume" && !definition.screens[choice.destination]) {
-        throw new Error(`Choice '${choice.label}' on '${screenId}' points to an unknown screen.`);
-      }
-      for (const itemId of choice.requires?.items ?? []) {
-        if (!definition.items[itemId]) throw new Error(`Choice '${choice.label}' requires an unknown item.`);
-      }
-      if (choice.blockedHint !== undefined && typeof choice.blockedHint !== "string") {
-        throw new Error(`Choice '${choice.label}' on '${screenId}' has an invalid blocked hint.`);
-      }
-      validateEffects(choice.effects, `Choice '${choice.label}'`);
-    }
-    validateEffects(screen.onEnter, `Screen '${screenId}'`);
-  }
-  return definition;
-}
-
-function applyEffects(effects = []) {
-  for (const effect of effects) {
-    switch (effect.type) {
-      case "add-item":
-        if (!state.inventory.includes(effect.item)) state.inventory.push(effect.item);
-        break;
-      case "remove-item":
-        state.inventory = state.inventory.filter(item => item !== effect.item);
-        break;
-      case "change-gold":
-        state.gold += effect.amount;
-        break;
-      case "change-health":
-        state.health = Math.max(0, state.health + effect.amount);
-        break;
-      case "set-flag":
-        state.flags[effect.flag] = effect.value;
-        break;
-      default:
-        throw new Error(`Unknown effect type: ${effect.type}`);
-    }
-  }
-}
-
-function meetsRequirements(requires = {}) {
-  return (requires.items ?? []).every(item => state.inventory.includes(item)) &&
-    (requires.flags ?? []).every(({ flag, value = true }) => state.flags[flag] === value) &&
-    (requires.goldAtLeast === undefined || state.gold >= requires.goldAtLeast) &&
-    (requires.healthAtLeast === undefined || state.health >= requires.healthAtLeast);
-}
-
-function goTo(destination, effects = []) {
-  if (destination === "@resume") {
-    state = { ...resumeState, screen: ["splash", "introduction"].includes(resumeState.screen) ? game.playerStart.screen : resumeState.screen };
-  } else {
-    applyEffects(effects);
-    state.screen = destination;
-    applyEffects(game.screens[state.screen].onEnter);
-  }
-  choosing = false;
-  resumeState = clone(state);
-  saveState();
-  render();
-}
-
-function displayInventory() {
-  return state.inventory.map(itemId => game.items[itemId]?.name ?? itemId).join(" · ");
-}
-
-function render() {
-  window.clearTimeout(splashTimer);
-  const screen = game.screens[state.screen];
-  const isSplash = state.screen === "splash";
-  document.querySelector(".game-shell").classList.toggle("is-splash", isSplash);
-  document.querySelector(".game-shell").classList.toggle("is-choosing", choosing && !isSplash);
-  const artwork = document.querySelector("#art");
-  artwork.src = screen.art.src;
-  artwork.alt = screen.art.alt;
-  document.querySelector("#location").textContent = screen.location ? `You are standing at ${screen.location}` : "";
-  document.querySelector("#narrative").innerHTML = screen.text.map(paragraph => `<p>${paragraph}</p>`).join("");
-  document.querySelector("#gold").textContent = state.gold;
-  document.querySelector("#health").textContent = "♥ ".repeat(state.health).trim();
-  document.querySelector("#inventory").textContent = displayInventory();
-  const choices = screen.choices;
-  const availableChoices = choices.filter(choice => meetsRequirements(choice.requires));
-  const choicePreview = document.querySelector("#choice-preview");
-  const firstAvailableChoice = availableChoices[0];
-  const firstAvailableNumber = choices.indexOf(firstAvailableChoice) + 1;
-  choicePreview.hidden = isSplash || !firstAvailableChoice;
-  choicePreview.textContent = firstAvailableChoice
-    ? `${firstAvailableNumber}. ${firstAvailableChoice.label}${choices.length > 1 ? " (+ more)" : ""}`
-    : "";
-  choicePreview.setAttribute("aria-expanded", String(choosing));
-  const choiceList = document.querySelector("#choices");
-  choiceList.innerHTML = "";
-  choices.forEach(choice => {
-    const available = meetsRequirements(choice.requires);
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = available ? choice.label : `${choice.label} — ${choice.blockedHint ?? "Something is still missing."}`;
-    button.disabled = !available;
-    if (available) button.addEventListener("click", () => goTo(choice.destination, choice.effects));
-    const item = document.createElement("li");
-    item.classList.toggle("is-blocked", !available);
-    item.append(button);
-    choiceList.append(item);
-  });
-  const choiceToggle = document.querySelector("#choice-toggle");
-  choiceToggle.textContent = choosing ? "Read story" : "Choices";
-  choiceToggle.setAttribute("aria-expanded", String(choosing));
-  if (screen.autoAdvance) {
-    splashTimer = window.setTimeout(() => {
-      state = { ...resumeState, screen: screen.autoAdvance };
-      render();
-    }, game.meta.splashDurationMs);
-  }
-}
-
-function showLoadError(error) {
-  document.querySelector("#location").textContent = "Unable to load the adventure";
-  document.querySelector("#narrative").innerHTML = `<p>${error.message}</p><p>Run the game through a local web server rather than opening index.html directly.</p>`;
-}
-
-async function start() {
-  try {
-    const response = await fetch("content/demon.json");
-    if (!response.ok) throw new Error("The game content file could not be loaded.");
-    game = validateGame(await response.json());
-    resumeState = loadState();
-    state = { ...resumeState, screen: "splash" };
-    document.querySelector("#restart").addEventListener("click", () => {
-      resumeState = defaultState();
-      state = { ...resumeState, screen: "splash" };
-      choosing = false;
-      render();
-    });
-    render();
-  } catch (error) {
-    console.error(error);
-    showLoadError(error);
-  }
-}
-
-document.addEventListener("keydown", event => {
-  if (event.target.matches("button")) return;
-  const choice = Number(event.key);
-  const buttons = document.querySelectorAll("#choices button");
-  if (choice < 1 || choice > buttons.length) return;
-  if (window.matchMedia("(max-width: 44rem)").matches && !choosing) {
-    choosing = true;
-    render();
-    return;
-  }
-  if (!buttons[choice - 1].disabled) buttons[choice - 1].click();
-});
-
-const mapDialog = document.querySelector("#map-dialog");
-document.querySelector("#map-button").addEventListener("click", () => mapDialog.showModal());
-document.querySelector("#close-map").addEventListener("click", () => mapDialog.close());
-document.querySelector("#choice-toggle").addEventListener("click", () => {
-  choosing = !choosing;
-  render();
-});
-document.querySelector("#choice-preview").addEventListener("click", () => {
-  choosing = true;
-  render();
-});
-
-start();
+function apply(effects = []) { effects.forEach(e => { if (e.type === "add-item" && !state.inventory.includes(e.item)) state.inventory.push(e.item); if (e.type === "remove-item") state.inventory=state.inventory.filter(x=>x!==e.item); if (e.type === "change-gold") state.gold+=e.amount; if (e.type === "change-health") state.health=Math.max(0,state.health+e.amount); if (e.type === "set-flag") state.flags[e.flag]=e.value; if (e.type === "learn-custom" && !state.knownCustoms.includes(e.custom)) state.knownCustoms.push(e.custom); }); }
+function puzzle(id) { return state.puzzles[id] ??= {attempts:0,hintsSeen:0}; }
+function go(destination,effects=[]) { if (destination === "@restart") { resume=initialState(); state={...resume,page:pkg.start.restartPage}; } else if (destination === "@resume") state={...resume,page:[pkg.start.splashPage,pkg.start.introductionPage].includes(resume.page) ? game.playerStart.page : resume.page}; else { apply(effects); state.page=destination; apply(game.pages[state.page].onEnter); } choosing=false; feedback=""; resume=clone(state); save(); render(); }
+function variant(page) { return page.variants.find(v=>requirementsMet(v.when)) ?? page.variants.at(-1); }
+function renderBook() { const box=$("#custom-book"), labels=pkg.presentation.labels; box.innerHTML=""; if (!state.knownCustoms.length) { box.innerHTML='<p class="custom-book-empty">'+labels.bookEmpty+"</p>"; return; } state.knownCustoms.forEach(id=>{const item=game.customs[id],p=document.createElement("p");p.className="custom-entry";p.innerHTML="<strong>"+item.phrase+"</strong><span>"+item.meaning+"</span>";box.append(p);}); }
+function hint(id) { const p=puzzle(id), hints=game.puzzles[id].hints; feedback=p.attempts===0 ? "Try the problem once before asking for a hint." : p.hintsSeen>=hints.length ? "You have already received every hint for this problem." : hints[p.hintsSeen++]; save(); render(); }
+function challenge(choice) { activeChallenge=choice; const fact=game.customs[choice.custom], labels=pkg.presentation.labels; $("#custom-title").textContent=labels.customTitle; $("#custom-prompt").textContent=choice.prompt ?? "Complete: “"+fact.opening+"”"; const box=$("#custom-options");box.innerHTML=""; choice.options.forEach(answer=>{const b=document.createElement("button");b.type="button";b.textContent=answer;b.onclick=()=>answerChallenge(answer);box.append(b);}); $("#custom-dialog").showModal(); }
+function answerChallenge(answer) { const choice=activeChallenge, fact=game.customs[choice.custom]; $("#custom-dialog").close();activeChallenge=undefined; if(answer===fact.completion){apply([{type:"learn-custom",custom:choice.custom},...(choice.effects??[])]);go(choice.destination);return;} if(choice.puzzle)puzzle(choice.puzzle).attempts++;feedback=choice.failureText??"That does not fit here.";save();render(); }
+function choose(choice) { if(!requirementsMet(choice.requires))return; if(choice.type === "attempt"){puzzle(choice.puzzle).attempts++;feedback=choice.failureText??"That does not solve the problem.";save();render();return;} if(choice.type === "hint")return hint(choice.puzzle);if(choice.type === "custom-challenge")return challenge(choice);go(choice.destination,choice.effects); }
+function mapChoices(page) { const node=world.locations[locationId(page)]; if(!node)return[]; return node.exits.map(x=>typeof x === "string"?{to:x}:x).map(edge=>{const to=world.locations[edge.to],locked=!requirementsMet(edge.requires);return{label:"Go to "+to.name+(locked?" (locked)":""),destination:edge.entryPage??to.entryPage,requires:edge.requires,blockedHint:edge.blockedHint??"Something is still missing.",navigation:"travel"};}); }
+function marker(page) { const pos=world.locations[locationId(page)]?.position,el=$("#player-marker");el.hidden=!pos;if(pos){el.style.left=(pos.x/640*100)+"%";el.style.top=(pos.y/400*100)+"%";} }
+function render() { clearTimeout(splashTimer);const page=game.pages[state.page],v=variant(page),isSplash=state.page===pkg.start.splashPage,l=pkg.presentation.labels; $(".game-shell").classList.toggle("is-splash",isSplash);$(".game-shell").classList.toggle("is-choosing",choosing&&!isSplash);$("#art").src=url(v.art.src);$("#art").alt=v.art.alt??"";$("#location").textContent=page.location?"You are standing at "+page.location:"";$("#narrative").innerHTML=v.text.map(t=>"<p>"+t+"</p>").join("")+(feedback?'<p class="feedback">'+feedback+"</p>":"");$("#gold").textContent=state.gold;$("#health").textContent="♥ ".repeat(state.health).trim();$("#inventory").textContent=state.inventory.map(id=>game.items[id]?.name??id).join(" · ");renderBook();marker(page);
+  const raw=v.choices.filter(c=>requirementsMet(c.showWhen));const story=raw.filter(c=>{const target=game.pages[c.destination],from=locationId(page),to=target&&locationId(target);return !target||!from||!to||from===to||c.navigation==="travel";});const choices=[...story,...mapChoices(page)],available=choices.filter(c=>requirementsMet(c.requires)),first=available[0],preview=$("#choice-preview");directChoice=choices.length===1&&first?first:null;preview.hidden=isSplash||!first;preview.textContent=first?(directChoice?(game.pages[first.destination]?.location?"Continue to "+game.pages[first.destination].location:first.continueLabel??"Continue"):(choices.indexOf(first)+1)+". "+first.label+" (+ more)"):"";preview.setAttribute("aria-expanded",String(!directChoice&&choosing));const list=$("#choices");list.innerHTML="";choices.forEach(c=>{const enabled=requirementsMet(c.requires),b=document.createElement("button"),li=document.createElement("li");b.type="button";b.textContent=enabled?c.label:c.label+" — "+(c.blockedHint??"Something is still missing.");b.disabled=!enabled;if(enabled)b.onclick=()=>choose(c);li.classList.toggle("is-blocked",!enabled);li.append(b);list.append(li);});const toggle=$("#choice-toggle");toggle.hidden=isSplash||!!directChoice;toggle.textContent=choosing?l.readStory:l.choices;toggle.setAttribute("aria-expanded",String(!directChoice&&choosing));if(page.autoAdvance)splashTimer=setTimeout(()=>{state={...resume,page:page.autoAdvance};render();},game.meta.splashDurationMs??0); }
+function presentation() { const p=pkg.presentation,l=p.labels,s=p.splash;document.title=p.documentTitle;[["#splash-eyebrow",s.eyebrow],["#splash-title",s.title],["#splash-subtitle",s.subtitle],["#splash-byline",s.byline],["#gold-label",l.gold],["#health-label",l.health],["#inventory-label",l.inventory],["#map-eyebrow",l.mapEyebrow],["#map-title",l.mapTitle],["#book-eyebrow",l.bookEyebrow],["#book-title",l.bookTitle],["#custom-eyebrow",l.customEyebrow],["#custom-title",l.customTitle]].forEach(([id,text])=>$(id).textContent=text??"");["#close-map","#close-book","#close-custom"].forEach(id=>$(id).textContent=l.close);$("#restart").ariaLabel=l.restart;$("#restart").title=l.restart;$("#book-button").ariaLabel=l.bookTitle;$("#book-button").title=l.bookTitle;$("#map-button").ariaLabel=l.mapTitle;$("#map-button").title=l.mapTitle;$("#map-art").src=url(p.map.image);$("#map-art").alt=p.map.alt??"";$("#map-visual").ariaLabel=p.map.alt??"Map"; }
+async function json(path,err) { const r=await fetch(path);if(!r.ok)throw Error(err+" ("+r.status+").");return r.json(); }
+async function start() { try { const registry=await json("content/packages.json","Package registry could not be loaded"),selected=new URLSearchParams(location.search).get("game")??registry.defaultPackage,path=registry.packages?.[selected];if(!path)throw Error("Unknown game package '"+selected+"'.");const manifestUrl=new URL(path,location.href);baseUrl=new URL(".",manifestUrl);const manifest=await json(manifestUrl.href,"Package manifest could not be loaded"),[definition,map]=await Promise.all([json(url(manifest.content.game),"Game content could not be loaded"),json(url(manifest.content.world),"World map could not be loaded")]);validate(manifest,definition,map);for(const asset of pkg.assets.required){const r=await fetch(url(asset),{method:"HEAD"});if(!r.ok)throw Error("Package asset is missing: "+asset);}presentation();const reset=new URLSearchParams(location.search).has("reset");if(reset){localStorage.removeItem(pkg.save.key);history.replaceState({},"",location.pathname+(selected===registry.defaultPackage?"":"?game="+encodeURIComponent(selected)));}resume=reset?initialState():load();state={...resume,page:pkg.start.splashPage};$("#restart").onclick=()=>{resume=initialState();state={...resume,page:pkg.start.restartPage};choosing=false;feedback="";render();};render();}catch(error){console.error(error);$("#location").textContent="Unable to load game package";$("#narrative").innerHTML="<p>"+error.message+"</p><p>Run through a local web server rather than opening index.html directly.</p>";} }
+document.addEventListener("keydown",e=>{if(e.target.matches("button,input,textarea,select"))return;const n=Number(e.key),buttons=document.querySelectorAll("#choices button");if(n<1||n>buttons.length)return;if(directChoice)return choose(directChoice);if(matchMedia("(max-width: 44rem)").matches&&!choosing){choosing=true;render();return;}if(!buttons[n-1].disabled)buttons[n-1].click();});$("#map-button").onclick=()=>$("#map-dialog").showModal();$("#close-map").onclick=()=>$("#map-dialog").close();$("#book-button").onclick=()=>$("#book-dialog").showModal();$("#close-book").onclick=()=>$("#book-dialog").close();$("#close-custom").onclick=()=>$("#custom-dialog").close();$("#choice-toggle").onclick=()=>{choosing=!choosing;render();};$("#choice-preview").onclick=()=>directChoice?choose(directChoice):(choosing=true,render());start();

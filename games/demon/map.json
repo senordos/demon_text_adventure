@@ -1,0 +1,18 @@
+{
+  "id": "gaalway-street-map",
+  "locations": {
+    "city-gates": { "name": "City Gates", "entryPage": "city-gates", "position": { "x": 320, "y": 334 }, "exits": ["low-street", "market-street", "harbour-street"] },
+    "low-street": { "name": "Low Street", "entryPage": "low-street", "position": { "x": 190, "y": 340 }, "exits": ["city-gates", "acton-avenue"] },
+    "harbour-street": { "name": "Harbour Street", "entryPage": "harbour-street", "position": { "x": 450, "y": 340 }, "exits": ["city-gates", "manchester-road"] },
+    "west-street": { "name": "West Street", "entryPage": "west-street", "position": { "x": 190, "y": 180 }, "exits": ["andy-street", "wigan-street", "market-street", "acton-avenue"] },
+    "east-street": { "name": "East Street", "entryPage": "east-street", "position": { "x": 450, "y": 180 }, "exits": ["wigan-street", "market-street", "christian-street", "manchester-road"] },
+    "market-street": { "name": "Market Street", "entryPage": "market-street", "position": { "x": 300, "y": 260 }, "exits": ["city-gates", "west-street", "east-street", "wigan-street"] },
+    "high-street": { "name": "High Street", "entryPage": "high-street", "position": { "x": 190, "y": 44 }, "exits": ["andy-street", "wigan-street"] },
+    "heath-lane": { "name": "Heath Lane", "entryPage": "heath-lane", "position": { "x": 450, "y": 44 }, "exits": ["wigan-street", "christian-street"] },
+    "andy-street": { "name": "Andy Street", "entryPage": "andy-street", "position": { "x": 82, "y": 110 }, "exits": ["high-street", "west-street"] },
+    "wigan-street": { "name": "Wigan Street", "entryPage": "wigan-counter", "position": { "x": 300, "y": 110 }, "exits": ["high-street", { "to": "heath-lane", "entryPage": "heath-lane-gate", "requires": { "items": ["heath-lane-key"] }, "blockedHint": "A little gate on the way to Heath Lane needs a very particular key." }, "west-street", "east-street", "market-street"] },
+    "christian-street": { "name": "Christian Street", "entryPage": "christian-street", "position": { "x": 558, "y": 180 }, "exits": [{ "to": "heath-lane", "entryPage": "heath-lane-gate", "requires": { "items": ["heath-lane-key"] }, "blockedHint": "The Heath Lane gate requires an exact key." }, "east-street", "manchester-road"] },
+    "acton-avenue": { "name": "Acton Avenue", "entryPage": "acton-avenue", "position": { "x": 82, "y": 260 }, "exits": ["west-street", "low-street"] },
+    "manchester-road": { "name": "Manchester Road", "entryPage": "manchester-road", "position": { "x": 558, "y": 260 }, "exits": ["east-street", "harbour-street", "christian-street"] }
+  }
+}
