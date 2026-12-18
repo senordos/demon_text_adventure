@@ -9,6 +9,7 @@ flowchart TB
   HL[Heath Lane] --- WS
   HL --- CS[Christian Street]
   AS --- WEST[West Street]
+  AS --- AA[Acton Avenue]
   WS --- WEST
   WS --- EAST[East Street]
   CS --- EAST
@@ -48,7 +49,18 @@ flowchart TB
 - City Gates → Market Street
 - City Gates → Harbour Street
 - Low Street → Acton Avenue
+- Acton Avenue → Andy Street, West Street, or Low Street
 - High Street → Wigan Street → East Street
 - City Gates → Market Street → Harbour Street
 
 These are explicit navigation checks in the live map graph.
+
+## What is tested
+
+`games/demon/navigation-expectations.json` is an independent authoring expectation for the approved street adjacency. The package test runs the same pure navigation generator used by the browser for every location, then compares its destinations with that expectation. It also checks reciprocal links, entry-page location identity, locks before and after their requirements are met, and declared interiors.
+
+The illustrated SVG map is package artwork rather than generated geometry. Its labels and street strokes cannot yet be mechanically compared with the JSON topology, so changes to its visual road layout require a deliberate human check against the expectation file. The runtime menu itself is generated solely from `map.json`.
+
+## Places and interiors
+
+`map.json` may declare a location's `places` with a stable ID, label, page, and visibility policy. Demon currently declares Claire's chambers on Wigan Street and Señor Dos' Garage on Christian Street. Their scene-specific availability is still owned by page choices and conditions in `game.json`; the declaration prevents an interior from becoming an undocumented, implicit route.

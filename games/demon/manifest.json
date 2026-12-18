@@ -1,18 +1,44 @@
 {
   "formatVersion": 1,
   "id": "demon",
-  "engine": { "id": "page-adventure", "minimumVersion": 1 },
-  "content": { "game": "game.json", "world": "map.json" },
+  "engine": {
+    "id": "page-adventure",
+    "minimumVersion": 1
+  },
+  "content": {
+    "game": "game.json",
+    "world": "map.json"
+  },
   "assets": {
     "root": "assets",
     "required": [
-      "assets/scenes/title-splash.png",
-      "assets/scenes/city-gates.png",
-      "assets/scenes/low-street.png",
-      "assets/scenes/market-street.png",
-      "assets/scenes/harbour-street.png",
-      "assets/scenes/locked-road.png",
-      "assets/scenes/senor-dos-garage.png",
+      "assets/scenes/retro/gates.png",
+      "assets/scenes/old/low-street.png",
+      "assets/scenes/retro/west.png",
+      "assets/scenes/retro/high.png",
+      "assets/scenes/retro/andy.png",
+      "assets/scenes/retro/acton.png",
+      "assets/scenes/retro/manchester.png",
+      "assets/scenes/retro/market.png",
+      "assets/scenes/retro/wigan.png",
+      "assets/scenes/retro/claire.png",
+      "assets/scenes/old/harbour-street.png",
+      "assets/scenes/retro/east.png",
+      "assets/scenes/retro/rob.png",
+      "assets/scenes/retro/garage.png",
+      "assets/scenes/retro/gate.png",
+      "assets/scenes/retro/finale.png",
+      "assets/scenes/retro/freda-herbie-tea.png",
+      "assets/scenes/retro/mantar-throne-forward-v2.png",
+      "assets/scenes/retro/mantar-lava-defeat.png",
+      "assets/scenes/retro/mantar-throne-semi-reclined-v3.png",
+      "assets/scenes/retro/mantar-throne-tipped-v2.png",
+      "assets/scenes/retro/rescue.png",
+      "assets/scenes/retro/studio.png",
+      "assets/scenes/retro/pub.png",
+      "assets/scenes/retro/house.png",
+      "assets/scenes/retro/booze.png",
+      "assets/scenes/retro/soap.png",
       "assets/maps/gaalway-map.svg"
     ]
   },
@@ -22,7 +48,12 @@
     "restartPage": "splash",
     "resumeDestination": "playerStart"
   },
-  "save": { "key": "demon-page-engine-v4" },
+  "save": {
+    "key": "demon-page-engine-v4"
+  },
+  "verification": {
+    "navigationExpectations": "navigation-expectations.json"
+  },
   "presentation": {
     "documentTitle": "Demon: The Ultimate Text Adventure",
     "splash": {

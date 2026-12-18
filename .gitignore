@@ -4,4 +4,9 @@ dist/
 coverage/
 .vite/
 original_assets/photos/
+games/demon/assets/reference_assets/
+games/demon/comfy/
+games/demon/comfy/output/
+games/demon/comfy/input/reference_*
+games/demon/comfy/input/andy-small.jpg
 

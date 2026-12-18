@@ -75,13 +75,22 @@ function closestEga(r, g, b) {
   return best;
 }
 
-function encodeEga({ width, height, channels, pixels }) {
+function encodeEga({ width, height, channels, pixels }, dither = false) {
+  const working = Float32Array.from(pixels);
   const rows = Buffer.alloc(height * (1 + Math.ceil(width / 2)));
   for (let y = 0; y < height; y++) {
     const row = y * (1 + Math.ceil(width / 2)); rows[row] = 0;
     for (let x = 0; x < width; x++) {
       const pixel = (y * width + x) * channels;
-      const index = closestEga(pixels[pixel], pixels[pixel + 1], pixels[pixel + 2]);
+      const index = closestEga(working[pixel], working[pixel + 1], working[pixel + 2]);
+      if (dither) {
+        for (const [dx, dy, weight] of [[1, 0, 7 / 16], [-1, 1, 3 / 16], [0, 1, 5 / 16], [1, 1, 1 / 16]]) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || nx >= width || ny >= height) continue;
+          const next = (ny * width + nx) * channels;
+          for (let c = 0; c < 3; c++) working[next + c] += (working[pixel + c] - EGA[index][c]) * weight;
+        }
+      }
       const packed = row + 1 + Math.floor(x / 2);
       rows[packed] |= x % 2 ? index : index << 4;
     }
@@ -95,6 +104,6 @@ const directory = process.argv[2];
 if (!directory) throw new Error('Usage: quantize-ega.js <scene-directory>');
 for (const name of fs.readdirSync(directory).filter(name => name.endsWith('.png')).sort()) {
   const file = path.join(directory, name);
-  fs.writeFileSync(file, encodeEga(decodePng(file)));
+  fs.writeFileSync(file, encodeEga(decodePng(file), process.argv.includes('--dither')));
   console.log(`Converted ${name}`);
 }

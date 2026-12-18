@@ -1,6 +1,6 @@
 # Recovered source inventory
 
-Photographs in `original_assets/` are preserved unchanged. This inventory records their usable game-design content.
+The original manual and map in `games/demon/assets/reference_assets/original_manual/` are preserved unchanged. This inventory records their usable game-design content.
 
 | Asset | Recovered information |
 | --- | --- |

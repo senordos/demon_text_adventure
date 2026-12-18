@@ -39,6 +39,8 @@ Pages are story units. A variant changes art/text/choices according to state. Mo
 
 Story choices may change pages within the same map location (for an interior, conversation, or result). Cross-location travel must be represented by the map graph; the runtime suppresses an ordinary story link that tries to present cross-location travel. New engine mechanics should only be added when a package cannot express the desired rule using pages, variants, conditions, effects, knowledge, puzzles, hints, and map edges.
 
+Locations can also declare `places`: explicit interior records with an ID, label, page, and visibility policy. A package’s scene conditions decide whether a place is currently offered; the map declaration records that it exists and ties its page to the correct street.
+
 ## Validation
 
 Run these from the project root:
@@ -49,4 +51,4 @@ node scripts/validate-package.mjs wayfinder
 node scripts/test-packages.mjs
 ```
 
-The standalone validator reports malformed manifests, absent assets, bad page/item/knowledge/puzzle references, unsupported requirement fields, invalid map entry pages, and non-reciprocal map edges. The browser performs the equivalent runtime validation before rendering.
+The standalone validator reports malformed manifests, absent assets, bad page/item/knowledge/puzzle references, unsupported requirement fields, invalid map entry pages and interiors, and non-reciprocal map edges. The browser performs the equivalent runtime validation before rendering. Package-specific expectations may additionally test generated menus against an independently maintained topology fixture.

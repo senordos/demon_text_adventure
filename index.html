@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171313" />
     <title>Page Adventure</title>
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=14" />
   </head>
   <body>
     <main class="game-shell">
@@ -17,9 +17,14 @@
       </header>
 
       <section class="game-screen" aria-live="polite" aria-atomic="true">
-        <img id="art" class="art" src="assets/scenes/city-gates.png" alt="" />
+        <img id="art" class="art" alt="" />
         <div class="scene-copy">
           <p id="location" class="location"></p>
+          <section id="boss-status" class="boss-status" hidden aria-live="polite">
+            <div class="boss-status-heading"><span id="boss-name"></span><span id="boss-health-value"></span></div>
+            <div class="boss-health-track" role="progressbar" aria-labelledby="boss-name" aria-valuemin="0"><span id="boss-health-bar"></span></div>
+            <p id="boss-strength"></p>
+          </section>
           <div id="narrative" class="narrative"></div>
         </div>
         <button id="choice-preview" class="choice-preview" type="button" aria-controls="choices" aria-expanded="false"></button>
@@ -30,23 +35,72 @@
         <aside class="status" aria-label="Current adventure status">
           <div><span id="gold-label">GOLD</span><strong id="gold">0</strong></div>
           <div><span id="health-label">HEALTH</span><strong id="health"></strong></div>
-          <div class="inventory"><span id="inventory-label">CARRYING</span><strong id="inventory"></strong></div>
+          <div class="inventory"><div class="inventory-copy"><span id="inventory-label">CARRYING</span><strong id="inventory"></strong></div><button id="inventory-button" class="icon-button" type="button" aria-label="Inventory" title="Inventory" aria-haspopup="dialog" aria-controls="inventory-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2" /></svg></button></div>
         </aside>
         <div class="footer-actions">
+          <button id="cheat-button" class="icon-button cheat-button" type="button" aria-label="Cheat controls" title="Cheat controls" aria-haspopup="dialog" aria-controls="cheat-dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v4H7zM5 9h14v10H5z" /><path d="M9 13h6m-3-3v6" /></svg>
+          </button>
           <button id="choice-toggle" class="choice-toggle" type="button" aria-controls="choices" aria-expanded="false">Choices</button>
           <button id="book-button" class="icon-button" type="button" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5c3.2-1.1 5.7-.5 8 1.6 2.3-2.1 4.8-2.7 8-1.6v15c-3.1-1.1-5.7-.5-8 1.6-2.3-2.1-4.9-2.7-8-1.6v-15zm8 1.6v15" /></svg>
           </button>
-          <button id="restart" class="icon-button" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V3l-2.2 2.2A8 8 0 1 0 20 12h-2.5a5.5 5.5 0 1 1-2.45-4.58L12 10h7z" /></svg>
-          </button>
           <button id="map-button" class="icon-button" type="button" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 5-2 8 3 5-2v15l-5 2-8-3-5 2V5zm5-2v15m8-12v15" /><path d="M8 7c2 1 4 1.8 8 1" /></svg>
+          </button>
+          <button id="settings-button" class="icon-button" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path d="m19.4 13.8 1.1.9-2 3.5-1.4-.6a7.7 7.7 0 0 1-2.1 1.2l-.2 1.5h-4l-.2-1.5a7.7 7.7 0 0 1-2.1-1.2l-1.4.6-2-3.5 1.1-.9a7.5 7.5 0 0 1 0-2.6l-1.1-.9 2-3.5 1.4.6a7.7 7.7 0 0 1 2.1-1.2l.2-1.5h4l.2 1.5a7.7 7.7 0 0 1 2.1 1.2l1.4-.6 2 3.5-1.1.9a7.5 7.5 0 0 1 0 2.6Z" /></svg>
           </button>
         </div>
       </footer>
     </main>
 
+    <dialog id="inventory-dialog" aria-labelledby="inventory-title">
+      <div class="map-header">
+        <div><p class="eyebrow">YOUR BELONGINGS</p><h2 id="inventory-title">Inventory</h2></div>
+        <button id="close-inventory" type="button" autofocus>Close ×</button>
+      </div>
+      <div id="inventory-items" class="inventory-items" aria-label="Carried items"></div>
+      <p id="inventory-details" class="inventory-details" aria-live="polite"></p>
+    </dialog>
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <div class="map-header">
+        <div>
+          <p class="eyebrow">GAME OPTIONS</p>
+          <h2 id="settings-title">Settings</h2>
+        </div>
+        <button id="close-settings" type="button">Close ×</button>
+      </div>
+      <div class="settings-actions">
+        <button id="restart" class="settings-action" type="button">Start again</button>
+        <button id="exit-game" class="settings-action" type="button">Exit game</button>
+      </div>
+    </dialog>
+    <dialog id="cheat-dialog" aria-labelledby="cheat-title">
+      <div class="map-header">
+        <div>
+          <p class="eyebrow">ADMIN CONTROLS</p>
+          <h2 id="cheat-title">Cheats</h2>
+        </div>
+        <button id="close-cheats" type="button">Close ×</button>
+      </div>
+      <label class="cheat-enable"><input id="cheats-enabled" type="checkbox" /> Enable cheats</label>
+      <p id="cheat-status" class="cheat-status" aria-live="polite"></p>
+      <div id="cheat-controls" class="cheat-controls">
+        <section>
+          <h3>Jump to location</h3>
+          <div id="cheat-locations" class="cheat-list"></div>
+        </section>
+        <section>
+          <h3>Inventory</h3>
+          <div id="cheat-items" class="cheat-list"></div>
+        </section>
+        <section>
+          <div class="cheat-section-heading"><h3>Old Customs</h3><button id="cheat-select-all-customs" type="button">Select all</button></div>
+          <div id="cheat-customs" class="cheat-list"></div>
+        </section>
+      </div>
+    </dialog>
     <dialog id="map-dialog" aria-labelledby="map-title">
       <div class="map-header">
         <div>
@@ -81,6 +135,6 @@
       <p id="custom-prompt" class="custom-prompt"></p>
       <div id="custom-options" class="custom-options"></div>
     </dialog>
-    <script src="game.js"></script>
+    <script type="module" src="game.js?v=14"></script>
   </body>
 </html>

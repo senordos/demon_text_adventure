@@ -7,7 +7,7 @@
 | Section | Purpose |
 | --- | --- |
 | `meta` | Package-local metadata such as splash duration. Title and save namespace live in the manifest. |
-| `playerStart` | Initial page, gold, health, inventory item IDs, known customs, flags, and puzzle state. |
+| `playerStart` | Initial page, gold, health, inventory item IDs, optional `heldItem` ID, known customs, flags, and puzzle state. A held item must be in the inventory. |
 | `items` | Item catalogue. Each item has a stable ID, display name, and description. |
 | `customs` | Catalogue of learnable Old Customs, each with canonical wording and a deterministic completion. |
 | `puzzles` | Catalogue of generic attemptable-puzzle records and their authored hint trails. |
@@ -16,6 +16,8 @@
 ## Pages, variants, and choices
 
 Each page has a `location` and one or more `variants`. A variant owns its `art`, `text`, and `choices` array. The engine selects the first variant whose optional `when` requirements are met; place the ordinary fallback variant last. A page can optionally declare `worldLocation` when an interior, such as Claire's chambers, should use its parent street for map navigation.
+
+Set a page's `mapExits` to `false` to suppress automatically generated street-travel choices while retaining its map marker. Provide an authored route back to a page where travel is available.
 
 For games with a map, keep the graph in the package’s `map.json`. The engine loads it beside the game definition. A page uses its normal location name or optional `worldLocation` to identify the matching street. Pages without a matching street, such as the splash screen, hide the marker. Map travel is generated only from this graph.
 
@@ -71,7 +73,9 @@ When a choice has `requires`, keep the route visible to the player by adding a `
 
 ## Supported requirements
 
-- `items`: every named item must be held.
+- `items`: every named item must be carried in inventory; it need not be the item currently in the player's hands.
+- `itemsAbsent`: none of the named items may be carried.
+- `heldItem`: the named item must be in the player's hands; `heldItemNotIn` lists items that must not be in their hands. Use these only where the choice genuinely depends on the selected item.
 - `customs`: every named Old Custom must be recorded in the Book of Old Customs.
 - `flags`: every `{ "flag": "name", "value": true }` check must match.
 - `flagsAbsent`: every named flag must be absent. This is useful for one-time checklist actions.
@@ -105,5 +109,9 @@ The browser validates the most important links when it starts and displays an er
 An Old Custom record has a stable ID, canonical phrase, opening, deterministic completion, and practical meaning. A `custom-challenge` choice shows fixed, authored completion options. Correct recognition teaches the custom and follows its destination; an incorrect recognition remains a recoverable failure.
 
 An `attempt` choice records a failed attempt against a named puzzle and displays its authored failure text. A `hint` choice reveals the next authored hint and is normally hidden with `showWhen` until at least one failed attempt has occurred.
+
+## Boss exchanges
+
+A page may define a `boss` with an `id`, a display `name`, and a positive `maxHealth`. A `boss-response` choice has a boolean `correct` value. A correct response removes one health point and applies optional effects; an incorrect response restores one point up to the maximum and increases the visible strength count. Boss state is saved, so an encounter can be safely resumed.
 
 This belongs in content rather than `game.js`: the engine only recognises generic pages, variants, choices, customs, puzzles, requirements, effects, and hint levels. Demon-specific sayings, characters, jokes, clues, art, and routes remain data. See [the Old Customs, puzzles, and hints specification](old-customs-puzzle-spec.md) for the player-facing and authoring rules.

@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateWorldMap } from "../engine/navigation.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const selected = process.argv[2] ?? "demon";
@@ -21,27 +22,18 @@ for (const field of ["content.game", "content.world", "save.key", "start.splashP
 if (!Array.isArray(manifest.assets?.required)) fail("assets.required must be an array");
 for (const asset of manifest.assets.required) if (!fs.existsSync(path.join(packageDir, asset))) fail(`missing package asset ${asset}`);
 const game = read(path.join(packageDir, manifest.content.game));
+for (const rule of game.knowledgeRecovery ?? []) if (!rule.flag || !game.customs?.[rule.custom]) fail("invalid knowledge recovery rule");
 const world = read(path.join(packageDir, manifest.content.world));
 if (!game.pages?.[game.playerStart?.page]) fail("playerStart.page does not exist");
 for (const pageId of [manifest.start.splashPage, manifest.start.introductionPage]) if (!game.pages[pageId]) fail(`start page ${pageId} does not exist`);
 const checkRequirements = (requirements = {}, context) => {
-  const allowed = new Set(["items", "customs", "flags", "flagsAbsent", "puzzles", "goldAtLeast", "healthAtLeast"]);
+  const allowed = new Set(["items", "itemsAbsent", "customs", "flags", "flagsAbsent", "puzzles", "goldAtLeast", "healthAtLeast", "heldItem", "heldItemNotIn"]);
   for (const key of Object.keys(requirements)) if (!allowed.has(key)) fail(`${context} uses unsupported requirement ${key}`);
-  for (const item of requirements.items ?? []) if (!game.items?.[item]) fail(`${context} needs unknown item ${item}`);
+  for (const item of [...(requirements.items ?? []), ...(requirements.itemsAbsent ?? []), ...(requirements.heldItem === undefined ? [] : [requirements.heldItem]), ...(requirements.heldItemNotIn ?? [])]) if (!game.items?.[item]) fail(`${context} needs unknown item ${item}`);
   for (const custom of requirements.customs ?? []) if (!game.customs?.[custom]) fail(`${context} needs unknown knowledge ${custom}`);
   for (const puzzle of requirements.puzzles ?? []) if (!game.puzzles?.[puzzle.id]) fail(`${context} needs unknown puzzle ${puzzle.id}`);
 };
-for (const [locationId, location] of Object.entries(world.locations ?? {})) {
-  if (!location.name || !game.pages[location.entryPage] || !Array.isArray(location.exits)) fail(`map location ${locationId} needs name, valid entryPage, and exits`);
-  if (!Number.isFinite(location.position?.x) || !Number.isFinite(location.position?.y)) fail(`map location ${locationId} needs numeric position`);
-  for (const raw of location.exits) {
-    const edge = typeof raw === "string" ? { to: raw } : raw;
-    if (!world.locations[edge.to]) fail(`map edge ${locationId} → ${edge.to} has an unknown destination`);
-    if (!world.locations[edge.to].exits.some(back => (typeof back === "string" ? back : back.to) === locationId)) fail(`map edge ${locationId} → ${edge.to} is not reciprocal`);
-    if (edge.entryPage && !game.pages[edge.entryPage]) fail(`map edge ${locationId} → ${edge.to} has unknown entryPage ${edge.entryPage}`);
-    checkRequirements(edge.requires, `map edge ${locationId} → ${edge.to}`);
-  }
-}
+try { validateWorldMap(world, game.pages, checkRequirements); } catch (error) { fail(error.message); }
 for (const [pageId, page] of Object.entries(game.pages ?? {})) for (const variant of page.variants ?? []) {
   if (!variant.art?.src || !fs.existsSync(path.join(packageDir, variant.art.src))) fail(`page ${pageId} has missing art ${variant.art?.src ?? ""}`);
   checkRequirements(variant.when, `variant on ${pageId}`);

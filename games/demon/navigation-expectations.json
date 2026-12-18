@@ -1,0 +1,18 @@
+{
+  "purpose": "Independent authoring expectation for the visible street network. Keep this aligned with the approved map drawing, not by copying generated menus.",
+  "locations": {
+    "city-gates": ["low-street", "market-street", "harbour-street"],
+    "low-street": ["city-gates", "acton-avenue"],
+    "harbour-street": ["city-gates", "manchester-road"],
+    "west-street": ["andy-street", "wigan-street", "market-street", "acton-avenue"],
+    "east-street": ["wigan-street", "market-street", "christian-street", "manchester-road"],
+    "market-street": ["city-gates", "west-street", "east-street", "wigan-street"],
+    "high-street": ["andy-street", "wigan-street"],
+    "heath-lane": ["wigan-street", "christian-street"],
+    "andy-street": ["high-street", "west-street", "acton-avenue"],
+    "wigan-street": ["high-street", "heath-lane", "west-street", "east-street", "market-street"],
+    "christian-street": ["heath-lane", "east-street", "manchester-road"],
+    "acton-avenue": ["andy-street", "west-street", "low-street"],
+    "manchester-road": ["east-street", "harbour-street", "christian-street"]
+  }
+}

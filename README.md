@@ -2,7 +2,7 @@
 
 The modern return of the original **Demon: The Ultimate Text Adventure**, conceived by Christian Timms and Andrew Davies.
 
-This repository begins with the surviving manual and city map in `original_assets/`. They are the source material for a small, funny, deterministic, choice-driven adventure about rescuing the Princess of Gaalway from the evil Mario Puzo.
+The surviving manual and city map are retained locally as private authoring references. They inform this small, funny, deterministic, choice-driven adventure about rescuing the Princess of Gaalway from the evil Mario Puzo, but are deliberately excluded from the public game release.
 
 ## Project guide
 
@@ -31,7 +31,7 @@ Then open [http://localhost:8000](http://localhost:8000). Choose options by clic
 
 To start from the beginning in a browser that has saved an older adventure, open [http://localhost:8000/?reset=1](http://localhost:8000/?reset=1). This clears only Demon’s saved progress, then removes the reset instruction from the address bar. Try the independent sample package at [http://localhost:8000/?game=wayfinder&reset=1](http://localhost:8000/?game=wayfinder&reset=1).
 
-The current build is a deliberately short vertical slice: City Gates, Low Street, the Market, comic characters, items, blocked routes, and a rescue sequence. Demon’s package illustrations are displayed at 320×200 source resolution with crisp pixel scaling and the strict 16-colour EGA palette.
+The current build is a deliberately short vertical slice: City Gates, Low Street, the Market, comic characters, items, blocked routes, and a rescue sequence. Demon’s location illustrations use the earlier 320×200 retro game-art style. Earlier scene versions are retained in `games/demon/assets/scenes/old/`.
 
 `game.js` is a generic deterministic runtime. It loads a selected game package, renders pages, applies generic state effects, validates its data, and saves progress in that package's own namespace. It contains no Demon story text, routes, item names, artwork paths, title, credits, map drawing, or map coordinates. See [the package specification](docs/engine-package-spec.md) and [authoring workflow](docs/authoring-workflow.md).
 
