@@ -7,9 +7,11 @@ import { restoreEarnedKnowledge, phrasebookEntries, learnCustom } from "./engine
 // Deterministic reusable runtime. It contains mechanics only; packages contain games.
 const ENGINE_VERSION = 1;
 let pkg, game, world, state, resume, splashTimer, choosing = false, cheatsEnabled = false, feedback = "", activeChallenge, directChoice, baseUrl;
+const cheatsAvailable = new URLSearchParams(location.search).get("cheats") === "1";
 const $ = id => document.querySelector(id);
 const clone = x => JSON.parse(JSON.stringify(x));
 const url = path => new URL(path, baseUrl).href;
+$("#cheat-button").hidden=!cheatsAvailable;$("#cheat-dialog").hidden=!cheatsAvailable;
 
 function initialState() { return normaliseHeldItem({ ...clone(game.playerStart), inventory: clone(game.playerStart.inventory ?? []), knownCustoms: clone(game.playerStart.knownCustoms ?? []), puzzles: clone(game.playerStart.puzzles ?? {}), bosses: clone(game.playerStart.bosses ?? {}) }); }
 function save() { localStorage.setItem(pkg.save.key, JSON.stringify(state)); }
@@ -61,7 +63,7 @@ function renderCheats() {
   selectAll.onclick=()=>{state.knownCustoms=allKnown?[]:customEntries.map(([id])=>id);resume=clone(state);save();render();renderCheats();};
   customEntries.forEach(([id,custom])=>{const button=document.createElement("button"),known=state.knownCustoms.includes(id);button.type="button";button.textContent=custom.phrase??id;button.setAttribute("aria-pressed",String(known));button.onclick=()=>{if(known)state.knownCustoms=state.knownCustoms.filter(x=>x!==id);else learnCustom(state,id);resume=clone(state);save();render();renderCheats();};customs.append(button);});
 }
-function openCheats() { renderCheats();openDialog("#cheat-dialog");$("#cheat-button").setAttribute("aria-expanded","true"); }
+function openCheats() { if(!cheatsAvailable)return;$("#cheat-dialog").hidden=false;renderCheats();openDialog("#cheat-dialog");$("#cheat-button").setAttribute("aria-expanded","true"); }
 function closeCheats() { closeDialog("#cheat-dialog");$("#cheat-button").setAttribute("aria-expanded","false");$("#cheat-button").focus(); }
 function renderInventory() {
   const items=$("#inventory-items"), details=$("#inventory-details");

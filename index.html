@@ -38,7 +38,7 @@
           <div class="inventory"><div class="inventory-copy"><span id="inventory-label">CARRYING</span><strong id="inventory"></strong></div><button id="inventory-button" class="icon-button" type="button" aria-label="Inventory" title="Inventory" aria-haspopup="dialog" aria-controls="inventory-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2" /></svg></button></div>
         </aside>
         <div class="footer-actions">
-          <button id="cheat-button" class="icon-button cheat-button" type="button" aria-label="Cheat controls" title="Cheat controls" aria-haspopup="dialog" aria-controls="cheat-dialog">
+          <button id="cheat-button" class="icon-button cheat-button" type="button" aria-label="Cheat controls" title="Cheat controls" aria-haspopup="dialog" aria-controls="cheat-dialog" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v4H7zM5 9h14v10H5z" /><path d="M9 13h6m-3-3v6" /></svg>
           </button>
           <button id="choice-toggle" class="choice-toggle" type="button" aria-controls="choices" aria-expanded="false">Choices</button>
@@ -76,7 +76,7 @@
         <button id="exit-game" class="settings-action" type="button">Exit game</button>
       </div>
     </dialog>
-    <dialog id="cheat-dialog" aria-labelledby="cheat-title">
+    <dialog id="cheat-dialog" aria-labelledby="cheat-title" hidden>
       <div class="map-header">
         <div>
           <p class="eyebrow">ADMIN CONTROLS</p>
