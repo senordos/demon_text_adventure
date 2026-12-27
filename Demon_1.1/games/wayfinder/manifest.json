@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "wayfinder",
+  "engine": { "id": "page-adventure", "minimumVersion": 1 },
+  "content": { "game": "game.json", "world": "map.json" },
+  "assets": { "root": "assets", "required": ["assets/title.svg", "assets/path.svg", "assets/map.svg"] },
+  "start": { "splashPage": "title", "introductionPage": "welcome", "restartPage": "title", "resumeDestination": "playerStart" },
+  "save": { "key": "wayfinder-example-v1" },
+  "presentation": {
+    "documentTitle": "Wayfinder — sample package",
+    "splash": { "eyebrow": "A PORTABLE EXAMPLE", "title": "WAYFINDER", "subtitle": "A TINY PAGE ADVENTURE", "byline": "A package for the page-adventure engine" },
+    "labels": { "gold": "TOKENS", "health": "SPIRIT", "inventory": "CARRYING", "choices": "Choices", "readStory": "Read story", "mapTitle": "Trail map", "mapEyebrow": "WAYFINDER'S CHART", "bookTitle": "Field notes", "bookEyebrow": "THINGS YOU HAVE LEARNED", "bookEmpty": "No field notes yet.", "customTitle": "Field note", "customEyebrow": "MAKE A CHOICE", "close": "Close ×", "restart": "Start again" },
+    "map": { "image": "assets/map.svg", "alt": "A simple trail map.", "markerLabel": "Current location" }
+  }
+}

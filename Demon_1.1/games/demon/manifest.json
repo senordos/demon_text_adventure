@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "id": "demon",
+  "engine": {
+    "id": "page-adventure",
+    "minimumVersion": 1
+  },
+  "content": {
+    "game": "game.json",
+    "world": "map.json"
+  },
+  "assets": {
+    "root": "assets",
+    "required": [
+      "assets/scenes/city-gates.png",
+      "assets/scenes/low-street.png",
+      "assets/scenes/low-street-broken-cart.png",
+      "assets/scenes/west-street.png",
+      "assets/scenes/west-street-ledger.png",
+      "assets/scenes/high-street.png",
+      "assets/scenes/acton-avenue.png",
+      "assets/scenes/manchester-road.png",
+      "assets/scenes/market-street.png",
+      "assets/scenes/wigan-street.png",
+      "assets/scenes/wigan-street-rugby-ground.png",
+      "assets/scenes/claire-rugby-file.png",
+      "assets/scenes/claire.png",
+      "assets/scenes/claire-chambers-welcome.png",
+      "assets/scenes/harbour-street.png",
+      "assets/scenes/harbour-street-mr-brown.png",
+      "assets/scenes/east-street.png",
+      "assets/scenes/rob.png",
+      "assets/scenes/rob-exit.png",
+      "assets/scenes/rob-successful-evening-ega.png",
+      "assets/scenes/christian-street.png",
+      "assets/scenes/christian-senor-dos-garage-welcome.png",
+      "assets/scenes/christian-key-mould.png",
+      "assets/scenes/christian-key-pour.png",
+      "assets/scenes/christian-key-finished.png",
+      "assets/scenes/heath-lane-gate.png",
+      "assets/scenes/heath-lane-laser-room.png",
+      "assets/scenes/freda-herbie-tea.png",
+      "assets/original-manual/manual_1.jpeg",
+      "assets/original-manual/manual_2.jpeg",
+      "assets/original-manual/manual_3.jpeg",
+      "assets/original-manual/manual_4.jpeg",
+      "assets/original-manual/manual_5.jpeg",
+      "assets/original-manual/manual_6.jpeg",
+      "assets/original-manual/manual_7.jpeg",
+      "assets/original-manual/map.jpeg",
+      "assets/scenes/mantar-throne-1.png",
+      "assets/scenes/mantar-throne-2.png",
+      "assets/scenes/mantar-throne-3.png",
+      "assets/scenes/mantar-throne-4.png",
+      "assets/scenes/heath-lane-open-door.png",
+      "assets/scenes/laura-art-shop-ega.png",
+      "assets/scenes/laura-art-shop-prism-ega.png",
+      "assets/scenes/market-street-booze-stall.png",
+      "assets/scenes/market-street-soap-stall.png",
+      "assets/maps/low-town-map-v2.svg",
+      "assets/maps/andy-avenues-map.svg"
+    ]
+  },
+  "start": {
+    "splashPage": "splash",
+    "introductionPage": "introduction",
+    "restartPage": "splash",
+    "resumeDestination": "playerStart"
+  },
+  "save": {
+    "key": "demon-1-1-experimental-save"
+  },
+  "verification": {
+    "navigationExpectations": "navigation-expectations.json"
+  },
+  "presentation": {
+    "documentTitle": "Demon 1.1 — Experimental Version",
+    "splash": {
+      "eyebrow": "VERSION 1.1 — EXPERIMENTAL",
+      "title": "DEMON",
+      "subtitle": "THE ULTIMATE TEXT ADVENTURE",
+      "byline": "A game by Christian Timms and Andrew Davies"
+    },
+    "labels": {
+      "gold": "GOLD",
+      "health": "HEALTH",
+      "inventory": "IN YOUR HANDS",
+      "choices": "Choices",
+      "readStory": "Read story",
+      "mapTitle": "Street map",
+      "mapEyebrow": "LOW TOWN NAVIGATION AUTHORITY",
+      "bookTitle": "Book of Old Customs",
+      "bookEyebrow": "A SMALL BOOK WITH LARGE OPINIONS",
+      "bookEmpty": "You have not yet recorded any Old Customs. People, signs, and successful shortcuts may teach you one.",
+      "customTitle": "Old Custom",
+      "customEyebrow": "TRY A CUSTOM YOU KNOW",
+      "close": "Close ×",
+      "restart": "Start again"
+    },
+    "map": {
+      "image": "assets/maps/low-town-map-v2.svg",
+      "alt": "Street map of Low Town.",
+      "markerLabel": "Current location",
+      "contexts": {
+        "andy-avenues": {
+          "image": "assets/maps/andy-avenues-map.svg",
+          "alt": "Map of Andy's Avenues. Arrows show one-way routes, and L, S and R identify the left, straight and right choices."
+        }
+      }
+    }
+  }
+}

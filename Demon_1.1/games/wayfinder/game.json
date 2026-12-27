@@ -1,0 +1,12 @@
+{
+  "meta": { "id": "wayfinder", "splashDurationMs": 800 },
+  "playerStart": { "page": "trailhead", "gold": 0, "health": 3, "inventory": ["compass"], "knownCustoms": [], "flags": {}, "puzzles": {} },
+  "items": { "compass": { "name": "Compass" }, "blue-stone": { "name": "Blue stone" } },
+  "customs": {}, "puzzles": {},
+  "pages": {
+    "title": { "location": "", "autoAdvance": "welcome", "variants": [{ "art": { "src": "assets/title.svg", "alt": "A star over a trail." }, "text": [], "choices": [] }] },
+    "welcome": { "location": "A short walk", "variants": [{ "art": { "src": "assets/path.svg", "alt": "A path between two hills." }, "text": ["This small package proves that the same engine can run a different adventure."], "choices": [{ "label": "Begin at the trailhead", "destination": "@resume" }] }] },
+    "trailhead": { "location": "Trailhead", "worldLocation": "trailhead", "variants": [{ "art": { "src": "assets/path.svg", "alt": "A trailhead." }, "text": ["A fork leads to a quiet hill."], "choices": [] }] },
+    "blue-hill": { "location": "Blue Hill", "worldLocation": "blue-hill", "variants": [{ "art": { "src": "assets/path.svg", "alt": "Blue Hill." }, "text": ["You find a small blue stone. It is not magical, but it is pleasingly blue."], "choices": [{ "label": "Pick up the blue stone", "destination": "blue-hill", "effects": [{ "type": "add-item", "item": "blue-stone" }] }] }] }
+  }
+}

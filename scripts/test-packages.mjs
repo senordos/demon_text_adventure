@@ -36,12 +36,16 @@ assert(resumeChoiceLabel(openingChoice,demon.playerStart,demon.playerStart,manif
 assert(resumeChoiceLabel(openingChoice,{...demon.playerStart,page:"low-street"},demon.playerStart,manifest.start) === "Continue the adventure", "A saved game must offer to continue.");
 assert(resumeChoiceLabel(openingChoice,{...demon.playerStart,gold:90},demon.playerStart,manifest.start) === "Continue the adventure", "Progress saved at the starting location must still be a continuation.");
 assert(generatedMapChoices(map, demon.pages["city-gates"], meetsNothing).some(c => c.mapDestination === "low-street"), "City Gates must offer Low Street.");
-const low = demon.pages["low-street"].variants[0], lesson = demon.pages["low-lesson"];
+const low = demon.pages["low-street"].variants.find(v => v.choices.some(c => c.destination === "low-lesson")), lesson = demon.pages["low-lesson"];
 assert(!low.text.join(" ").toLowerCase().includes("many hands make light work"), "Low Street must not reveal the saying before the conversation.");
 assert(low.choices.some(c => c.destination === "low-lesson" && !(c.effects ?? []).some(e => e.type === "learn-custom")), "Helping must lead to the conversation before learning.");
+assert(low.choices[0].effects?.some(e => e.type === "set-flag" && e.flag === "low-street-helped" && e.value), "Helping on Low Street must mark the cart as resolved.");
+const quietLowStreet = demon.pages["low-street"].variants.find(v => v.when?.flags?.some(f => f.flag === "low-street-helped"));
+assert(quietLowStreet?.art?.src === "assets/scenes/low-street.png" && quietLowStreet.choices.length === 0, "Resolved Low Street must use the quiet no-cart scene and have no character interaction.");
 assert(lesson.variants[0].text.join(" ").toLowerCase().includes("many hands make light work") && lesson.onEnter.some(e => e.type === "learn-custom" && e.custom === "many-hands-make-light-work"), "The conversation must teach the saying.");
 const harbour = demon.pages["harbour-street"].variants.at(-1), harbourLesson = demon.pages["harbour-lesson"];
 assert(!harbour.text.join(" ").toLowerCase().includes("if at first"), "Harbour Street must not reveal the saying before helping.");
+assert(harbour.art?.src === "assets/scenes/harbour-street-mr-brown.png", "The first Harbour Street visit must show Mr. Brown reaching for his net.");
 assert(harbour.choices.some(c => c.destination === "harbour-lesson" && !(c.effects ?? []).some(e => e.type === "learn-custom")), "Helping the fisherman must lead to the conversation before learning.");
 assert(harbourLesson.variants[0].text.join(" ").toLowerCase().includes("if at first") && harbourLesson.onEnter.some(e => e.type === "learn-custom" && e.custom === "try-try-again"), "The fisherman must teach the saying in the conversation.");
 validateWorldMap(map, demon.pages, () => {});
@@ -73,11 +77,11 @@ const requirePage = id => { if (!demon.pages[id]) throw new Error(`Demon walkthr
   "claire-chambers", "harbour-file-found", "east-street", "senor-dos-garage",
   "heath-lane-gate", "ten-heath-lane", "princess-rescued"
 ].forEach(requirePage);
-for (const from of ["wigan-street", "christian-street"]) {
+for (const from of ["wigan-street", "christian-street", "high-street"]) {
   const heathExit = map.locations[from].exits.find(edge => typeof edge !== "string" && edge.to === "heath-lane");
   assert(heathExit?.requires?.items?.includes("heath-lane-key"), `${from}: Heath Lane must require the same key.`);
 }
-const garage = demon.pages["senor-dos-garage"].variants.flatMap(v => v.choices).find(c => c.effects?.some(e => e.type === "add-item" && e.item === "heath-lane-key"));
+const garage = demon.pages["christian-key-pour"].variants.flatMap(v => v.choices).find(c => c.effects?.some(e => e.type === "add-item" && e.item === "heath-lane-key"));
 if (!garage) throw new Error("Demon walkthrough: garage must produce the Heath Lane key.");
 const finale = demon.pages["ten-heath-lane"].variants.flatMap(v => v.choices).find(c => c.destination === "mantar-throne");
 assert(finale, "Demon walkthrough: final boss route is missing.");
@@ -87,7 +91,8 @@ assert(mantar.variants.length === 5 && mantar.variants.every(v => v.choices.some
 const mantarDefeat = demon.pages["mantar-lava-defeat"];
 assert(mantar.variants.at(-1).choices.find(c => c.correct)?.destination === "mantar-lava-defeat", "Mantar's final response must lead to the lava defeat scene.");
 assert(mantarDefeat?.variants[0].choices.length === 1 && mantarDefeat.variants[0].choices[0].label === "Continue through door" && mantarDefeat.variants[0].choices[0].destination === "princess-rescued", "The lava defeat scene must continue through the door.");
-assert(demon.pages["princess-rescued"].variants[0].choices.length === 1 && demon.pages["princess-rescued"].variants[0].choices[0].destination === "@restart", "The tea reveal must finish with Start again only.");
+const endingChoices = demon.pages["princess-rescued"].variants[0].choices;
+assert(endingChoices.length === 2 && endingChoices.some(c => c.label === "See the original game art" && c.destination === "original-manual-1") && endingChoices.some(c => c.label === "Start again" && c.destination === "@restart"), "The ending must offer the original game art and a restart.");
 
 // Follow actual visible choices, effects and generated street exits from a clean start.
 for (const entrance of ["wigan-street", "christian-street"]) {
@@ -113,7 +118,7 @@ for (const entrance of ["wigan-street", "christian-street"]) {
   steps.splice(steps.indexOf("Offer Rob Whisky") + 1, 1, "Head for the door", "Read the sign above the door", "Leave for East Street");
   steps.splice(steps.indexOf("Play a game of snooker"), 0, "Go left past the empty barrels", "Go straight beneath the open sky", "Go right towards the distant barn");
   // West Street and East Street are not adjacent; travel through Market Street.
-  steps.splice(steps.length - 1, 1, "Go to Market Street", "Go to East Street", "Go to Christian Street", "Enter Señor Dos' Garage", "Ask Christian to melt the sword and make the Heath Lane key", "Return to Christian Street");
+  steps.splice(steps.length - 1, 1, "Go to Market Street", "Go to East Street", "Go to Christian Street", "Enter Señor Dos' Garage", "Offer Christian Soap with impression", "Offer Christian Sword", "Continue", "Continue", "Return to Christian Street");
   for (const label of steps) {
     const beforeGold = state.gold;
     if (label === "Offer Rob Whisky") assert(holdItem(state,"whisky"), "Must select whisky before offering it.");
@@ -121,7 +126,8 @@ for (const entrance of ["wigan-street", "christian-street"]) {
     if (label === "Hold down the edge of the branches with something flat so you can see.") assert(holdItem(state,"tennis-racket"), "Must hold Mark's racquet to find the golf course through the hedge.");
     if (label === "Offer Andy Dutch wooden clog") assert(holdItem(state,"dutch-wooden-clog"), "Must hold Mark's clog to steady Andy's table.");
     if (label === "Offer Andy Soap") assert(holdItem(state,"soap"), "Must hold the soap to make Andy's key impression.");
-    if (label === "Ask Christian to melt the sword and make the Heath Lane key") assert(holdItem(state,"sword"), "Must be able to hold the sword before melting it.");
+    if (label === "Offer Christian Soap with impression") assert(holdItem(state,"lock-pattern-rubbing"), "Must hold Andy's impression before offering it.");
+    if (label === "Offer Christian Sword") assert(holdItem(state,"sword"), "Must be able to hold the sword before melting it.");
     if (label === "Visit the big house") assert(!state.knownCustoms.includes("better-safe-than-sorry"), "Tea saying must not be learned before entering the house.");
     if (label === "Accept the tea and listen") assert(!state.knownCustoms.includes("better-safe-than-sorry"), "Tea saying must not be learned before the conversation.");
     step(label);
@@ -129,9 +135,9 @@ for (const entrance of ["wigan-street", "christian-street"]) {
     if (label === "Buy soap for 10 gold") assert(state.gold === beforeGold - 10 && state.inventory.includes("soap"), "Soap purchase must cost 10 gold and add soap.");
     if (label === "Offer Andy Dutch wooden clog") assert(!state.inventory.includes("dutch-wooden-clog") && state.heldItem === null, "Bracing Andy's table must immediately consume the selected Dutch clog and clear it from the player's hands.");
     if (label === "Offer Andy Soap") assert(!state.inventory.includes("soap") && state.inventory.includes("lock-pattern-rubbing"), "Andy must turn the soap into the key-pattern impression.");
-    if (label === "Ask Christian to melt the sword and make the Heath Lane key") assert(!state.inventory.includes("sword") && state.heldItem === null && state.inventory.includes("heath-lane-key"), "Making the key must consume the sword and clear it from the player's hands.");
+    if (label === "Offer Christian Sword") assert(!state.inventory.includes("sword") && state.heldItem === null && state.page === "christian-key-pour", "Melting the sword must clear the player's hands and show the pour.");
     if (label === "Accept the tea and listen") assert(state.knownCustoms.includes("better-safe-than-sorry"), "Tea conversation must teach its saying.");
-    if (label === "Use the fishing rope to secure the piano") assert(state.flags["becky-helped"] && state.inventory.includes("fishing-rope"), "Helping Becky must retain the rope and record her help.");
+    if (label === "Use the fishing rope to secure the piano") assert(state.flags["becky-helped"] && !state.inventory.includes("fishing-rope") && state.heldItem === null, "Helping Becky must tie up the rope and clear it from the player's hands.");
     if (label === "Help Mr. Brownie retrieve his net") {
       assert(state.gold === beforeGold + 30 && state.inventory.includes("fishing-rope"), "Fisherman must give 30 gold and the rope.");
       assert(state.flags["fisherman-rewarded"] && state.knownCustoms.includes("try-try-again"), "Fisherman reward and saying must be recorded.");
@@ -178,7 +184,7 @@ assert(openedHedge?.choices.some(c=>c.destination === "mark-golf" && !c.requires
 console.log("✓ Mark's five-item golf-bag swaps preserve the returned item and dialogue.");
 for (const [id, label] of [["low-street", "Help them move the cart"], ["harbour-street", "Help Mr. Brownie retrieve his net"], ["high-street", "Visit Laura’s art shop"], ["west-street", "Learn from Jade and take her prism lens"], ["manchester-road", "Enter T’Dog and t’Partridge"], ["manchester-road", "Visit the big house"], ["christian-street", "Enter Señor Dos' Garage"]]) {
   const page = demon.pages[id];
-  const variant = page.variants.at(-1);
+  const variant = page.variants.find(v => v.choices.some(c => c.label === label));
   assert(visibleStoryChoices(variant.choices, page, demon.pages, r => !r || Object.keys(r).every(k => k === "flagsAbsent")).some(c => c.label === label), `${id}: missing interaction ${label}`);
 }
 console.log("✓ Low Street and character interactions survive the runtime choice filter.");
@@ -234,7 +240,7 @@ for (const [id,reply] of [["sword","Tho won’t be no fighting here"],["fishing-
 }
 holdItem(offerState,"whisky"); assert(heldOffer(whiskyOffer,offerState,demon.items).action === "success" && heldOffer(whiskyOffer,offerState,demon.items).label === "Offer Rob Whisky", "Switching to whisky must update the offer and succeed.");
 assert(house.onEnter.some(e => e.type === "learn-custom" && e.custom === "you-dont-get-owt-for-nowt") && whiskyOffer.effects.some(e => e.type === "learn-custom" && e.custom === "job-worth-doing"), "Rob must teach both sayings at the appropriate points.");
-assert(house.variants.some(v => v.when?.flags?.some(f => f.flag === "rob-helped")), "Completed older Rob saves must return to a completed encounter.");
+assert(house.variants.some(v => v.when?.flags?.some(f => f.flag === "whisky-tasting-done")), "Completed whisky tastings must return to the aftermath scene.");
 console.log("✓ Rob's house, payment, retry and existing-progress checks passed.");
 for (const [id,label,flag] of [["booze-stall","Buy whisky for 20 gold","whisky-bought"],["soap-stall","Buy soap for 10 gold","soap-bought"]]) {
   const purchase=demon.pages[id].variants[0].choices.find(c=>c.label===label);
@@ -259,10 +265,11 @@ assert(reclaim?.showWhen?.itemsAbsent?.includes("sword") && reclaim.showWhen.ite
 for (const oldInventory of [["lock-pattern-rubbing"], ["lock-pattern-rubbing", "brass-key-blank"]]) {
   const old = { inventory: [...oldInventory], heldItem: null, flags: {} };
   for (const e of reclaim.effects) if (e.type === "add-item") old.inventory.push(e.item);
-  const keyVariant = demon.pages["senor-dos-garage"].variants.find(v => v.when?.items?.every(id => old.inventory.includes(id)));
-  const makeKey = keyVariant?.choices.find(c => c.effects?.some(e => e.type === "add-item" && e.item === "heath-lane-key"));
-  assert(makeKey, "Older saves with a rubbing, with or without a brass blank, must be able to make the key after reclaiming the sword.");
-  for (const e of makeKey.effects) { if (e.type === "remove-item") removeItem(old,e.item); if (e.type === "add-item") old.inventory.push(e.item); }
+  const mouldOffer = demon.pages["senor-dos-garage"].variants.at(-1).choices.find(c => c.successItem === "lock-pattern-rubbing");
+  const swordOffer = demon.pages["senor-dos-garage"].variants.find(v => v.when?.flags?.some(f => f.flag === "christian-has-mould")).choices.find(c => c.successItem === "sword");
+  const makeKey = demon.pages["christian-key-pour"].variants[0].choices[0];
+  assert(mouldOffer && swordOffer && makeKey, "Older saves with a rubbing, with or without a brass blank, must be able to make the key after reclaiming the sword.");
+  for (const e of [...mouldOffer.effects, ...swordOffer.effects, ...makeKey.effects]) { if (e.type === "remove-item") removeItem(old,e.item); if (e.type === "add-item") old.inventory.push(e.item); }
   assert(old.inventory.includes("heath-lane-key") && !old.inventory.includes("sword"), "Recovered sword must make the key.");
 }
 console.log("✓ Sword melting, held-item clearing and traded-sword recovery checks passed.");

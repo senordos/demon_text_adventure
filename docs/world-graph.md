@@ -1,4 +1,4 @@
-# Gaalway street graph
+# Low Town street graph
 
 `games/demon/map.json` is the canonical, runtime interpretation of the original hand-drawn city map. The game loads it through the Demon package and validates that every street connection is reciprocal. This document is a readable companion only; edit the package JSON map file when correcting a connection.
 

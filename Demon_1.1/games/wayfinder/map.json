@@ -1,0 +1,6 @@
+{
+  "locations": {
+    "trailhead": { "name": "Trailhead", "entryPage": "trailhead", "position": { "x": 160, "y": 200 }, "exits": ["blue-hill"] },
+    "blue-hill": { "name": "Blue Hill", "entryPage": "blue-hill", "position": { "x": 480, "y": 200 }, "exits": ["trailhead"] }
+  }
+}

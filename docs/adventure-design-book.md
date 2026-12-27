@@ -33,66 +33,36 @@ These five are the initial working set for the game. They are not yet wired into
 
 The first and final sayings are broadly familiar English sayings. The middle three carry the intended northern voice through **bairns**, **owt/nowt**, and **brass**. For each future custom, record the speaker or source, its normal teaching route, optional recognition shortcut, first puzzle, and voluntary hints before adding it to playable content.
 
-## Initial critical path — City Gates to 10 Heath Lane
+## Implemented critical path — City Gates to 10 Heath Lane
 
-This is the first complete paper design for a route through the game. It deliberately uses only a small portion of Gaalway: City Gates, Market Street, Wigan Street, Harbour Street, East Street, Christian Street, Heath Lane, and 10 Heath Lane. It is **not** a request to build these pages yet.
-
-The normal route teaches all five Old Customs. A player who recognises one at the relevant gateway may use the optional recognition shortcut instead, but the ordinary learning route always remains available.
+This section reflects the playable package. The key route uses the starting sword and Andy's soap lock-pattern impression; there is no brass-blank route.
 
 ```mermaid
 flowchart TD
-  A[P-01 City Gates<br/>The King's request] --> B[P-02 Market Street<br/>The brass merchant]
-  B --> C[P-03 Wigan Street<br/>Council counter]
-  C --> D[P-04 Claire's chambers<br/>A fair exchange]
-  D --> E[P-05 Harbour Street<br/>The filthy culvert]
-  E --> F[P-06 Claire's chambers<br/>Goodwill earned]
-  F --> G[P-07 Market Street<br/>Trade for brass blank]
-  G --> H[P-08 Market porter<br/>A problem too heavy]
-  H --> I[P-09 East Street<br/>The fallen cart]
-  I --> J[P-10 Christian Street<br/>Señor Dos' Garage]
-  J --> K[P-11 Heath Lane gate<br/>The correct key]
-  K --> L[P-12 Outside 10 Heath Lane<br/>The final problem]
-  L --> M[P-13 Divide the trouble]
-  M --> N[P-14 Rescue the Princess<br/>Win]
-
-  B -. teaches .-> O[You don't get owt for nowt]
-  B -. teaches .-> Q[Shy bairns get nowt]
-  C -. uses .-> Q
-  E -. teaches and uses .-> R[Where there's muck, there's brass]
-  G -. uses .-> O
-  H -. teaches .-> S[Many hands make light work]
-  I -. uses .-> S
-  F -. teaches .-> T[A trouble shared is a trouble halved]
-  L -. uses .-> T
+  king[City Gates: sword] --> christian[Señor Dos' Garage]
+  market[Market Street: soap] --> andy[Andy: lock-pattern impression]
+  acton[Acton house: tennis racquet] --> mark[Mark: Dutch wooden clog]
+  mark --> andy
+  andy --> christian
+  christian --> key[Heath Lane key]
+  key --> heath[Heath Lane]
+  heath --> ten[10 Heath Lane]
 ```
 
 ### Path at a glance
 
-| Page | Place and story beat | Old Custom | State gained or changed | Leads to |
-| --- | --- | --- | --- | --- |
-| P-01 | **City Gates.** The King gives the player the rescue task and identifies 10 Heath Lane as Puzo's address. | — | `rescue-quest-started` | Market Street |
-| P-02 | **Market Street.** A brass merchant has a key blank but will not hand it over. The Gatekeeper reacts to the player's questions. | Learns **You don't get owt for nowt** from the merchant; learns **Shy bairns get nowt** from the Gatekeeper. | `needs-fair-exchange`; `custom-shy-bairns` | Wigan Street |
-| P-03 | **Wigan Street council counter.** A clerk knows where Claire is, but will not volunteer it. | Uses **Shy bairns get nowt**: ask plainly for the appointment. | `claire-introduced` | Claire's chambers |
-| P-04 | **Claire's chambers.** Claire will help with the final notice, but her important file has gone missing near the harbour. | Uses the idea behind **You don't get owt for nowt**: offer a fair service rather than demand help. | `claire-file-quest` | Harbour Street |
-| P-05 | **Harbour Street culvert.** A cleaner points out that valuable things can turn up in unpleasant places. The player searches the filthy culvert for Claire's file. | Learns and uses **Where there's muck, there's brass**. | `claire-file-found` | Claire's chambers |
-| P-06 | **Claire's chambers, returned.** Claire receives her file, promises to defeat Puzo's notice later, and explains that big problems need sharing. | Learns **A trouble shared is a trouble halved**. | `claire-goodwill`; `legal-authorisation`; `custom-trouble-shared` | Market Street |
-| P-07 | **Market Street, returned.** The legal authorisation lets the player make a fair exchange for the brass blank. | Uses **You don't get owt for nowt**. | `brass-key-blank` | Market porter |
-| P-08 | **Market porter.** A porter cannot move a delivery safely alone and points the player towards the stranded cart on East Street. | Learns **Many hands make light work**. | `custom-many-hands` | East Street |
-| P-09 | **East Street.** The player helps the cart driver secure and move the fallen cart. In gratitude, the driver gives a rubbing of the unusual lock pattern. | Uses **Many hands make light work**. | `lock-pattern-rubbing`; `cart-driver-goodwill` | Christian Street |
-| P-10 | **Señor Dos' Garage, Christian Street.** Christian combines the brass blank and rubbing, making the Heath Lane key. He agrees to help at 10 Heath Lane because the player helped the town. | — | `heath-lane-key`; `christian-goodwill` | Heath Lane gate |
-| P-11 | **Heath Lane gate.** The properly cut key opens the route north. | Physical key puzzle; voluntary hints available after a failed attempt. | `heath-lane-open` | Outside 10 Heath Lane |
-| P-12 | **Outside 10 Heath Lane.** The player discovers Puzo's rescue problem has several simultaneous parts. The normal exploration choices reveal each part; the Old Custom shortcut identifies the solution immediately. | Uses **A trouble shared is a trouble halved**. | `rescue-plan-understood` | Divide the trouble |
-| P-13 | **Divide the trouble.** The player assigns Christian, Claire, themself, and the Princess one practical role each. | Pays off relationships earned along the route. | `ironwork-ready`; `notice-defeated`; `guards-occupied`; `inner-latch-ready` | Rescue the Princess |
-| P-14 | **The Princess is rescued.** The door opens and the story reaches its true ending. | — | `princess-rescued` | Epilogue / restart |
+| Step | Place and story beat | State gained or changed | Leads to |
+| --- | --- | --- | --- |
+| 1 | **City Gates.** King Herbie begins the rescue and gives the player the sword and 100 gold. | `sword` | Market Street and the wider town |
+| 2 | **Acton house and Mark's green.** Take Mark's tennis racquet, use it to reach him, and trade it for the Dutch wooden clog. | `dutch-wooden-clog`; `mark-helped`; **A bird in the hand is worth two in the bush** | Andy Street |
+| 3 | **Andy Street.** Use the clog to level Andy's snooker table. | `andy-helped` | Andy's key impression |
+| 4 | **Market Street and Andy Street.** Buy soap, then offer it to Andy so he can press his spare key into it. | `lock-pattern-rubbing` | Señor Dos' Garage |
+| 5 | **Señor Dos' Garage.** Christian melts the starting sword and uses the soap impression to make the key. | `heath-lane-key`; `christian-goodwill` | Heath Lane gate |
+| 6 | **Heath Lane gate.** Use the correctly cut key. | Heath Lane opened | 10 Heath Lane |
 
-### Critical design rules for this path
-
-- P-02 through P-10 are the normal learning route. The player must be able to complete it without already knowing any saying.
-- At least **Shy bairns get nowt**, **Where there's muck, there's brass**, and **Many hands make light work** are directly taught by named characters before their ordinary use.
-- **You don't get owt for nowt** and **A trouble shared is a trouble halved** provide the larger structural ideas: fair exchange and the final cooperative rescue.
-- Every page has a safe return route or a recoverable failure response. No wrong choice may make the story unwinnable.
-- Every major gate will receive the attempt-count and voluntary-hint behaviour defined in the Old Customs specification.
-- The eventual playable pages may be split or combined to meet the mobile text budget, but their IDs, state changes, and links should preserve this critical path unless the story map is deliberately revised.
+- The sword, soap, Dutch wooden clog, and tennis racquet are recoverable or can be reacquired where the playable game permits; no wrong choice should make the story unwinnable.
+- The Heath Lane lock supports attempt-counted, voluntary hints as defined in the Old Customs specification.
+- Update this reference when the executable package changes; `games/demon/game.json` remains authoritative.
 
 ## Planned finale seed — 10 Heath Lane
 

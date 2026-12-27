@@ -4,7 +4,7 @@
 
 This is a new game built from the surviving original design, not an attempt to pretend that unfinished teenage code was complete. The original material is authoritative for its title, premise, starting kit, original map, and deterministic numbered-choice format. New story and puzzles will be written around it in the same affectionate spirit.
 
-**Canonical opening:** The King of Gaalway's daughter, the Princess of Gaalway, has been kidnapped by the evil Mario Puzo. The player must rescue her. They begin at the City Gates with 100 gold pieces and a sword.
+**Canonical opening:** The King of Low Town's daughter, the Princess of Low Town, has been kidnapped by the evil Mario Puzo. The player must rescue her. They begin at the City Gates with 100 gold pieces and a sword.
 
 **Original design promises to retain:** follow the map; navigate the city; find clues; collect objects; stay alive; numbered choices; a game that can be learned through replay.
 
@@ -22,7 +22,7 @@ The opening splash screen carries the full title, **Demon: The Ultimate Text Adv
 
 ## 3. World seed
 
-The city is Gaalway. Its recovered street names are:
+The city is Low Town. Its recovered street names are:
 
 - **City Gates** at the south entrance.
 - **Low Street** and **Harbour Street** along the southern edge.
@@ -80,7 +80,7 @@ No prose should silently modify state. No choice should dead-end the player with
 
 ## 7. Initial content questions to settle later
 
-- Is “Gaalway” intentionally spelled with two As, and should it remain so? (Default: yes.)
+- The city is named “Low Town”.
 - Which parts of the recovered map are routes versus district labels?
 - Does the Princess have a recorded name or personality in the original code/manual?
 - Is Mario Puzo a demon, a person, a title, or something cheerfully less sensible?

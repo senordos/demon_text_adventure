@@ -61,7 +61,7 @@ Every person in the game needs a character card with **a fact**, **something fun
 | Skills | Diagnoses wheels, axles, gates, pulleys, winches, ropes, and other practical contraptions; offers grounded engineering advice. |
 | Limits | Needs the correct parts, a safe working space, or a reason not to repair something in the most expensive possible way. |
 | Voice | Practical, curious, and ready with an analogy involving a wheel that has definitely failed before. |
-| Story anchors | Turns the brass key blank and East Street lock-pattern rubbing into the Heath Lane key; explains why a normal key will not satisfy the gate. |
+| Story anchors | Melts the starting sword and uses Andy's soap lock-pattern impression to make the Heath Lane key; explains why a normal key will not satisfy the gate. |
 | Maxim relationship | Can teach a practical saying about preparation, leverage, or not trusting a wheel simply because it is round. |
 | Scene use | Christian Street arrival, Señor Dos' Garage introduction/advice, and the key-cutting exchange after the player brings both materials. |
 
@@ -89,7 +89,7 @@ These cards gather what is known; “to develop” is intentional, not an invita
 | Person | Fact | Funny detail or possibility | Player learns or obtains |
 | --- | --- | --- | --- |
 | Claire | Solicitor; Christian's cousin, who rode with him at Culcheth Linear Park. | Sends the player to Laura, who sends them straight back. | Legal help after her file is recovered; teaches the shared rescue plan and the warning not to claim victory too soon. |
-| Christian | Works on mechanical problems at Señor Dos' Garage. | Wouldn't go to his guitar lesson; Becky learned instead. | Cuts the Heath Lane key from a blank and lock-pattern rubbing. |
+| Christian | Works on mechanical problems at Señor Dos' Garage. | Wouldn't go to his guitar lesson; Becky learned instead. | Melts the starting sword and uses Andy's lock-pattern impression to make the Heath Lane key. |
 | Andy | Christian's cousin; they played snooker together. | Snooker encounter to develop. | Clue or useful contribution to develop. |
 | Becky (Rebecca) | Plays any instrument; patient and a good listener, especially with children; drinks only Château Talbot while playing. | Learned guitar because Christian wouldn't go for his lesson. | A story about listening and patience; its use in the adventure is to develop. |
 | Laura | Makes art and attended art college. | Failed her exams and applied; sends the player back to Claire. | Teaches “All that glitters is not gold” while examining a gilded frame. |
@@ -97,9 +97,6 @@ These cards gather what is known; “to develop” is intentional, not an invita
 | Queen Freda | The supposed Princess is actually Queen Freda, revealed at the end. | Her reaction to the misunderstanding is to develop. | Her contribution to the ending and rescue is to develop. |
 | Makinas Mantar | The villain connected with No. 10 Heath Lane. | Comic character and motives to develop. | Clues or information obtainable from him are to develop. |
 | Gatekeeper | Gives advice in the current game. | Comic detail to develop. | Points the player towards Claire and teaches a saying in the current route. |
-| Brass merchant | Has a key blank in the current game. | Comic detail to develop. | Brass key blank in exchange for Claire's authorisation. |
-| Market porter | Knows about the stranded delivery. | Comic detail to develop. | Points towards East Street and teaches “many hands make light work”. |
-| Cart driver | Has a stranded cart on East Street. | Comic detail to develop. | Gives the lock-pattern rubbing after being helped. |
 | Harbour cleaner | Knows about the culvert in the current game. | Comic detail to develop. | Advice leading to Claire's missing file. |
 | Council clerk | Works at the Wigan Street counter in the current game. | Reluctance to volunteer information. | Helps direct the player to Claire. |
 | Jade | Studies reflected light on West Street. | To develop with the user. | Teaches careful observation and “Don't put all your eggs in one basket”. |

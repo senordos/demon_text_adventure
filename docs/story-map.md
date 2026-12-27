@@ -5,18 +5,14 @@ This is an authoring reference, not runtime data. The executable pages are in [`
 ```mermaid
 flowchart TD
   intro([King's request]) --> gates[City Gates]
-  gates --> market[Market Street]
-  market --> gatekeeper[Gatekeeper: learn shy bairns]
-  market --> wigan[Wigan Street Council]
-  wigan --> claire[Claire's chambers]
-  claire --> harbour[Harbour Street]
-  harbour --> file[Recover Claire's file]
-  file --> claire
-  claire --> authorisation[Legal authorisation]
-  authorisation --> merchant[Brass merchant: key blank]
-  merchant --> east[East Street cart]
-  east --> rubbing[Lock-pattern rubbing]
-  rubbing --> garage[Señor Dos' Garage]
+  gates --> sword[Sword]
+  gates --> market[Market Street: soap]
+  gates --> acton[Acton house: tennis racquet]
+  acton --> mark[Mark: Dutch wooden clog]
+  mark --> andy[Andy: lock-pattern impression]
+  market --> andy
+  sword --> garage[Señor Dos' Garage]
+  andy --> garage
   garage --> key[Heath Lane key]
   key --> heath[Heath Lane]
   heath --> ten[10 Heath Lane]
@@ -25,8 +21,8 @@ flowchart TD
 
 ## Current truth
 
-- Claire is implemented: the player can meet her on Wigan Street, recover her missing file from Harbour Street, and obtain legal authorisation.
-- Christian is implemented at Señor Dos' Garage: a brass key blank plus the East Street rubbing produce the Heath Lane key.
+- Claire is implemented: the player can meet her on Wigan Street, recover her missing file from the rugby ground, and gain her help and the rescue-plan sayings.
+- Christian is implemented at Señor Dos' Garage: the starting sword plus Andy's soap lock-pattern impression produce the Heath Lane key.
 - The street map is not represented by arrows above. It is a separate physical topology in `games/demon/map.json`; it controls every travel option and lock.
 - The final rescue content exists in the package. `a trouble shared is a trouble halved` is the intended cooperative ending knowledge.
 

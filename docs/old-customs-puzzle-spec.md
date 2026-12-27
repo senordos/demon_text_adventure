@@ -47,9 +47,9 @@ The lock is an attemptable puzzle.
 1. The player tries to align an unsuitable key. It fails and records the first attempt; no hint appears.
 2. On a return visit, they may ask for a hint: “Someone on Christian Street makes a living from things with teeth.”
 3. On a further voluntary request: “At Señor Dos' Garage, ask Christian about the lock's alignment. He will want something to copy.”
-4. Final strong hint: “The East Street cart has a rubbing of the lock pattern. Christian can use it with the brass blank.”
+4. Final strong hint: “Andy can press his spare key into soap to record the pattern. Christian can use that impression with your sword.”
 
-The normal solution remains: obtain the brass blank, acquire the rubbing, ask Christian to make the correctly cut key, and use it at the gate. A future Old Custom puzzle follows the same pattern, but its successful condition is knowledge rather than an item.
+The normal solution remains: obtain soap, help Andy and use it to record the lock pattern, then ask Christian to make the correctly cut key from that impression and the starting sword. A future Old Custom puzzle follows the same pattern, but its successful condition is knowledge rather than an item.
 
 ## Generic engine contract
 

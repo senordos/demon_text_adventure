@@ -64,6 +64,8 @@ h1 { margin: 0; color: var(--red); font: clamp(4rem, 14vw, 7.5rem)/.75 Georgia, 
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+.game-screen:has(.art[src*="/original-manual/"]) { grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr); }
+.art[src*="/original-manual/"] { width: 100%; max-width: none; height: min(72vh, 60rem); aspect-ratio: auto; object-fit: contain; image-rendering: auto; }
 .scene-copy { grid-column: 2; grid-row: 1; align-self: center; }
 .location { margin: 0 0 .7rem; color: #ef5c5d; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .narrative { max-width: 43rem; color: var(--paper); font-size: clamp(.84rem, 1.55vw, 1rem); line-height: 1.6; }
@@ -136,6 +138,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .8); }
 .cheat-section-heading button { margin: -.25rem 0 .35rem; padding: .3rem .45rem; border: 1px solid var(--line); color: var(--gold); background: #171313; font: inherit; font-size: .7rem; cursor: pointer; }
 .cheat-section-heading button:hover, .cheat-section-heading button:focus-visible { border-color: var(--gold); outline: none; }
 .cheat-list { display: grid; gap: .4rem; }
+.cheat-location-group { display: grid; gap: .4rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+.cheat-location-group:last-child { padding-bottom: 0; border-bottom: 0; }
+.cheat-location-group h4 { margin: 0; color: #b7a98c; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .cheat-list button { width: 100%; min-height: 2.5rem; padding: .5rem .65rem; border: 1px solid var(--line); color: var(--paper); background: #171313; font: inherit; text-align: left; cursor: pointer; }
 .cheat-list button:hover, .cheat-list button:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
 .cheat-list button[aria-pressed="true"] { border-color: var(--green); color: var(--green-bright); }
@@ -183,6 +188,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .8); }
     object-fit: contain;
     object-position: top center;
   }
+  .art[src*="/original-manual/"] { width: 100%; height: auto; max-height: 65dvh; object-fit: contain; }
   .scene-copy { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: .85rem 1rem; }
   .location { margin-bottom: .55rem; font-size: .75rem; }
   .narrative { font-size: .9rem; line-height: 1.55; }

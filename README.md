@@ -2,7 +2,7 @@
 
 The modern return of the original **Demon: The Ultimate Text Adventure**, conceived by Christian Timms and Andrew Davies.
 
-The surviving manual and city map are retained locally as private authoring references. They inform this small, funny, deterministic, choice-driven adventure about rescuing the Princess of Gaalway from the evil Mario Puzo, but are deliberately excluded from the public game release.
+The surviving manual and city map are included in the game as an optional gallery after the ending. They also inform this small, funny, deterministic, choice-driven adventure about rescuing the Princess of Low Town from the evil Mario Puzo.
 
 ## Project guide
 

@@ -30,8 +30,12 @@ export function visibleStoryChoices(choices, page, pages, meetsRequirements) {
   });
 }
 
-export function generatedMapChoices(world, page, meetsRequirements) {
+export function generatedMapChoices(world, page, meetsRequirements, pageId) {
   if (page.mapExits === false) return [];
+  if (page.worldLocation && pageId && world.locations[page.worldLocation]?.entryPage !== pageId) {
+    const street = world.locations[page.worldLocation];
+    return street ? [{ label: "Return to " + street.name, destination: street.entryPage, navigation: "travel", mapDestination: page.worldLocation }] : [];
+  }
   const location = world.locations[pageLocationId(page)];
   if (!location) return [];
   return location.exits.map(normaliseExit).map(exit => {

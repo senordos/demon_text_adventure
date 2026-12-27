@@ -9,11 +9,19 @@
       "custom": "go-the-extra-mile"
     },
     {
+      "flag": "becky-helped",
+      "custom": "a-problem-shared-is-a-problem-halved"
+    },
+    {
+      "flag": "becky-helped",
+      "custom": "own-medicine"
+    },
+    {
       "flag": "mark-helped",
       "custom": "bird-in-hand"
     },
     {
-      "flag": "jade-helped",
+      "flag": "learn-to-use-prism",
       "custom": "eggs-one-basket"
     },
     {
@@ -26,6 +34,10 @@
     },
     {
       "flag": "laura-message",
+      "custom": "all-that-glitters"
+    },
+    {
+      "flag": "laura-mystery-asked",
       "custom": "all-that-glitters"
     }
   ],
@@ -48,15 +60,7 @@
     },
     "lost-legal-file": {
       "name": "Claire's legal file",
-      "description": "A damp but determined collection of papers recovered from a harbour culvert."
-    },
-    "legal-authorisation": {
-      "name": "Legal authorisation",
-      "description": "Claire's properly stamped authorisation concerning the rescue."
-    },
-    "brass-key-blank": {
-      "name": "Brass key blank",
-      "description": "A small brass key with potential but not enough teeth."
+      "description": "A file on Makinas Mantar."
     },
     "lock-pattern-rubbing": {
       "name": "Soap with impression",
@@ -98,17 +102,9 @@
       "name": "Borrelplank",
       "description": "A sturdy Dutch snack board, still carrying the faint ambition of cheese and pickles."
     },
-    "claude-glass": {
-      "name": "Claude glass",
-      "description": "A small dark convex artist's mirror. It turns a landscape into a composed little painting."
-    },
-    "prism-lens": {
-      "name": "Prism lens",
-      "description": "Jade's small glass prism. It splits reflected light into clear paths through a busy pattern."
-    },
-    "artist-supplies": {
-      "name": "Artist's supplies",
-      "description": "A pocket sketchbook, charcoal sticks, and a small selection of paints from Laura's shop."
+    "laura-prism": {
+      "name": "Prism",
+      "description": "A small glass prism from Laura's table. It glistens when sunlight catches it."
     },
     "tennis-racket": {
       "name": "Tennis racquet",
@@ -146,17 +142,23 @@
       "completion": "is a trouble halved.",
       "meaning": "Divide a large problem into practical roles and ask trusted people to help."
     },
+    "a-problem-shared-is-a-problem-halved": {
+      "phrase": "A problem shared is a problem halved.",
+      "opening": "A problem shared...",
+      "completion": "is a problem halved.",
+      "meaning": "Share a difficult problem so that help makes it more manageable."
+    },
     "try-try-again": {
       "phrase": "If at first you don’t succeed, try, try again.",
       "opening": "If at first you don’t succeed...",
       "completion": "try, try again.",
       "meaning": "A failed attempt can teach you how to try again."
     },
-    "look-before-you-leap": {
-      "phrase": "Look before you leap.",
-      "opening": "Look before you...",
-      "completion": "leap.",
-      "meaning": "Examine a situation before acting."
+    "measure-twice-cut-once": {
+      "phrase": "Measure twice, cut once.",
+      "opening": "Measure twice...",
+      "completion": "cut once.",
+      "meaning": "Check your setup carefully before making a change that is hard to undo."
     },
     "job-worth-doing": {
       "phrase": "If a job’s worth doing, it’s worth doing well.",
@@ -231,11 +233,21 @@
     },
     "lava-room": {
       "hints": [
-        "Becky at the pub knows how to listen and wait.",
-        "Jade on High Street knows how to spot the beam pattern.",
-        "Mark on Acton Avenue can lend you something to reach the switch."
+        "Ahhh ha ha, Jade is the only one who has ever beaten me",
+        "Jade at the Gilded Ledger on West Street knows what to do",
+        "Seriously!? Spelling it out, get the prism from Laura, Jade will show you how to use it, come here!"
       ]
     },
+    "mantar-phrases": {
+      "hintsWithoutAttempt": true,
+      "hints": [
+        "Mantar's promises are uncertain. Find Mark beyond the hedges on Acton Avenue to learn a saying about valuing what you have. The house on Acton Avenue can help you reach him."
+      ]
+    },
+    "mantar-armour": { "hintsWithoutAttempt": true, "hints": ["Mantar trusts the shine of his armour. Visit Laura's art shop on High Street to learn her saying about appearances."] },
+    "mantar-boast": { "hintsWithoutAttempt": true, "hints": ["Mantar is claiming victory too soon. Visit Claire's chambers on Wigan Street, follow her leads to find her file at the rugby ground, then accept her help to learn her saying about counting chickens."] },
+    "mantar-crystal": { "hintsWithoutAttempt": true, "hints": ["Mantar has put all his power in one place. Take Laura's prism to Jade at the Gilded Ledger on West Street and ask her how to use it; she knows a saying about relying on one plan."] },
+    "mantar-medicine": { "hintsWithoutAttempt": true, "hints": ["Mantar is using your own tactic against you. Talk to Becky at the Dog and Partridge on Manchester Road and help secure her piano with the fishing rope from Mr. Brownie on Harbour Street."] },
     "rolling-piano": {
       "hints": [
         "Something flexible could tie the piano to the hook."
@@ -249,7 +261,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/gates.png",
+            "src": "assets/scenes/city-gates.png",
             "alt": "A stone-walled city entrance with ornate golden gates."
           },
           "text": [],
@@ -262,11 +274,11 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/gates.png",
+            "src": "assets/scenes/city-gates.png",
             "alt": "A stone-walled city entrance with ornate golden gates."
           },
           "text": [
-            "The Princess of Gaalway has been kidnapped by the evil Makinas Mantar. The King has selected you for the rescue because you were the only person near the palace who owned a sword.",
+            "The Princess of Low Town has been kidnapped by the evil Makinas Mantar. The King has selected you for the rescue because you were the only person near the palace who owned a sword.",
             "It is a perfectly adequate reason to begin an adventure."
           ],
           "choices": [
@@ -281,15 +293,32 @@
     },
     "city-gates": {
       "location": "City Gates",
+      "onEnter": [
+        { "type": "set-flag", "flag": "city-gates-visited", "value": true }
+      ],
       "variants": [
         {
+          "when": {
+            "flags": [{ "flag": "city-gates-visited" }]
+          },
           "art": {
-            "src": "assets/scenes/retro/gates.png",
+            "src": "assets/scenes/city-gates.png",
             "alt": "A stone-walled city entrance with ornate golden gates."
           },
           "text": [
-            "King Herbie stands beneath the Golden Gates. “The Princess has been taken by Makinas Mantar to No. 10 Heath Lane. Take this sword and 100 gold pieces.”",
-            "“The sword is not for fighting. Start on Low Street or Harbour Street, then visit the market.”"
+            "You’re back at the City Gates. The guard studies you, then the road beyond them. “Thinking of leaving?”",
+            "“Not that I’m judging,” he adds. “I thought the king gave you a job?”"
+          ],
+          "choices": []
+        },
+        {
+          "art": {
+            "src": "assets/scenes/city-gates.png",
+            "alt": "A stone-walled city entrance with ornate golden gates."
+          },
+          "text": [
+            "The King stands beneath the Golden Gates. “The Princess has been taken hostage by Makinas Mantar. Take these 100 gold pieces.”",
+            "“I recommend you start on Low Street or Harbour Street.”"
           ],
           "choices": []
         }
@@ -299,9 +328,20 @@
       "location": "Low Street",
       "variants": [
         {
+          "when": { "customs": ["many-hands-make-light-work"] },
+          "art": { "src": "assets/scenes/low-street.png", "alt": "A quiet cobbled Low Street beside the town walls." },
+          "text": ["Low Street lies quiet beneath the town walls, its cobbles leading on between the old stone buildings."],
+          "choices": []
+        },
+        {
+          "when": {
+            "flagsAbsent": [
+              "low-street-helped"
+            ]
+          },
           "art": {
-            "src": "assets/scenes/old/low-street.png",
-            "alt": "A cobbled street beside the town walls."
+            "src": "assets/scenes/low-street-broken-cart.png",
+            "alt": "Ringo and Sylvester work together on a cart with a broken wheel on Low Street."
           },
           "text": [
             "Ringo the porter and Sylvester, his neighbour, are trying to fix a cart with a stubborn wheel.",
@@ -310,9 +350,33 @@
           "choices": [
             {
               "label": "Help them move the cart",
-              "destination": "low-lesson"
+              "destination": "low-lesson",
+              "effects": [
+                {
+                  "type": "set-flag",
+                  "flag": "low-street-helped",
+                  "value": true
+                }
+              ]
             }
           ]
+        },
+        {
+          "when": {
+            "flags": [
+              {
+                "flag": "low-street-helped"
+              }
+            ]
+          },
+          "art": {
+            "src": "assets/scenes/low-street.png",
+            "alt": "A quiet cobbled Low Street beside the town walls."
+          },
+          "text": [
+            "Low Street lies quiet beneath the town walls, its cobbles leading on between the old stone buildings."
+          ],
+          "choices": []
         }
       ]
     },
@@ -321,24 +385,110 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/west.png",
+            "src": "assets/scenes/west-street-ledger.png",
             "alt": "A quiet street near the town walls."
           },
           "text": [
-            "Jade points to the prism's separate beams. Don't put all your eggs in one basket, she says: power gathered in one bright place can be broken in one blow.",
-            "Jade is studying reflected light in a shop window. “Look before you leap,” she says.",
-            "She turns a small prism in the light, watching the bright lines divide into safe gaps."
+            "A brass sign above one shop reads THE GILDED LEDGER.",
+            "Tax, Titles, Estates & Dragon-Hoard Reorganisation.",
+            "“Keep your gold. Lose only the paperwork.”"
           ],
           "choices": [
             {
-              "label": "Learn from Jade and take her prism lens",
+              "label": "Enter The Gilded Ledger",
+              "destination": "gilded-ledger"
+            }
+          ]
+        }
+      ]
+    },
+    "gilded-ledger": {
+      "location": "The Gilded Ledger, West Street",
+      "worldLocation": "west-street",
+      "variants": [
+        {
+          "when": {
+            "flags": [
+              { "flag": "learn-to-use-prism" }
+            ]
+          },
+          "art": {
+            "src": "assets/scenes/jade-office-ega.png",
+            "alt": "Jade in her candlelit ledger office, surrounded by bookshelves and files."
+          },
+          "text": [
+            "Jade has returned to her ledgers, leaving a neat diagram of reflected beams on the counter."
+          ],
+          "choices": [
+            {
+              "label": "Return to West Street",
+              "destination": "west-street"
+            }
+          ]
+        },
+        {
+          "when": {
+            "items": ["laura-prism"]
+          },
+          "art": {
+            "src": "assets/scenes/jade-office-ega.png",
+            "alt": "Jade in her candlelit ledger office, surrounded by bookshelves and files."
+          },
+          "text": [
+            "Inside, you meet Jade among orderly ledgers and carefully counted coins.",
+            "She spots the prism. “Where did you get that!?”",
+            "You ask more about it. “Laura was having problems with light in her shop. I used to use this when I was young to redirect the alarm light beams so I could sneak some biscuits. Allegedly.”"
+          ],
+          "choices": [
+            {
+              "label": "Ask Jade how to use the prism",
+              "destination": "jade-prism-lesson"
+            },
+            {
+              "label": "Return to West Street",
+              "destination": "west-street"
+            }
+          ]
+        },
+        {
+          "art": {
+            "src": "assets/scenes/jade-office-ega.png",
+            "alt": "Jade in her candlelit ledger office, surrounded by bookshelves and files."
+          },
+          "text": [
+            "Inside, you meet Jade among orderly ledgers and carefully counted coins.",
+            "Over a nice chat, she explains that safely investing gold means spreading it carefully and never risking more than you can afford to lose."
+          ],
+          "choices": [
+            {
+              "label": "Return to West Street",
+              "destination": "west-street"
+            }
+          ]
+        }
+      ]
+    },
+    "jade-prism-lesson": {
+      "location": "The Gilded Ledger, West Street",
+      "worldLocation": "west-street",
+      "variants": [
+        {
+          "art": {
+            "src": "assets/scenes/jade-prism-lesson-ega.png",
+            "alt": "Candlelight is focused through a magnifying glass and redirected by a glass prism."
+          },
+          "text": [
+            "Jade focuses candlelight through a magnifying glass, then turns the prism until its exit beam clears the edge of the desk. “The angle matters more than the brightness,” she says.",
+            "“Measure twice, cut once. Set the prism carefully before you rely on it. And don’t put all your eggs in one basket: have another plan ready if the first one fails.”"
+          ],
+          "choices": [
+            {
+              "label": "Thank Jade and return to West Street",
               "destination": "west-street",
-              "showWhen": { "flagsAbsent": ["jade-helped"] },
               "effects": [
-                { "type": "learn-custom", "custom": "look-before-you-leap" },
+                { "type": "learn-custom", "custom": "measure-twice-cut-once" },
                 { "type": "learn-custom", "custom": "eggs-one-basket" },
-                { "type": "add-item", "item": "prism-lens" },
-                { "type": "set-flag", "flag": "jade-helped", "value": true }
+                { "type": "set-flag", "flag": "learn-to-use-prism", "value": true }
               ]
             }
           ]
@@ -350,7 +500,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/high.png",
+            "src": "assets/scenes/high-street.png",
             "alt": "A street near the old town walls."
           },
           "text": [
@@ -368,15 +518,17 @@
     "andy-street": {
       "location": "Andy's Avenues: The Crossroads",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 470, "y": 335 },
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-crossroads-ega.png",
+            "src": "assets/scenes/andy-1-crossroads.png",
             "alt": "The Crossroads in Andy's Avenues."
           },
           "text": [
             "A crooked signpost offers Certain Doom, Horrible Peril and Mild Inconvenience. A fourth arrow promises a gift shop, closed for lunch. Someone has written YOU ARE HERE in a puddle.",
-            "Left, empty barrels line a path beneath open sky. Straight ahead, fog rolls across a moor. Right, a hedge follows a winding lane."
+            "Left, empty barrels lead to a sundial. Straight ahead, a lane winds away beside a hedge. Right, a gate in the stone wall leads towards a foggy moor."
           ],
           "choices": [
             {
@@ -384,12 +536,12 @@
               "destination": "andy-avenue-two"
             },
             {
-              "label": "Go straight towards the moor",
-              "destination": "andy-lost-two"
+              "label": "Go straight towards the winding lane",
+              "destination": "andy-avenue-eleven"
             },
             {
-              "label": "Go right along the hedge",
-              "destination": "andy-avenue-eleven"
+              "label": "Go right through the gate towards the moor",
+              "destination": "andy-lost-two"
             }
           ]
         }
@@ -398,11 +550,13 @@
     "andy-avenue-two": {
       "location": "Andy's Avenues: The Old Junction",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 175, "y": 210 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-junction-ega.png",
+            "src": "assets/scenes/andy-2-junction.png",
             "alt": "The Old Junction in Andy's Avenues."
           },
           "text": [
@@ -421,10 +575,6 @@
             {
               "label": "Go right towards the trees",
               "destination": "andy-avenue-three"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
             }
           ]
         }
@@ -433,33 +583,27 @@
     "andy-avenue-three": {
       "location": "Andy's Avenues: The Fairy Ring",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 325, "y": 230 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-fairy-ring-ega.png",
+            "src": "assets/scenes/andy-3-fairy-ring.png",
             "alt": "The Fairy Ring in Andy's Avenues."
           },
           "text": [
             "Pale mushrooms surround a charred stump. A laminated notice says: Sacred Ritual Grounds. Please keep off the moss; violators may be turned into newts.",
-            "Left, a pub roof and a rusty sign peek through the trees. Straight ahead, fog blankets an open moor. Right, a bird perches on a sundial beneath the open sky."
+            "Straight ahead, a shuttered pub stands behind the trees. Right, fog blankets an open moor."
           ],
           "choices": [
             {
-              "label": "Go left towards the pub",
+              "label": "Go straight towards the pub",
               "destination": "andy-lost-one"
             },
             {
-              "label": "Go straight towards the moor",
+              "label": "Go right towards the moor",
               "destination": "andy-lost-two"
-            },
-            {
-              "label": "Go right towards the junction",
-              "destination": "andy-avenue-two"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
             }
           ]
         }
@@ -468,33 +612,23 @@
     "andy-lost-one": {
       "location": "Andy's Avenues: The Rusty Anchor",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 435, "y": 150 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-rusty-anchor-ega.png",
+            "src": "assets/scenes/andy-4-rusty-anchor.png",
             "alt": "The Rusty Anchor in Andy's Avenues."
           },
           "text": [
             "Behind the shuttered pub, a padlocked door overlooks a crate of empties. A cat regards you with the weary expression of someone who has already heard the landlord's jokes.",
-            "Left, a wooded path leads towards a ring of pale mushrooms. Straight ahead, fog drifts across the moor. Right, a winding lane disappears beside a remarkably sheep-shaped hedge."
+            "Straight ahead, a winding lane disappears beside a remarkably sheep-shaped hedge."
           ],
           "choices": [
             {
-              "label": "Go left towards the fairy ring",
-              "destination": "andy-avenue-three"
-            },
-            {
-              "label": "Go straight towards the moor",
-              "destination": "andy-lost-two"
-            },
-            {
-              "label": "Go right along the winding lane",
+              "label": "Go straight along the winding lane",
               "destination": "andy-avenue-eleven"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
             }
           ]
         }
@@ -503,32 +637,30 @@
     "andy-lost-two": {
       "location": "Andy's Avenues: The Foggy Moor",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 510, "y": 240 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-foggy-moor-ega.png",
+            "src": "assets/scenes/andy-5-foggy-moor.png",
             "alt": "The Foggy Moor in Andy's Avenues."
           },
           "text": [
             "A scarecrow with a turnip for a head watches the fog. You ask for directions. It seems reluctant to commit.",
-            "Through the mist, a pub sign hangs to the left. Straight ahead stands a crooked signpost at a crossroads. To the right, pale mushrooms mark a clearing among the trees."
+            "A clearing of pale mushrooms lies to the left. A shuttered pub sign hangs to the right. Behind you, the gate leads back to the crossroads."
           ],
           "choices": [
             {
-              "label": "Go left towards the pub",
-              "destination": "andy-lost-one"
-            },
-            {
-              "label": "Go straight towards the crossroads",
-              "destination": "andy-street"
-            },
-            {
-              "label": "Go right towards the fairy ring",
+              "label": "Go left towards the fairy ring",
               "destination": "andy-avenue-three"
             },
             {
-              "label": "Return to the Andy Street Crossroads",
+              "label": "Go right towards the pub",
+              "destination": "andy-lost-one"
+            },
+            {
+              "label": "Go back to the crossroads",
               "destination": "andy-street"
             }
           ]
@@ -538,16 +670,18 @@
     "andy-avenue-six": {
       "location": "Andy's Avenues: The Collapsed Footbridge",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 120, "y": 95 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-footbridge-ega.png",
+            "src": "assets/scenes/andy-6-footbridge.png",
             "alt": "The Collapsed Footbridge in Andy's Avenues."
           },
           "text": [
             "A bridge has collapsed over a creek four inches deep. Fortunately, the three paths go around it. The bridge looks disappointed to be unnecessary.",
-            "Left, an old stone arch rises between the trees. Straight ahead, low hills roll into the mist. To the right, a distant barn stands beyond a bend; a faint bleat carries from it. Behind you, the path returns to the old junction."
+            "Left, an old stone arch rises between the trees. Straight ahead, low hills roll into the mist. Right, pale mushrooms gleam among the trees."
           ],
           "choices": [
             {
@@ -559,16 +693,8 @@
               "destination": "andy-avenue-seven"
             },
             {
-              "label": "Go right towards the distant barn",
-              "destination": "andy-school"
-            },
-          {
-            "label": "Return to the old junction",
-            "destination": "andy-avenue-two"
-          },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
+              "label": "Go right towards the fairy ring",
+              "destination": "andy-avenue-three"
             }
           ]
         }
@@ -577,33 +703,31 @@
     "andy-avenue-seven": {
       "location": "Andy's Avenues: The Hills",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 245, "y": 75 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-hills-ega.png",
+            "src": "assets/scenes/andy-7-hills.png",
             "alt": "The Hills in Andy's Avenues."
           },
           "text": [
             "The hills roll gently into the mist. A sign says STEEP CLIMB, though the hill beside it has made a modest effort at best.",
-            "Left, you can see a stone arch between the trees. Straight ahead, water glints beyond the hill. Right, a path descends towards a creek and its collapsed footbridge."
+            "Left, water glints beyond the hill. Straight ahead, a shuttered pub sign rises through the mist. Right, a distant barn stands beyond a bend."
           ],
           "choices": [
             {
-              "label": "Go left towards the stone arch",
-              "destination": "andy-avenue-nine"
-            },
-            {
-              "label": "Go straight towards the lake",
+              "label": "Go left towards the lake",
               "destination": "andy-avenue-eight"
             },
             {
-              "label": "Go right towards the footbridge",
-              "destination": "andy-avenue-six"
+              "label": "Go straight towards the pub",
+              "destination": "andy-lost-one"
             },
             {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
+              "label": "Go right towards the distant barn",
+              "destination": "andy-school"
             }
           ]
         }
@@ -612,25 +736,23 @@
     "andy-avenue-eight": {
       "location": "Andy's Avenues: Dead End Lake",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 370, "y": 75 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-lake-ega.png",
+            "src": "assets/scenes/andy-8-lake.png",
             "alt": "Dead End Lake in Andy's Avenues."
           },
           "text": [
             "A small lake blocks the path. A duck has claimed the only bench and refuses to discuss sharing it.",
-            "Water and reeds leave no path left, straight or right. The way back climbs towards the hills; you can also retrace your steps to the Andy Street Crossroads."
+            "Water and reeds leave no path left or right. The only route continues straight ahead, beneath the stone arch."
           ],
           "choices": [
             {
-              "label": "Go back towards the hills",
-              "destination": "andy-avenue-seven"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
+              "label": "Go straight towards the stone arch",
+              "destination": "andy-avenue-nine"
             }
           ]
         }
@@ -639,33 +761,27 @@
     "andy-avenue-nine": {
       "location": "Andy's Avenues: The Stone Arch",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 500, "y": 80 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-stone-arch-ega.png",
+            "src": "assets/scenes/andy-9-stone-arch.png",
             "alt": "The Stone Arch in Andy's Avenues."
           },
           "text": [
             "An ancient arch bears the inscription THIS WAY. The arrow underneath has fallen off and is being used as a perch.",
-            "Paths to the left and right curve around opposite sides of a thicket towards the same collapsed footbridge. Straight ahead, a track climbs towards the hills."
+            "Straight ahead, a lane winds towards a dark courtyard. Right, a creek path returns to the collapsed footbridge."
           ],
           "choices": [
             {
-              "label": "Go left towards the footbridge",
-              "destination": "andy-avenue-six"
-            },
-            {
-              "label": "Go straight towards the hills",
-              "destination": "andy-avenue-seven"
+              "label": "Go straight towards the courtyard",
+              "destination": "andy-avenue-ten"
             },
             {
               "label": "Go right towards the footbridge",
               "destination": "andy-avenue-six"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
             }
           ]
         }
@@ -674,22 +790,20 @@
     "andy-avenue-ten": {
       "location": "Andy's Avenues: The Dark Courtyard",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 65, "y": 225 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-courtyard-ega.png",
+            "src": "assets/scenes/andy-10-courtyard.png",
             "alt": "The Dark Courtyard in Andy's Avenues."
           },
           "text": [
             "A lonely streetlamp buzzes over soggy boxes and a suspiciously clean brick wall. It is an excellent place for a villain to monologue, if one can find parking.",
-            "Passages to the left and right run around either side of the wall towards a sundial in an open junction. Straight ahead, a lane winds away beside a hedge."
+            "Straight ahead, a lane winds away beside a hedge. Right, an open junction holds a bird-topped sundial."
           ],
           "choices": [
-            {
-              "label": "Go left towards the old junction",
-              "destination": "andy-avenue-two"
-            },
             {
               "label": "Go straight towards the winding lane",
               "destination": "andy-avenue-eleven"
@@ -697,10 +811,6 @@
             {
               "label": "Go right towards the old junction",
               "destination": "andy-avenue-two"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
             }
           ]
         }
@@ -709,33 +819,27 @@
     "andy-avenue-eleven": {
       "location": "Andy's Avenues: The Winding Lane",
       "worldLocation": "andy-street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 65, "y": 335 },
       "mapExits": false,
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/andy-winding-lane-ega.png",
+            "src": "assets/scenes/andy-11-winding-lane.png",
             "alt": "The Winding Lane in Andy's Avenues."
           },
           "text": [
             "A hedge has been trimmed into the shape of a sheep, or possibly a very worried cloud. The lane curls away in three directions.",
-            "Left, a streetlamp flickers in a dark courtyard. Straight ahead, a crooked signpost stands at a crossroads. Right, a pub roof and rusty sign rise above the hedge."
+            "Left, a crooked signpost stands at a crossroads. Right, a shuttered pub rises beyond the hedge."
           ],
           "choices": [
             {
-              "label": "Go left towards the courtyard",
-              "destination": "andy-avenue-ten"
-            },
-            {
-              "label": "Go straight towards the crossroads",
+              "label": "Go left towards the crossroads",
               "destination": "andy-street"
             },
             {
               "label": "Go right towards the pub",
               "destination": "andy-lost-one"
-            },
-            {
-              "label": "Return to the Andy Street Crossroads",
-              "destination": "andy-street"
             }
           ]
         }
@@ -744,14 +848,26 @@
     "andy-school": {
       "mapExits": false,
       "location": "Andy Street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 590, "y": 335 },
       "variants": [
         {
+          "when": { "flags": [{ "flag": "andy-helped" }] },
+          "art": { "src": "assets/scenes/andy-b-barn-fixed.png", "alt": "Andy at his level snooker table in the barn." },
+          "text": ["Andy waves you back into the barn. ‘Good to see you again. The table's still playing grand, thanks to you.’"],
+          "choices": [
+            { "label": "Play a game of snooker", "destination": "andy-snooker" },
+            { "label": "Return to the Andy Street Crossroads", "destination": "andy-street" }
+          ]
+        },
+        {
           "art": {
-            "src": "assets/scenes/retro/andy-school-ega.png",
+            "src": "assets/scenes/andy-b-school.png",
             "alt": "A barn labelled Andy's School, with baby goats and a snooker table."
           },
           "text": [
             "Andy waves you into his barn. Baby goats peer around a snooker table as though they have paid for a ticket.",
+            "‘That one’s on a warning,’ he says. The goat knows what it did.",
             "‘Ahh, you're here, welcome! Fancy a game of snooker?’"
           ],
           "choices": [
@@ -767,6 +883,8 @@
     "andy-snooker": {
       "mapExits": false,
       "location": "Andy Street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 590, "y": 335 },
       "variants": [
         {
           "when": {
@@ -774,7 +892,7 @@
             "items": ["heath-lane-key"]
           },
           "art": {
-            "src": "assets/scenes/retro/andy-barn-fixed-ega.png",
+            "src": "assets/scenes/andy-b-barn-fixed.png",
             "alt": "Andy aims at the white ball on a level snooker table supported by a Dutch wooden clog."
           },
           "text": [
@@ -791,7 +909,7 @@
             "items": ["lock-pattern-rubbing"]
           },
           "art": {
-            "src": "assets/scenes/retro/andy-barn-fixed-ega.png",
+            "src": "assets/scenes/andy-b-barn-fixed.png",
             "alt": "Andy aims at the white ball on a level snooker table supported by a Dutch wooden clog."
           },
           "text": [
@@ -805,12 +923,13 @@
         {
           "when": { "flags": [{ "flag": "andy-helped" }] },
           "art": {
-            "src": "assets/scenes/retro/andy-barn-fixed-ega.png",
+            "src": "assets/scenes/andy-b-barn-fixed.png",
             "alt": "Andy aims at the white ball on a level snooker table while baby goats watch in his straw-floored barn."
           },
           "text": [
             "The table now sits level on Mark's Dutch clog. Andy is down on a careful shot, while the goats watch from the straw with the solemnity of tournament officials.",
-            "‘That’s grand,’ he says. ‘I used to teach at Heath Lane, so I've a copy of the key. Can't give it away, mind — but perhaps you can make a copy?’"
+            "‘That’s grand,’ he says. ‘I used to teach at Heath Lane, so I've a copy of the key. Thirty-five years I’ve had this. Nobody’s asked for it back, and I’ve not brought it up.’",
+            "‘Can't give it away, mind — but perhaps you can make a copy?’"
           ],
           "choices": [
             {
@@ -827,7 +946,7 @@
               "defaultResponse": "Andy considers it, then shakes his head. ‘I need something soft enough to take the teeth.’",
               "destination": "andy-impression",
               "showWhen": {
-                "flagsAbsent": ["christian-goodwill"],
+                "flagsAbsent": ["christian-goodwill", "christian-has-mould"],
                 "itemsAbsent": ["lock-pattern-rubbing", "heath-lane-key"]
               },
               "effects": [
@@ -840,7 +959,7 @@
         },
         {
           "art": {
-            "src": "assets/scenes/retro/andy-barn-broken-ega.png",
+            "src": "assets/scenes/andy-b-barn-broken.png",
             "alt": "Andy points at a broken foot on a lopsided snooker table while every ball has rolled into one corner."
           },
           "text": [
@@ -877,7 +996,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/acton.png",
+            "src": "assets/scenes/acton-avenue.png",
             "alt": "A quiet avenue with a house and a hedge-lined side lane."
           },
           "text": [
@@ -901,7 +1020,7 @@
       "mapExits": false,
       "variants": [
         {
-          "art": { "src": "assets/scenes/retro/tea-table-ega.png", "alt": "A classic white teapot and cup of tea on a welcoming house table." },
+          "art": { "src": "assets/scenes/acton-manchester-tea-table.png", "alt": "A classic white teapot and cup of tea on a welcoming house table." },
           "text": [
             "The friendly patrons invite you in for tea, then explain that Mark is playing golf beyond the hedge-lined side avenue.",
             "‘If you hold down the high branches maybe you can see him, here try his racquet as he needs it next week.’"
@@ -924,7 +1043,7 @@
       "variants": [
         {
           "when": { "flags": [{ "flag": "mark-helped" }] },
-          "art": { "src": "assets/scenes/retro/acton-hedges-ega.png", "alt": "A cobbled hedge-lined lane with a golf flag visible above the hedge at the end." },
+          "art": { "src": "assets/scenes/acton-avenue-hedges.png", "alt": "A cobbled hedge-lined lane with a golf flag visible above the hedge at the end." },
           "text": [
             "The hedge gap is still held open from your first visit. Beyond it, the putting green waits, along with the faint sound of Mark discussing a putt with himself."
           ],
@@ -934,16 +1053,16 @@
           ]
         },
         {
-          "art": { "src": "assets/scenes/retro/acton-hedges-ega.png", "alt": "A cobbled hedge-lined lane ending at a dense hedge, with a golf flag visible beyond it." },
+          "art": { "src": "assets/scenes/acton-avenue-hedges.png", "alt": "A cobbled hedge-lined lane ending at a dense hedge, with a golf flag visible beyond it." },
           "text": [
-            "The side avenue ends in a hedge so dense it appears to have opinions about visitors. Somewhere beyond it, a golf ball makes a confident but unconvincing sound."
+            "The side avenue ends in a hedge so dense it appears to have opinions about visitors. Somewhere beyond it, a golf ball makes a confident but unconvincing sound. Select Mark's racquet in your inventory (the bag button, bottom left) to hold it before trying to move the branches."
           ],
           "choices": [
             {
               "label": "Hold down the edge of the branches with something flat so you can see.",
               "destination": "mark-golf",
               "requires": { "heldItem": "tennis-racket" },
-              "blockedHint": "The hedge branches need holding down with Mark's racquet."
+              "blockedHint": "Select Mark's racquet in your inventory to hold it first."
             },
             { "label": "Return to Acton Avenue", "destination": "acton-avenue" }
           ]
@@ -953,6 +1072,7 @@
     "mark-golf": {
       "location": "Acton Avenue",
       "mapExits": false,
+      "onEnter": [{ "type": "learn-custom", "custom": "bird-in-hand" }],
       "trade": {
         "id": "mark-golf-bag",
         "returnItem": "tennis-racket",
@@ -962,10 +1082,10 @@
       "variants": [
         {
           "when": { "heldItem": "tennis-racket" },
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
           "text": [
             "Mark nods at the racquet. A bird in the hand is worth two in the bush: take the useful thing you can actually use, not some fantasy bargain.",
-            "You squeeze through the hedge gap onto the golf course. Mark is lining up a putt beside a golf bag full of unexplained purchases from his recent trip to Holland.",
+            "You squeeze through the hedge gap onto the golf course. Mark is lining up a putt beside a golf bag full of unexplained purchases from his recent trip to Holland. He takes the shot, marks it out of ten and writes ‘See me’.",
             "‘I see you're holding my tennis racquet,’ says Mark. ‘Choose one thing from the bag and we’ll make a fair swap.’"
           ],
           "choices": [
@@ -974,37 +1094,37 @@
         },
         {
           "when": { "heldItem": "dutch-wooden-clog" },
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
-          "text": ["‘I see you're holding my clog,’ says Mark. ‘Choose one thing from the bag and we’ll make a fair swap.’"],
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "text": ["‘A bird in the hand is worth two in the bush,’ says Mark. ‘I see you're holding my clog. Choose one thing from the bag and we’ll make a fair swap.’"],
           "choices": [{ "label": "Return to Acton Avenue", "destination": "acton-avenue" }]
         },
         {
           "when": { "heldItem": "speculaasplank" },
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
-          "text": ["‘I see you’re holding my speculaasplank,’ says Mark. ‘Choose one thing from the bag and we’ll make a fair swap.’"],
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "text": ["‘A bird in the hand is worth two in the bush,’ says Mark. ‘I see you’re holding my speculaasplank. Choose one thing from the bag and we’ll make a fair swap.’"],
           "choices": [{ "label": "Return to Acton Avenue", "destination": "acton-avenue" }]
         },
         {
           "when": { "heldItem": "afschuimer" },
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
-          "text": ["‘I see you’re holding my afschuimer,’ says Mark. ‘Choose one thing from the bag and we’ll make a fair swap.’"],
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "text": ["‘A bird in the hand is worth two in the bush,’ says Mark. ‘I see you’re holding my afschuimer. Choose one thing from the bag and we’ll make a fair swap.’"],
           "choices": [{ "label": "Return to Acton Avenue", "destination": "acton-avenue" }]
         },
         {
           "when": { "heldItem": "kroket" },
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
-          "text": ["‘I see you’re holding my kroket,’ says Mark. ‘Choose one thing from the bag and we’ll make a fair swap.’"],
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "text": ["‘A bird in the hand is worth two in the bush,’ says Mark. ‘I see you’re holding my kroket. Choose one thing from the bag and we’ll make a fair swap.’"],
           "choices": [{ "label": "Return to Acton Avenue", "destination": "acton-avenue" }]
         },
         {
           "when": { "heldItem": "borrelplank" },
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
-          "text": ["‘I see you’re holding my borrelplank,’ says Mark. ‘Choose one thing from the bag and we’ll make a fair swap.’"],
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "text": ["‘A bird in the hand is worth two in the bush,’ says Mark. ‘I see you’re holding my borrelplank. Choose one thing from the bag and we’ll make a fair swap.’"],
           "choices": [{ "label": "Return to Acton Avenue", "destination": "acton-avenue" }]
         },
         {
-          "art": { "src": "assets/scenes/retro/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
-          "text": ["Mark nods towards his bulging golf bag. Select Mark’s racquet or one of his Dutch items in your inventory to offer a fair swap."],
+          "art": { "src": "assets/scenes/mark-golf-ega.png", "alt": "Mark placing a golf ball on the putting green beside his bulging bag of Dutch souvenirs." },
+          "text": ["‘A bird in the hand is worth two in the bush,’ says Mark, nodding towards his bulging golf bag. Select Mark’s racquet or one of his Dutch items in your inventory to offer a fair swap."],
           "choices": [
             { "label": "Choose an item to offer Mark", "type": "inventory" },
             { "label": "Return to Acton Avenue", "destination": "acton-avenue" }
@@ -1017,7 +1137,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/manchester.png",
+            "src": "assets/scenes/manchester-road.png",
             "alt": "A road with a large house and a pub entrance."
           },
           "text": [
@@ -1041,12 +1161,12 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/market.png",
+            "src": "assets/scenes/market-street.png",
             "alt": "A market square with a stone tea-party sculpture."
           },
           "text": [
             "A stone tea party sits among the stalls. One guest has been waiting for a refill for forty years.",
-            "Separate stalls offer drinks and household goods. A stallholder has paid work for anyone short of gold."
+            "Separate stalls offer drinks and household goods."
           ],
           "choices": [
             {
@@ -1056,16 +1176,6 @@
             {
               "label": "Visit the soap stall",
               "destination": "soap-stall"
-            },
-            {
-              "label": "Help a stallholder for 10 gold",
-              "destination": "market-street",
-              "effects": [
-                {
-                  "type": "change-gold",
-                  "amount": 10
-                }
-              ]
             },
             {
               "label": "Ask the merchant to return your sword",
@@ -1101,7 +1211,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/market.png",
+            "src": "assets/scenes/market-street.png",
             "alt": "A market square with a stone tea-party sculpture."
           },
           "text": [
@@ -1117,76 +1227,25 @@
         }
       ]
     },
-    "market-merchant": {
-      "location": "Market Street",
-      "onEnter": [
-        {
-          "type": "learn-custom",
-          "custom": "you-dont-get-owt-for-nowt"
-        }
-      ],
-      "variants": [
-        {
-          "art": {
-            "src": "assets/scenes/retro/market.png",
-            "alt": "A market square with a stone tea-party sculpture."
-          },
-          "text": [
-            "The brass merchant taps a key blank. ‘Useful little thing. But you don't get owt for nowt.’",
-            "He explains that a proper legal authorisation would make this a fair exchange, or at least a confusing one. ‘All that glitters is not gold,’ he adds, eyeing the key blank."
-          ],
-          "choices": [
-            {
-              "label": "Return to the market",
-              "destination": "market-street"
-            }
-          ]
-        }
-      ]
-    },
     "wigan-counter": {
       "location": "Wigan Street",
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/wigan.png",
-            "alt": "A street near a rugby ground."
+            "src": "assets/scenes/wigan-street.png",
+            "alt": "Wigan Street with Claire’s Chambers, a closed pie shop, and the rugby ground."
           },
           "text": [
-            "Claire’s chambers overlook a rugby ground. A sign says LOST PROPERTY; underneath, someone has written “especially files”."
+            "To the left are Claire’s chambers which overlook a rugby ground. The pie shop is closed, but the smell of pies still drifts from it. Straight ahead, a gate leads to the rugby ground. To the right, Wigan Street continues past a row of shops."
           ],
           "choices": [
             {
-              "label": "Visit Claire",
+              "label": "Visit Claire's Chambers",
               "destination": "claire-chambers"
             },
             {
-              "label": "Search the rugby ground for Claire’s file",
-              "destination": "rugby-file",
-              "requires": {
-                "flags": [
-                  {
-                    "flag": "claire-sent"
-                  }
-                ]
-              },
-              "showWhen": {
-                "flagsAbsent": [
-                  "file-found"
-                ]
-              },
-              "blockedHint": "Ask Claire what she has lost first.",
-              "effects": [
-                {
-                  "type": "add-item",
-                  "item": "lost-legal-file"
-                },
-                {
-                  "type": "set-flag",
-                  "flag": "file-found",
-                  "value": true
-                }
-              ]
+              "label": "Visit rugby ground",
+              "destination": "rugby-ground"
             }
           ]
         }
@@ -1195,6 +1254,9 @@
     "claire-chambers": {
       "location": "Claire’s chambers",
       "worldLocation": "wigan-street",
+      "onEnter": [
+        { "type": "set-flag", "flag": "claire-sent", "value": true }
+      ],
       "variants": [
         {
           "when": {
@@ -1205,12 +1267,12 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/claire.png",
-            "alt": "Legal papers in a solicitor’s office."
+            "src": "assets/scenes/claire.png",
+            "alt": "Claire reads a legal file at her desk in a solicitor’s office."
           },
           "text": [
-            "Claire says the rescue needs several people doing distinct jobs: a trouble shared is a trouble halved. She warns that the authorisation is only the start, so don't count your chickens before they hatch.",
-            "Claire checks her paperwork. “Andy can help you record the key pattern, and Christian can make the key from your sword.”"
+            "‘A trouble shared is a trouble halved,’ Claire says. The rescue needs several people doing distinct jobs. She warns that the work is only beginning, so don't count your chickens before they hatch.",
+            "Claire checks her paperwork. “Andy can help you record the key pattern if you can find him, and Christian can make the key. But I hear Mantar has some kind of light defence, you'll need something to manage that.”"
           ],
           "choices": [
             {
@@ -1223,7 +1285,7 @@
           "when": {
             "flags": [
               {
-                "flag": "laura-message"
+                "flag": "laura-mystery-asked"
               }
             ],
             "items": [
@@ -1231,25 +1293,25 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/claire.png",
+            "src": "assets/scenes/claire.png",
             "alt": "Legal papers in a solicitor’s office."
           },
           "text": [
-            "“Laura sent you back? Good. Mantar’s gate needs a specially made key. Andy can help record the pattern; Christian can use that and the metal from your sword.”",
-            "Claire signs an authorisation for the rescue and promises to challenge Mantar’s notice."
+            "Claire opens the recovered file and reads it carefully. “This is my file on Makinas Mantar. He was last seen heading for 10 Heath Lane.”",
+            "“He has locked every way into Heath Lane, so you will need a key. Maybe Andy can help: he used to have a skeleton key for the old school.”"
           ],
           "choices": [
             {
-              "label": "Accept Claire’s authorisation",
+              "label": "Is there anything else?",
+              "destination": "claire-idioms"
+            },
+            {
+              "label": "Accept Claire’s help",
               "destination": "claire-chambers",
               "effects": [
                 {
                   "type": "remove-item",
                   "item": "lost-legal-file"
-                },
-                {
-                  "type": "add-item",
-                  "item": "legal-authorisation"
                 },
                 {
                   "type": "set-flag",
@@ -1277,37 +1339,42 @@
           "when": {
             "flags": [
               {
-                "flag": "claire-sent"
+                "flag": "laura-mystery-asked"
               }
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/claire.png",
-            "alt": "Legal papers in a solicitor’s office."
+            "src": "assets/scenes/claire-chambers-welcome.png",
+            "alt": "Claire in her chambers, looking up from her desk."
           },
           "text": [
-            "“Find Laura at her art shop on High Street and ask about Mantar. Also, I lost my file at the rugby ground.”",
-            "“Yes, you need both. I am a solicitor, not a miracle.”"
+            "“I've been to see Laura. She says you can help?”",
+            "Claire frowns. “I must have dropped my investigation file at the rugby ground on the way back from work. Would you look for it?”",
+            "“I never miss a Wigan match,” she adds. “I've missed two weddings and a christening.”"
           ],
           "choices": [
             {
               "label": "Return to Wigan Street",
-              "destination": "wigan-counter"
+              "destination": "wigan-counter",
+              "effects": [
+                { "type": "set-flag", "flag": "claire-file-missing", "value": true }
+              ]
             }
           ]
         },
         {
           "art": {
-            "src": "assets/scenes/retro/claire.png",
-            "alt": "Legal papers in a solicitor’s office."
+            "src": "assets/scenes/claire-chambers-welcome.png",
+            "alt": "Claire's chambers."
           },
           "text": [
-            "Claire looks up from her desk. “Find Laura at her art shop on High Street. I also need my file, which I lost at the rugby ground.”"
+            "“Hi!”, you say, “can you help me with the princess situation?”.",
+            "Claire looks up from her desk. “Please visit Laura at her art shop on High Street. She may know something about this mystery.”"
           ],
           "choices": [
             {
-              "label": "Ask Claire for directions",
-              "destination": "claire-chambers",
+              "label": "Visit Laura’s art shop",
+              "destination": "laura-art",
               "effects": [
                 {
                   "type": "set-flag",
@@ -1315,6 +1382,27 @@
                   "value": true
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "claire-idioms": {
+      "location": "Claire’s chambers",
+      "worldLocation": "wigan-street",
+      "variants": [
+        {
+          "art": {
+            "src": "assets/scenes/claire.png",
+            "alt": "Claire reads a legal file at her desk in a solicitor’s office."
+          },
+          "text": [
+            "“Hmm, he doesn't like English idioms — worse when he gets them wrong,” Claire says."
+          ],
+          "choices": [
+            {
+              "label": "Return to Claire",
+              "destination": "claire-chambers"
             }
           ]
         }
@@ -1335,7 +1423,7 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/old/harbour-street.png",
+            "src": "assets/scenes/harbour-street.png",
             "alt": "A harbour with boats and ropes."
           },
           "text": [
@@ -1353,7 +1441,7 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/old/harbour-street.png",
+            "src": "assets/scenes/harbour-street.png",
             "alt": "A harbour with boats and ropes."
           },
           "text": [
@@ -1381,8 +1469,8 @@
         },
         {
           "art": {
-            "src": "assets/scenes/old/harbour-street.png",
-            "alt": "A harbour with boats and ropes."
+            "src": "assets/scenes/harbour-street-mr-brown.png",
+            "alt": "Mr. Brownie reaches from the quay towards his fishing net in the harbour water."
           },
           "text": [
             "Mr. Brownie is trying to retrieve his fishing net from the harbour. So far he has caught a boot, a bucket and a very disappointed crab.",
@@ -1428,7 +1516,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/old/harbour-street.png",
+            "src": "assets/scenes/harbour-street.png",
             "alt": "A harbour with boats and ropes."
           },
           "text": [
@@ -1464,7 +1552,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/old/harbour-street.png",
+            "src": "assets/scenes/harbour-street.png",
             "alt": "A harbour with boats and ropes."
           },
           "text": [
@@ -1480,39 +1568,12 @@
         }
       ]
     },
-    "market-porter": {
-      "location": "Market Street",
-      "onEnter": [
-        {
-          "type": "learn-custom",
-          "custom": "many-hands-make-light-work"
-        }
-      ],
-      "variants": [
-        {
-          "art": {
-            "src": "assets/scenes/retro/market.png",
-            "alt": "A market square with a stone tea-party sculpture."
-          },
-          "text": [
-            "The brass merchant accepts Claire's authorisation with suspicion and gives you the key blank.",
-            "A market porter points towards East Street. ‘A cart has shed a wheel. Many hands make light work, if one of them has a sword and questionable judgement.’"
-          ],
-          "choices": [
-            {
-              "label": "Go along East Street",
-              "destination": "east-street"
-            }
-          ]
-        }
-      ]
-    },
     "east-street": {
       "location": "East Street",
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/east.png",
+            "src": "assets/scenes/east-street.png",
             "alt": "A quiet residential street."
           },
           "text": [
@@ -1541,16 +1602,16 @@
           "when": {
             "flags": [
               {
-                "flag": "rob-helped"
+                "flag": "whisky-tasting-done"
               }
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/rob.png",
-            "alt": "Whisky bottles and glasses in a room."
+            "src": "assets/scenes/rob-successful-evening-ega.png",
+            "alt": "Rob’s room after a successful evening, with overturned furniture, empty whisky bottles, and a pinned note."
           },
           "text": [
-            "Rob welcomes you back. ‘A job worth doing is worth doing well,’ he says, checking that the glasses are safely put away."
+            "Rob’s room is closed for recovery. A note pinned to the wall reads: “Having a rest after a successful evening. You don't get owt for nowt.”"
           ],
           "choices": [
             {
@@ -1560,12 +1621,17 @@
           ]
         },
         {
+          "when": {
+            "flagsAbsent": [
+              "phrasebook-opened"
+            ]
+          },
           "art": {
-            "src": "assets/scenes/retro/rob.png",
+            "src": "assets/scenes/rob.png",
             "alt": "Rob welcomes you into his firelit room and gestures towards a table of whisky bottles and glasses."
           },
           "text": [
-            "Rob welcomes you in and offers you whisky tasking. ‘You don't get owt for nowt,’ he says. ‘How are you going to pay?’",
+            "‘How do,’ says Rob as he welcomes you in. He offers you a whisky tasting. ‘You don't get owt for nowt,’ he says. ‘How are you going to pay?’",
             "You note the saying in your phrasebook. Rob waits to see what you offer."
           ],
           "choices": [
@@ -1591,7 +1657,7 @@
                 },
                 {
                   "type": "set-flag",
-                  "flag": "rob-helped",
+                  "flag": "whisky-tasting-done",
                   "value": true
                 },
                 {
@@ -1601,8 +1667,86 @@
               ]
             },
             {
+              "label": "Talk to Rob",
+              "destination": "rob-talk"
+            },
+            {
               "label": "Return to East Street",
               "destination": "east-street"
+            }
+          ]
+        },
+        {
+          "art": {
+            "src": "assets/scenes/rob.png",
+            "alt": "Rob welcomes you into his firelit room and gestures towards a table of whisky bottles and glasses."
+          },
+          "text": [
+            "‘How do,’ says Rob as he welcomes you in. He offers you a whisky tasting. ‘You don't get owt for nowt,’ he says. ‘How are you going to pay?’"
+          ],
+          "choices": [
+            {
+              "label": "Offer Rob an item",
+              "type": "offer-held",
+              "offerTarget": "Rob",
+              "successItem": "whisky",
+              "offerResponses": {
+                "sword": "Tho won’t be no fighting here",
+                "fishing-rope": "What am I meant do with that? Tie you up?"
+              },
+              "defaultResponse": "No, that won’t do",
+              "destination": "rob-evening",
+              "effects": [
+                {
+                  "type": "remove-item",
+                  "item": "whisky"
+                },
+                {
+                  "type": "learn-custom",
+                  "custom": "you-dont-get-owt-for-nowt"
+                },
+                {
+                  "type": "set-flag",
+                  "flag": "whisky-tasting-done",
+                  "value": true
+                },
+                {
+                  "type": "learn-custom",
+                  "custom": "job-worth-doing"
+                }
+              ]
+            },
+            {
+              "label": "Talk to Rob",
+              "destination": "rob-talk"
+            },
+            {
+              "label": "Return to East Street",
+              "destination": "east-street"
+            }
+          ]
+        }
+      ]
+    },
+    "rob-talk": {
+      "location": "Rob's house",
+      "worldLocation": "east-street",
+      "variants": [
+        {
+          "art": {
+            "src": "assets/scenes/rob.png",
+            "alt": "Rob stands in his firelit room beside a table of whisky bottles and glasses."
+          },
+          "text": [
+            "“What d'ye know, Joe?” you say.",
+            "“I know there's some strange things going on. Andy and Mark were here the other day. Andy can never find his way home, but I think Mark was off to play golf.”",
+            "You notice a black belt hanging on the wall.",
+            "“That's mine,” says Rob, pouring. “I work in insurance too. So I can break your arm and tell you why you're not covered.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Rob",
+              "destination": "rob-house"
             }
           ]
         }
@@ -1613,7 +1757,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/east.png",
+            "src": "assets/scenes/east-street.png",
             "alt": "A quiet residential street."
           },
           "text": [
@@ -1634,8 +1778,8 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/garage.png",
-            "alt": "A mechanic’s workshop and furnace."
+            "src": "assets/scenes/christian-street.png",
+            "alt": "A workshop on Christian Street, with wheels, tools and a glowing furnace."
           },
           "text": [
             "Christian Street is quieter than the market, apart from the reassuring clank of tools and a sign reading ‘SEÑOR DOS' GARAGE: WHEELS, WINCHES, WHIMS.’",
@@ -1659,21 +1803,12 @@
       "worldLocation": "christian-street",
       "variants": [
         {
-          "when": {
-            "flags": [
-              {
-                "flag": "christian-goodwill"
-              }
-            ]
-          },
+          "when": { "items": ["heath-lane-key"] },
           "art": {
-            "src": "assets/scenes/retro/garage.png",
-            "alt": "A mechanic’s workshop and furnace."
+            "src": "assets/scenes/christian-senor-dos-garage-welcome.png",
+            "alt": "Christian sits at a cluttered workbench inside Señor Dos’ Garage."
           },
-          "text": [
-            "Christian has finished the Heath Lane key. ‘It has exactly the right teeth,’ he says. ‘Which is more than I can say for most committees.’",
-            "He agrees to come to 10 Heath Lane when the time comes."
-          ],
+          "text": ["‘Hope that key works,’ says Christian."],
           "choices": [
             {
               "label": "Return to Christian Street",
@@ -1682,55 +1817,56 @@
           ]
         },
         {
-          "when": {
-            "items": [
-              "sword",
-              "lock-pattern-rubbing"
-            ]
-          },
+          "when": { "flags": [{ "flag": "christian-has-mould" }] },
           "art": {
-            "src": "assets/scenes/retro/garage.png",
-            "alt": "A mechanic’s workshop and furnace."
+            "src": "assets/scenes/christian-key-mould.png",
+            "alt": "A soap mould on Christian’s workbench, impressed with the shape of the Heath Lane key."
           },
           "text": [
-            "Christian examines the sword and the pattern. ‘I can melt the sword and use its metal to make the key.’",
-            "He sets the impression safely aside, ready to use its pattern when the metal is prepared."
+            "Christian sets Andy’s soap impression on the workbench. ‘That gives us the shape. Now I need some metal to make the key.’"
           ],
           "choices": [
             {
-              "label": "Ask Christian to melt the sword and make the Heath Lane key",
-              "destination": "senor-dos-garage",
+              "label": "Offer Christian an item to melt",
+              "type": "offer-held",
+              "offerTarget": "Christian",
+              "successItem": "sword",
+              "defaultResponse": "Christian shakes his head. ‘I need enough suitable metal to make the key.’",
+              "destination": "christian-key-pour",
               "effects": [
-                {
-                  "type": "remove-item",
-                  "item": "sword"
-                },
-                {
-                  "type": "remove-item",
-                  "item": "lock-pattern-rubbing"
-                },
-                {
-                  "type": "add-item",
-                  "item": "heath-lane-key"
-                },
-                {
-                  "type": "set-flag",
-                  "flag": "christian-goodwill",
-                  "value": true
-                }
+                { "type": "remove-item", "item": "sword" }
               ]
-            }
+            },
+            { "label": "Return to Christian Street", "destination": "christian-street" }
           ]
         },
         {
           "art": {
-            "src": "assets/scenes/retro/garage.png",
-            "alt": "A mechanic’s workshop and furnace."
+            "src": "assets/scenes/christian-senor-dos-garage-welcome.png",
+            "alt": "Christian sits at a cluttered workbench inside Señor Dos’ Garage."
           },
           "text": [
-            "Christian examines the lock. “Andy on Andy Street can help you record the pattern. Bring that and your sword; I can melt its metal to make a key. If you traded the sword, ask the market merchant to return it.”"
+            "Christian welcomes you into the garage. ‘How can I help?’ You explain that you are trying to save the princess — what else would you be doing in a video game!?",
+            "A dusty plan on the wall reads ‘GAME: NEARLY FINISHED’. It is dated 1991.",
+            "‘Ahh, yes, I heard about this. You should try to reach the end but I fear the end is blocked by a lock. Let me know if I can help.’"
           ],
           "choices": [
+            {
+              "label": "Offer Christian an item",
+              "type": "offer-held",
+              "offerTarget": "Christian",
+              "successItem": "lock-pattern-rubbing",
+              "offerResponses": {
+                "soap": "Christian examines the soap. ‘If you can find a copy of the key, something soft like this might take an impression.’",
+                "sword": "Christian considers the sword. ‘That could provide metal for a key, but I need the key’s shape first.’"
+              },
+              "defaultResponse": "Christian considers it. ‘If we’re making a key, I’ll need to know its shape first.’",
+              "destination": "senor-dos-garage",
+              "effects": [
+                { "type": "remove-item", "item": "lock-pattern-rubbing" },
+                { "type": "set-flag", "flag": "christian-has-mould", "value": true }
+              ]
+            },
             {
               "label": "Return to Christian Street",
               "destination": "christian-street"
@@ -1738,6 +1874,29 @@
           ]
         }
       ]
+    },
+    "christian-key-pour": {
+      "location": "Señor Dos' Garage",
+      "worldLocation": "christian-street",
+      "mapExits": false,
+      "variants": [{
+        "art": { "src": "assets/scenes/christian-key-pour.png", "alt": "Molten metal is poured into the key-shaped mould." },
+        "text": ["Christian taps the sword twice, then plays a short drum solo on it. This is not part of the process.", "He melts the sword and carefully pours its metal into the mould."],
+        "choices": [{ "label": "Continue", "destination": "christian-key-finished", "effects": [
+          { "type": "add-item", "item": "heath-lane-key" },
+          { "type": "set-flag", "flag": "christian-goodwill", "value": true }
+        ] }]
+      }]
+    },
+    "christian-key-finished": {
+      "location": "Señor Dos' Garage",
+      "worldLocation": "christian-street",
+      "mapExits": false,
+      "variants": [{
+        "art": { "src": "assets/scenes/christian-key-finished.png", "alt": "The finished key rests beside its mould." },
+        "text": ["Christian lifts the newly formed Heath Lane key from the mould and hands it to you. ‘It has exactly the right teeth,’ he says. ‘Which is more than I can say for most committees.’", "He agrees to come to 10 Heath Lane when the time comes."],
+        "choices": [{ "label": "Continue", "destination": "senor-dos-garage" }]
+      }]
     },
     "heath-lane-gate": {
       "location": "Road to Heath Lane",
@@ -1750,7 +1909,7 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/gate.png",
+            "src": "assets/scenes/heath-lane-gate.png",
             "alt": "An iron gate on the road to a house."
           },
           "text": [
@@ -1765,12 +1924,12 @@
         },
         {
           "art": {
-            "src": "assets/scenes/retro/gate.png",
+            "src": "assets/scenes/heath-lane-gate.png",
             "alt": "An iron gate on the road to a house."
           },
           "text": [
             "A petite iron gate blocks the way. Its lock is no bigger than a biscuit, though likely less crumbly.",
-            "It gives the distinct impression that an ordinary key would merely offend it."
+            "It gives the distinct impression that an ordinary key would merely offend it. The gate has waited thirty-five years for someone to finish this. It was beginning to take it personally."
           ],
           "choices": [
             {
@@ -1805,12 +1964,12 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/gate.png",
+            "src": "assets/scenes/heath-lane-gate.png",
             "alt": "An iron gate on the road to a house."
           },
           "text": [
             "The gate clicks open with theatrical reluctance. Beyond it lies Heath Lane and, at the far end, Number 10.",
-            "Makinas Mantar's house looks as though it has been designed by someone with a grudge against straightforward entrances."
+            "The house looks familiar. Maybe something you remember from your youth."
           ],
           "choices": [
             {
@@ -1827,12 +1986,12 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/finale.png",
+            "src": "assets/scenes/heath-lane-laser-room.png",
             "alt": "A room with a lava floor and alarm beams."
           },
           "text": [
             "The door opens into a room whose floor has become lava. Alarm lasers sweep across the way; a switch is out of reach.",
-            "Mantar calls from beyond: “One person cannot possibly manage all this!” A voice answers, “Do stop showing off, Makinas.”"
+            "Mantar calls from beyond: “One person cannot possibly manage all this!”"
           ],
           "choices": [
             {
@@ -1843,7 +2002,7 @@
               "failureText": "A laser clicks and the alarm politely asks you to try again. You retreat safely."
             },
             {
-              "label": "Ask for a hint",
+              "label": "Shout over, what are we meant to do here!?",
               "destination": "ten-heath-lane",
               "type": "hint",
               "puzzle": "lava-room",
@@ -1861,7 +2020,7 @@
               "destination": "mantar-throne",
               "requires": {
                 "items": [
-                  "prism-lens"
+                  "laura-prism"
                 ],
                 "customs": [
               "a-trouble-shared-is-a-trouble-halved",
@@ -1885,17 +2044,26 @@
                     "flag": "becky-helped"
                   },
                   {
-                    "flag": "jade-helped"
+                    "flag": "learn-to-use-prism"
                   },
                   {
                     "flag": "mark-helped"
                   },
                   {
-                    "flag": "rob-helped"
+                    "flag": "whisky-tasting-done"
                   }
                 ]
               },
           "blockedHint": "Claire can help you make a plan. Then seek Mark’s practical advice, Laura’s eye for false appearances, Jade’s prism lesson, and Becky’s resolve."
+            },
+            {
+              "label": "Place the prism to divert the laser beams",
+              "destination": "mantar-throne",
+              "showWhen": {
+                "items": ["laura-prism"],
+                "flags": [{ "flag": "learn-to-use-prism" }]
+              },
+              "successText": "Remembering Jade's lesson, you turn the prism until the beams bend away from the path. You make your way through to the throne room."
             },
             {
               "label": "Return to Heath Lane to find more help",
@@ -1910,7 +2078,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/finale.png",
+            "src": "assets/scenes/heath-lane-laser-room.png",
             "alt": "A room with a lava floor and alarm beams."
           },
           "text": [
@@ -1931,7 +2099,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/finale.png",
+            "src": "assets/scenes/heath-lane-laser-room.png",
             "alt": "A room with a lava floor and alarm beams."
           },
           "text": [
@@ -1952,7 +2120,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/finale.png",
+            "src": "assets/scenes/heath-lane-laser-room.png",
             "alt": "A room with a lava floor and alarm beams."
           },
           "text": [
@@ -2086,55 +2254,66 @@
       "variants": [
         {
           "when": { "flagsAbsent": ["mantar-round-1"] },
-          "art": { "src": "assets/scenes/retro/mantar-throne-forward-v2.png", "alt": "An olive-green recliner throne on a stone island surrounded by lava, before a locked door." },
+          "art": { "src": "assets/scenes/mantar-throne-1.png", "alt": "A confident Mantar sits in his recliner on a stone platform surrounded by lava." },
           "text": [
             "Beyond the extinguished lasers is a throne room. Makinas Mantar sits before a locked door which surely holds the Princess.",
-            "He smiles. “Throw down your weapon and I shall reward you with untold riches!”"
+            "He smiles. “Throw down your weapon and I shall reward you with untold riches!”",
+            "You check. Your weapon is now a key."
           ],
           "choices": [
-            { "label": "A bird in the hand is worth two in the bush.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["bird-in-hand"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-1", "value": true }], "successText": "Mantar scowls. One of the torches goes out." },
             { "label": "All that glitters is not gold.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["all-that-glitters"] } },
-            { "label": "Don't count your chickens before they hatch.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["count-chickens"] } }
+            { "label": "Don't count your chickens before they hatch.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["count-chickens"] } },
+            { "label": "A bird in the hand is worth two in the bush.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["bird-in-hand"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-1", "value": true }], "successText": "Mantar scowls. One of the torches goes out." },
+            { "label": "What on earth is going on!?", "type": "hint", "puzzle": "mantar-phrases" },
+            { "label": "Retreat to find more sayings", "destination": "market-street" }
           ]
         },
         {
           "when": { "flags": [{ "flag": "mantar-round-1" }], "flagsAbsent": ["mantar-round-2"] },
-          "art": { "src": "assets/scenes/retro/mantar-throne-forward-v2.png", "alt": "An olive-green recliner throne on a stone island surrounded by lava, before a locked door." },
+          "art": { "src": "assets/scenes/mantar-throne-2.png", "alt": "A concerned Mantar reclines on his throne above the lava." },
           "text": ["Mantar adjusts his golden armour. “Look upon it! Nothing can defeat me!”"],
           "choices": [
             { "label": "All that glitters is not gold.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["all-that-glitters"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-2", "value": true }], "successText": "A crack runs through the stone wall." },
             { "label": "A bird in the hand is worth two in the bush.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["bird-in-hand"] } },
-            { "label": "Don't put all your eggs in one basket.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["eggs-one-basket"] } }
+            { "label": "Don't put all your eggs in one basket.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["eggs-one-basket"] } },
+            { "label": "Ask for a hint", "type": "hint", "puzzle": "mantar-armour" },
+            { "label": "Retreat to find more sayings", "destination": "market-street" }
           ]
         },
         {
           "when": { "flags": [{ "flag": "mantar-round-2" }], "flagsAbsent": ["mantar-round-3"] },
-          "art": { "src": "assets/scenes/retro/mantar-throne-semi-reclined-v3.png", "alt": "A semi-reclined olive-green throne with an extended footrest on a lava-surrounded island." },
-          "text": ["Mantar rises. “I've defeated every adventurer who has entered this castle. You're already beaten!”"],
+          "art": { "src": "assets/scenes/mantar-throne-2.png", "alt": "A concerned Mantar reclines on his throne above the lava." },
+          "text": ["Mantar rises. “I've defeated every adventurer except Jade. We don't discuss Jade. You're already beaten!”"],
           "choices": [
-            { "label": "Don't count your chickens before they hatch.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["count-chickens"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-3", "value": true }], "successText": "One of the pillars collapses. Mantar grips the throne for balance." },
             { "label": "All that glitters is not gold.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["all-that-glitters"] } },
-            { "label": "It's time you had a taste of your own medicine.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["own-medicine"] } }
+            { "label": "Don't count your chickens before they hatch.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["count-chickens"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-3", "value": true }], "successText": "One of the pillars collapses. Mantar grips the throne for balance." },
+            { "label": "It's time you had a taste of your own medicine.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["own-medicine"] } },
+            { "label": "Ask for a hint", "type": "hint", "puzzle": "mantar-boast" },
+            { "label": "Retreat to find more sayings", "destination": "market-street" }
           ]
         },
         {
           "when": { "flags": [{ "flag": "mantar-round-3" }], "flagsAbsent": ["mantar-round-4"] },
-          "art": { "src": "assets/scenes/retro/mantar-throne-semi-reclined-v3.png", "alt": "A semi-reclined olive-green throne with an extended footrest on a lava-surrounded island." },
+          "art": { "src": "assets/scenes/mantar-throne-3.png", "alt": "An alarmed Mantar reclines on his throne above the lava." },
           "text": ["Mantar points at a glowing crystal. “I've placed every ounce of my magical power into this crystal!”"],
           "choices": [
-            { "label": "Don't put all your eggs in one basket.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["eggs-one-basket"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-4", "value": true }], "successText": "The crystal cracks. The throne splits in two." },
             { "label": "Don't count your chickens before they hatch.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["count-chickens"] } },
-            { "label": "A bird in the hand is worth two in the bush.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["bird-in-hand"] } }
+            { "label": "A bird in the hand is worth two in the bush.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["bird-in-hand"] } },
+            { "label": "Don't put all your eggs in one basket.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["eggs-one-basket"] }, "effects": [{ "type": "set-flag", "flag": "mantar-round-4", "value": true }], "successText": "The crystal cracks. The throne splits in two." },
+            { "label": "Ask for a hint", "type": "hint", "puzzle": "mantar-crystal" },
+            { "label": "Retreat to find more sayings", "destination": "market-street" }
           ]
         },
         {
           "when": { "flags": [{ "flag": "mantar-round-4" }] },
-          "art": { "src": "assets/scenes/retro/mantar-throne-tipped-v2.png", "alt": "A tipped olive-green recliner throne with wheels visible beneath its main base, above the lava." },
+          "art": { "src": "assets/scenes/mantar-throne-3.png", "alt": "An alarmed Mantar reclines on his throne above the lava." },
           "text": ["Mantar staggers forward. “I shall destroy you with the very magic you have used against me!”"],
           "choices": [
-            { "label": "It's time you had a taste of your own medicine.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["own-medicine"] }, "destination": "mantar-lava-defeat", "successText": "Mantar sputters, then disappears in a puff of offended smoke." },
+            { "label": "It's time you had a taste of your own medicine.", "type": "boss-response", "correct": true, "showWhen": { "customs": ["own-medicine"] }, "destination": "mantar-lava-defeat", "successText": "Mantar sputters as his recliner tips backward." },
             { "label": "All that glitters is not gold.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["all-that-glitters"] } },
-            { "label": "Don't put all your eggs in one basket.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["eggs-one-basket"] } }
+            { "label": "Don't put all your eggs in one basket.", "type": "boss-response", "correct": false, "showWhen": { "customs": ["eggs-one-basket"] } },
+            { "label": "Ask for a hint", "type": "hint", "puzzle": "mantar-medicine" },
+            { "label": "Retreat to find more sayings", "destination": "market-street" }
           ]
         }
       ]
@@ -2145,12 +2324,12 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/mantar-lava-defeat.png",
-            "alt": "Makinas Mantar sinks waist-deep into lava beside his overturned recliner throne."
+            "src": "assets/scenes/mantar-throne-4.png",
+            "alt": "Mantar's boot soles stick up over the back of his tipped recliner."
           },
           "text": [
-            "Makinas Mantar’s recliner tips backward, its wheels waving briefly in the air. He lands in the lava with considerably less dignity than he began with.",
-            "The lava soaks halfway through his elaborate coat. He has just enough time to look surprised before the mysterious door clicks open."
+            "Makinas Mantar’s recliner tips backward, leaving only his boot soles visible over its edge.",
+            "There is a muffled complaint from behind the chair. Then the mysterious door clicks open."
           ],
           "choices": [
             {
@@ -2171,11 +2350,20 @@
             "alt": "Queen Freda and King Herbie enjoy tea at a wooden table before an overgrown garden."
           },
           "text": [
-            "Beyond the door, an old lady and an old man are enjoying a cup of tea beside a full-height glass door. Outside, an overgrown garden waits with the patience of a shrubbery.",
-            "The woman smiles. “I’m Freda Mary — Queen Freda.” The man puts down his cup. “And I’m Herbie J. You have saved the Queen.”",
-            "“Champion! Did I say princess, I meant queen. Well done. Now what you standing bone idle there for? Shape yourself! Go and sort that overgrown garden.”"
+            "Beyond the door, an old lady and an old man are finishing their tea beside a full-height glass door. Outside, an overgrown garden waits with the patience of a shrubbery.",
+            "The man puts down his knife and fork. “Freda,” he says, “that was the best meal I have ever tasted.”",
+            "“It was toast, Herbie,” says the woman.",
+            "She turns to you and smiles. “I’m Freda Mary. Queen Freda.”",
+            "“And I’m King Herbie J,” says the man. “You have saved the Queen.”",
+            "“Thirty-five years we’ve been sat here,” says Freda. “What kept you?”",
+            "Christian appears in the doorway behind you. Everyone looks at him.",
+            "“Champion!” says King Herbie. “Did I say princess, I meant queen. Well done. Now what you standing bone idle there for? Shape yourself! Go and sort that overgrown garden.”"
           ],
           "choices": [
+            {
+              "label": "See the original game art",
+              "destination": "original-manual-1"
+            },
             {
               "label": "Start again",
               "destination": "@restart"
@@ -2184,12 +2372,92 @@
         }
       ]
     },
+    "original-manual-1": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_1.jpeg", "alt": "Original manual: page 1 of 7" },
+        "text": ["Original manual: page 1 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-manual-2" }]
+      }]
+    },
+    "original-manual-2": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_2.jpeg", "alt": "Original manual: page 2 of 7" },
+        "text": ["Original manual: page 2 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-manual-3" }]
+      }]
+    },
+    "original-manual-3": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_3.jpeg", "alt": "Original manual: page 3 of 7" },
+        "text": ["Original manual: page 3 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-manual-4" }]
+      }]
+    },
+    "original-manual-4": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_4.jpeg", "alt": "Original manual: page 4 of 7" },
+        "text": ["Original manual: page 4 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-manual-5" }]
+      }]
+    },
+    "original-manual-5": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_5.jpeg", "alt": "Original manual: page 5 of 7" },
+        "text": ["Original manual: page 5 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-manual-6" }]
+      }]
+    },
+    "original-manual-6": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_6.jpeg", "alt": "Original manual: page 6 of 7" },
+        "text": ["Original manual: page 6 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-manual-7" }]
+      }]
+    },
+    "original-manual-7": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/manual_7.jpeg", "alt": "Original manual: page 7 of 7" },
+        "text": ["Original manual: page 7 of 7"],
+        "choices": [{ "label": "Next", "destination": "original-map" }]
+      }]
+    },
+    "original-map": {
+      "location": "",
+      "mapExits": false,
+      "gallery": true,
+      "variants": [{
+        "art": { "src": "assets/original-manual/map.jpeg", "alt": "Original map" },
+        "text": ["Original map"],
+        "choices": [{ "label": "Start again", "destination": "@restart" }]
+      }]
+    },
     "princess-tea": {
       "location": "10 Heath Lane",
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/rescue.png",
+            "src": "assets/scenes/heath-lane-open-door.png",
             "alt": "The open doorway of a house."
           },
           "text": [
@@ -2209,7 +2477,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/gates.png",
+            "src": "assets/scenes/city-gates.png",
             "alt": "A stone-walled city entrance with ornate golden gates."
           },
           "text": [
@@ -2237,7 +2505,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/old/low-street.png",
+            "src": "assets/scenes/low-street.png",
             "alt": "A cobbled street beside the town walls."
           },
           "text": [
@@ -2267,7 +2535,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/old/harbour-street.png",
+            "src": "assets/scenes/harbour-street.png",
             "alt": "A harbour with boats and ropes."
           },
           "text": [
@@ -2285,22 +2553,78 @@
         }
       ]
     },
-    "rugby-file": {
+    "rugby-ground": {
       "location": "Wigan Street",
       "worldLocation": "wigan-street",
       "variants": [
         {
+          "when": { "flags": [{ "flag": "file-found" }] },
           "art": {
-            "src": "assets/scenes/retro/wigan.png",
-            "alt": "A street near a rugby ground."
+            "src": "assets/scenes/wigan-street-rugby-ground.png",
+            "alt": "An empty Wigan rugby ground at sunset, with a muddy red-and-white rival scarf on the terrace floor."
           },
           "text": [
-            "You find Claire’s file beneath a rugby programme. It has survived the match better than the programme."
+            "The rugby ground is quiet in the evening, apart from the remains of a match: programmes, a flattened pie carton, and a muddy red-and-white scarf that appears to have lost an argument with the terraces.",
+            "A man on the touchline offers advice to an empty pitch. He has never played, but this has never stopped him.",
+            "Wigan has arranged the mess with the efficiency of a town that expects visitors, rivals, and occasionally a referee to leave disappointed."
+          ],
+          "choices": [
+            { "label": "Return to Wigan Street", "destination": "wigan-counter" }
+          ]
+        },
+        {
+          "when": { "flags": [{ "flag": "claire-file-missing" }] },
+          "art": {
+            "src": "assets/scenes/wigan-street-rugby-ground.png",
+            "alt": "An empty Wigan rugby ground at sunset, with a muddy red-and-white rival scarf on the terrace floor."
+          },
+          "text": [
+            "The rugby ground is quiet in the evening, apart from the remains of a match: programmes, a flattened pie carton, and a muddy red-and-white scarf that appears to have lost an argument with the terraces.",
+            "A man on the touchline offers advice to an empty pitch. He has never played, but this has never stopped him.",
+            "Wigan has arranged the mess with the efficiency of a town that expects visitors, rivals, and occasionally a referee to leave disappointed."
+          ],
+          "choices": [
+            { "label": "Search for Claire’s file", "destination": "rugby-file" },
+            { "label": "Return to Wigan Street", "destination": "wigan-counter" }
+          ]
+        },
+        {
+          "art": {
+            "src": "assets/scenes/wigan-street-rugby-ground.png",
+            "alt": "An empty Wigan rugby ground at sunset, with a muddy red-and-white rival scarf on the terrace floor."
+          },
+          "text": [
+            "The rugby ground is quiet in the evening, apart from the remains of a match: programmes, a flattened pie carton, and a muddy red-and-white scarf that appears to have lost an argument with the terraces.",
+            "A man on the touchline offers advice to an empty pitch. He has never played, but this has never stopped him.",
+            "Wigan has arranged the mess with the efficiency of a town that expects visitors, rivals, and occasionally a referee to leave disappointed."
+          ],
+          "choices": [
+            { "label": "Return to Wigan Street", "destination": "wigan-counter" }
+          ]
+        }
+      ]
+    },
+    "rugby-file": {
+      "location": "Wigan Street",
+      "worldLocation": "wigan-street",
+      "mapExits": false,
+      "variants": [
+        {
+          "art": {
+            "src": "assets/scenes/claire-rugby-file.png",
+            "alt": "Claire’s legal file on a table inside the rugby ground."
+          },
+          "text": [
+            "Claire’s legal file sits beneath a rugby programme, beside a lost-property box containing three single boots and a gumshield nobody will claim. The file has survived the match better than the programme."
           ],
           "choices": [
             {
-              "label": "Take the file to Claire",
-              "destination": "claire-chambers"
+              "label": "Pick up Claire’s file",
+              "destination": "rugby-ground",
+              "effects": [
+                { "type": "add-item", "item": "lost-legal-file" },
+                { "type": "set-flag", "flag": "file-found", "value": true }
+              ]
             }
           ]
         }
@@ -2309,7 +2633,43 @@
     "laura-art": {
       "location": "Laura’s Art Shop, High Street",
       "worldLocation": "high-street",
+      "onEnter": [
+        { "type": "set-flag", "flag": "laura-message", "value": true },
+        { "type": "learn-custom", "custom": "all-that-glitters" }
+      ],
       "variants": [
+        {
+          "when": {
+            "flags": [{ "flag": "claire-sent" }],
+            "itemsAbsent": ["laura-prism"]
+          },
+          "art": {
+            "src": "assets/scenes/laura-art-shop-prism-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a glass prism on the worktable."
+          },
+          "text": [
+            "Laura rubs gilt paint from a frame to reveal plain wood beneath. All that glitters is not gold, she says.",
+            "Laura paints at a tall easel between racks of brushes, sketchbooks, and canvases for sale. A paintbrush appears to be making decisions independently.",
+            "A small prism on the table glistens when the sunlight hits it."
+          ],
+          "choices": [
+            { "label": "Ask Laura how she got into art college", "destination": "laura-art-college-answer" },
+            {
+              "label": "Ask Laura about the missing Princess",
+              "destination": "laura-mystery-answer",
+              "showWhen": { "flagsAbsent": ["laura-mystery-asked"] },
+              "effects": [{ "type": "set-flag", "flag": "laura-mystery-asked", "value": true }]
+            },
+            { "label": "What is that on the table?", "destination": "laura-prism-answer", "showWhen": { "flagsAbsent": ["laura-prism-asked"] } },
+            {
+              "label": "Buy the prism for 50 gold",
+              "destination": "laura-art",
+              "requires": { "goldAtLeast": 50 },
+              "blockedHint": "Laura's prism costs 50 gold.",
+              "effects": [{ "type": "change-gold", "amount": -50 }, { "type": "add-item", "item": "laura-prism" }]
+            }
+          ]
+        },
         {
           "when": {
             "flags": [
@@ -2319,58 +2679,89 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/studio.png",
-            "alt": "Paints and an unfinished canvas in a studio."
+            "src": "assets/scenes/laura-art-shop-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a starship painting behind her."
           },
           "text": [
-            "Laura rubs gilt paint from a frame to reveal plain wood beneath. All that glitters is not gold, she says; especially if Mantar painted it himself.",
+            "Laura rubs gilt paint from a frame to reveal plain wood beneath. All that glitters is not gold, she says.",
             "Laura paints at a tall easel between racks of brushes, sketchbooks, and canvases for sale. A paintbrush appears to be making decisions independently.",
-            "“Where did you learn to do this?” “Art college.”",
-            "“How did you get into art college?” “The same old usual, boring, normal way you get in. Failed my exams and applied.”",
-            "“What do you want?” You explain. “Yes, good. Claire will tell you all about it.”"
+            {
+              "text": "A small prism on the table glistens when the sunlight hits it.",
+              "when": { "itemsAbsent": ["laura-prism"] }
+            }
           ],
           "choices": [
             {
-              "label": "Return to Claire with Laura’s message",
-              "destination": "high-street",
+              "label": "Ask Laura how she got into art college",
+              "destination": "laura-art-college-answer"
+            },
+            {
+              "label": "Ask Laura about the missing Princess",
+              "destination": "laura-mystery-answer",
+              "showWhen": { "flagsAbsent": ["laura-mystery-asked"] },
+              "effects": [{ "type": "set-flag", "flag": "laura-mystery-asked", "value": true }]
+            },
+            {
+              "label": "What is that on the table?",
+              "destination": "laura-prism-answer",
+              "showWhen": { "flagsAbsent": ["laura-prism-asked"], "itemsAbsent": ["laura-prism"] }
+            },
+            {
+              "label": "Buy the prism for 50 gold",
+              "destination": "laura-art",
+              "requires": { "goldAtLeast": 50 },
+              "showWhen": { "itemsAbsent": ["laura-prism"] },
+              "blockedHint": "Laura's prism costs 50 gold.",
               "effects": [
-                {
-                  "type": "set-flag",
-                  "flag": "laura-message",
-                  "value": true
-                },
-                {
-                  "type": "learn-custom",
-                  "custom": "all-that-glitters"
-                }
+                { "type": "change-gold", "amount": -50 },
+                { "type": "add-item", "item": "laura-prism" }
               ]
             }
           ]
         },
         {
+          "when": { "itemsAbsent": ["laura-prism"] },
           "art": {
-            "src": "assets/scenes/retro/studio.png",
-            "alt": "Paints and an unfinished canvas in a studio."
+            "src": "assets/scenes/laura-art-shop-prism-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a glass prism on the worktable."
           },
           "text": [
-            "Laura’s Art Shop is full of canvases, framed landscapes, paints, charcoal, and brushes. Laura works on a landscape at the easel while quietly judging the light.",
+            "Laura’s Art Shop is full of canvases, framed landscapes, paints, charcoal, and brushes. Laura works on a landscape at the easel while quietly judging the light. She rubs gilt paint from a frame to reveal plain wood beneath. ‘All that glitters is not gold,’ she says.",
             "‘I make art, sell art, and sell the equipment people use to discover that art is harder than it looks,’ she says.",
-            "“Where did you learn?” “Art college.”",
-            "“How did you get in?” “The same old usual, boring, normal way you get in. Failed my exams and applied.”",
-            "She suggests speaking to Claire on Wigan Street if you need help."
+            {
+              "text": "A small prism on the table glistens when the sunlight hits it.",
+              "when": { "itemsAbsent": ["laura-prism"] }
+            }
           ],
           "choices": [
             {
-              "label": "Buy Laura’s Claude glass for 5 gold",
+              "label": "Buy the prism for 50 gold",
               "destination": "laura-art",
-              "requires": { "goldAtLeast": 5 },
-              "showWhen": { "itemsAbsent": ["claude-glass"] },
-              "blockedHint": "Laura's Claude glass costs 5 gold.",
+              "requires": { "goldAtLeast": 50 },
+              "showWhen": { "itemsAbsent": ["laura-prism"] },
+              "blockedHint": "Laura's prism costs 50 gold.",
               "effects": [
-                { "type": "change-gold", "amount": -5 },
-                { "type": "add-item", "item": "claude-glass" }
+                { "type": "change-gold", "amount": -50 },
+                { "type": "add-item", "item": "laura-prism" }
               ]
             },
+            {
+              "label": "Return to High Street",
+              "destination": "high-street"
+            }
+          ]
+        }
+        ,
+        {
+          "art": {
+            "src": "assets/scenes/laura-art-shop-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a starship painting behind her."
+          },
+          "text": [
+            "Laura’s Art Shop is full of canvases, framed landscapes, paints, charcoal, and brushes. Laura works on a landscape at the easel while quietly judging the light. She rubs gilt paint from a frame to reveal plain wood beneath. ‘All that glitters is not gold,’ she says.",
+            "‘I make art, sell art, and sell the equipment people use to discover that art is harder than it looks,’ she says."
+          ],
+          "choices": [
             {
               "label": "Return to High Street",
               "destination": "high-street"
@@ -2392,11 +2783,12 @@
             ]
           },
           "art": {
-            "src": "assets/scenes/retro/pub.png",
-            "alt": "An upright piano beside a wall hook in a pub."
+            "src": "assets/scenes/becky-pub-piano-secured.png",
+            "alt": "An upright piano safely secured to the pub wall hooks with fishing rope."
           },
           "text": [
-            "Becky plays her safely secured piano, a glass of Château Talbot within reach. She smiles as you come in. ‘The piano hasn't attempted an escape since you fixed it.’"
+            "Becky plays her safely secured piano, a glass of Château Talbot within reach. She smiles as you come in. ‘The piano hasn't attempted an escape since we fixed it.’",
+            "‘A problem shared is a problem halved,’ she says. ‘Thanks for your help.’"
           ],
           "choices": [
             {
@@ -2407,8 +2799,8 @@
         },
         {
           "art": {
-            "src": "assets/scenes/retro/pub-becky.png",
-            "alt": "Becky playing the upright piano in the Dog and Partridge, with a glass and bottle of wine on top."
+            "src": "assets/scenes/becky-pub.png",
+            "alt": "Becky playing the upright piano in the Dog and Partridge, a bottle of Château Talbot on the piano."
           },
           "text": [
             "Inside, Becky finishes at the piano and takes a sip of Château Talbot. She catches your eye from the stool."
@@ -2432,21 +2824,17 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/pub-tipping-becky.png",
+            "src": "assets/scenes/becky-pub-tipping-piano.png",
             "alt": "Becky talks in the foreground while her upright piano tips behind her in the pub."
           },
           "text": [
-            "As you talk, the piano begins to roll gently towards a table. The landlord catches it before it can introduce itself to anyone's tea.",
-            "‘The wheel brake has broken,’ Becky says. The landlord points to a hook on the wall. ‘Has anyone got anything to secure it to that?’"
+            "As you talk, the piano begins to roll gently towards the fire.",
+            "‘The wheel brake has broken,’ Becky says. Then she points to a hook on the wall. ‘Has anyone got anything to secure it to that?’"
           ],
           "choices": [
             {
               "label": "See if you can help Becky with the piano",
               "destination": "becky-holding-piano"
-            },
-            {
-              "label": "Return to the Dog and Partridge",
-              "destination": "becky-pub"
             }
           ]
         }
@@ -2458,11 +2846,11 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/pub-becky-blocking-piano-v2.png",
+            "src": "assets/scenes/becky-pub-blocking-piano.png",
             "alt": "Becky sits between the fireplace and the falling piano, holding it back while drinking wine."
           },
           "text": [
-            "By the time you reach the piano, Becky is seated between it and the fire, holding it back with one hand and sipping her wine with the other.",
+            "By the time you reach the piano, Becky is seated between it and the fire, holding it back with one hand.",
             "‘It needs securing to those hooks,’ she says. ‘I can hold it, but I’d rather not make this my evening’s exercise.’"
           ],
           "choices": [
@@ -2476,6 +2864,7 @@
                 "heldItem": "fishing-rope"
               },
               "effects": [
+                { "type": "remove-item", "item": "fishing-rope" },
                 {
                   "type": "set-flag",
                   "flag": "becky-helped",
@@ -2520,19 +2909,23 @@
         },
         {
           "type": "learn-custom",
+          "custom": "a-problem-shared-is-a-problem-halved"
+        },
+        {
+          "type": "learn-custom",
           "custom": "own-medicine"
         }
       ],
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/pub-piano-secured.png",
+            "src": "assets/scenes/becky-pub-piano-secured.png",
             "alt": "An upright piano safely secured to three wall hooks with fishing rope."
           },
           "text": [
             "You secure the piano to the wall hook with the rope. Becky tests it gently. ‘Thank you. Now I can play without following it across the room.’",
             "‘I can play guitar too,’ Becky says. ‘Christian wouldn't go to his lesson, so I did.’ ‘Who is Christian?’ you ask. ‘My brother. He has a garage. He can help make things if you get stuck.’",
-            "The landlord lets go of the piano. ‘You went the extra mile to help,’ Becky says. ‘Go the extra mile: make that bit of extra effort when it matters. And for Mantar, perhaps it is time he had a taste of his own medicine.’ You note both sayings in your phrasebook."
+            "Becky lets go of the piano. ‘A problem shared is a problem halved. You went the extra mile to help,’ she says. ‘Go the extra mile: make that bit of extra effort when it matters. And for Mantar, it's time you had a taste of your own medicine, as you might say to him.’ You note the sayings in your phrasebook."
           ],
           "choices": [
             {
@@ -2546,10 +2939,11 @@
     "manchester-house": {
       "location": "The big house",
       "worldLocation": "manchester-road",
+      "onEnter": [{ "type": "learn-custom", "custom": "better-safe-than-sorry" }],
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/tea-table-ega.png",
+            "src": "assets/scenes/acton-manchester-tea-table.png",
             "alt": "A classic white teapot and cup of tea on a welcoming house table."
           },
           "text": [
@@ -2581,7 +2975,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/tea-table-ega.png",
+            "src": "assets/scenes/acton-manchester-tea-table.png",
             "alt": "A classic white teapot and cup of tea on a welcoming house table."
           },
           "text": [
@@ -2597,13 +2991,27 @@
         }
       ]
     },
+    "whisky-purchased": {
+      "location": "Booze stall",
+      "worldLocation": "market-street",
+      "variants": [
+        {
+          "art": { "src": "assets/scenes/market-street-booze-stall.png", "alt": "Bottles at a drinks stall." },
+          "text": ["You buy the whisky."],
+          "choices": [
+            { "label": "Continue shopping", "destination": "booze-stall" },
+            { "label": "Return to Market Street", "destination": "market-street" }
+          ]
+        }
+      ]
+    },
     "booze-stall": {
       "location": "Booze stall",
       "worldLocation": "market-street",
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/booze.png",
+            "src": "assets/scenes/market-street-booze-stall.png",
             "alt": "Bottles at a drinks stall."
           },
           "text": [
@@ -2612,7 +3020,7 @@
           "choices": [
             {
               "label": "Buy whisky for 20 gold",
-              "destination": "booze-stall",
+              "destination": "whisky-purchased",
               "requires": {
                 "goldAtLeast": 20
               },
@@ -2648,7 +3056,7 @@
                   }
                 ],
                 "flagsAbsent": [
-                  "rob-helped"
+                  "whisky-tasting-done"
                 ],
                 "itemsAbsent": [
                   "whisky"
@@ -2675,7 +3083,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/soap.png",
+            "src": "assets/scenes/market-street-soap-stall.png",
             "alt": "Bars of soap at a market stall."
           },
           "text": [
@@ -2691,7 +3099,8 @@
               "showWhen": {
                 "flagsAbsent": [
                   "soap-bought",
-                  "christian-goodwill"
+                  "christian-goodwill",
+                  "christian-has-mould"
                 ],
                 "itemsAbsent": [
                   "soap",
@@ -2726,7 +3135,8 @@
                   }
                 ],
                 "flagsAbsent": [
-                  "christian-goodwill"
+                  "christian-goodwill",
+                  "christian-has-mould"
                 ],
                 "itemsAbsent": [
                   "soap",
@@ -2752,11 +3162,13 @@
     "andy-impression": {
       "mapExits": false,
       "location": "Andy Street",
+      "mapContext": "andy-avenues",
+      "mapPosition": { "x": 590, "y": 335 },
       "worldLocation": "andy-street",
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/key-soap-barn-ega.png",
+            "src": "assets/scenes/andy-b-key-soap.png",
             "alt": "A spare key pressed into a bar of soap on a wooden table in Andy's barn."
           },
           "text": [
@@ -2778,7 +3190,7 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/market.png",
+            "src": "assets/scenes/market-street.png",
             "alt": "A market square with a stone tea-party sculpture."
           },
           "text": [
@@ -2795,8 +3207,8 @@
     },
     "rob-exit": {
       "location": "Rob's house", "worldLocation": "east-street",
-      "variants": [{ "art": { "src": "assets/scenes/mock/rob-door.svg", "alt": "A sign above Rob's front door." },
-        "text": ["At the door, you notice a little sign hanging above the frame. Rob waves goodbye from the table."],
+      "variants": [{ "art": { "src": "assets/scenes/rob-exit.png", "alt": "A sign above the door in Rob's house." },
+        "text": ["At the door, you notice a little sign hanging above the frame."],
         "choices": [
           { "label": "Read the sign above the door", "destination": "rob-sign" },
           { "label": "Leave for East Street", "destination": "east-street" }
@@ -2804,8 +3216,8 @@
     },
     "rob-sign": {
       "location": "Rob's house", "worldLocation": "east-street",
-      "variants": [{ "art": { "src": "assets/scenes/mock/rob-sign.svg", "alt": "A wooden sign with directions: left, straight, right." },
-        "text": ["First to the left, where the empty barrels lie,", "Then straight as an arrow beneath the open sky,", "Turn right at the end, and you'll find your prize."],
+      "variants": [{ "art": { "src": "assets/scenes/rob-exit.png", "alt": "A sign with directions hangs above the door in Rob's house." },
+        "text": ["First to the left, where the empty barrels lie,", "Then straight as an arrow beneath the open sky,", "Straight once more with the sun in your eyes,", "Turn right at the end, and you'll find your prize.", "In small print beneath the directions: ‘Rob accepts no liability for hills, goats or roundabouts. See Mark.’"],
         "choices": [{ "label": "Leave for East Street", "destination": "east-street" }, { "label": "Step back from the sign", "destination": "rob-exit" }] }]
     },
     "rob-evening": {
@@ -2814,17 +3226,146 @@
       "variants": [
         {
           "art": {
-            "src": "assets/scenes/retro/rob.png",
-            "alt": "Whisky bottles and glasses in a room."
+            "src": "assets/scenes/rob-successful-evening-ega.png",
+            "alt": "Rob’s room after a successful evening, with overturned furniture, empty whisky bottles, and a pinned note."
           },
           "text": [
-            "After a whisky evening, Rob considers the rescue. “If a job’s worth doing, it’s worth doing well. Check everything before you face Mantar.”",
-            "He teaches you the saying, quite carefully, twice."
+            "After the whisky tasting, Rob leaves a note on the wall and then retires somewhere quieter.",
+            "The note says: “Having rest after a successful evening. If a job’s worth doing, it’s worth doing well.”"
           ],
           "choices": [
             {
               "label": "Head for the door",
               "destination": "rob-exit"
+            }
+          ]
+        }
+      ]
+    },
+    "laura-art-college-answer": {
+      "location": "Laura’s Art Shop, High Street",
+      "worldLocation": "high-street",
+      "variants": [
+        {
+          "when": { "itemsAbsent": ["laura-prism"] },
+          "art": {
+            "src": "assets/scenes/laura-art-shop-prism-ega.png",
+            "alt": "Laura paints in her art shop, with a glass prism on the worktable."
+          },
+          "text": [
+            "“The same old usual, boring, normal way you get in. Failed my exams and applied.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Laura",
+              "destination": "laura-art",
+              "effects": [
+                { "type": "set-flag", "flag": "laura-art-college-asked", "value": true }
+              ]
+            }
+          ]
+        },
+        {
+          "art": {
+            "src": "assets/scenes/laura-art-shop-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a starship painting behind her."
+          },
+          "text": [
+            "“The same old usual, boring, normal way you get in. Failed my exams and applied.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Laura",
+              "destination": "laura-art",
+              "effects": [
+                { "type": "set-flag", "flag": "laura-art-college-asked", "value": true }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "laura-mystery-answer": {
+      "location": "Laura’s Art Shop, High Street",
+      "worldLocation": "high-street",
+      "variants": [
+        {
+          "when": { "itemsAbsent": ["laura-prism"] },
+          "art": {
+            "src": "assets/scenes/laura-art-shop-prism-ega.png",
+            "alt": "Laura paints in her art shop, with a glass prism on the worktable."
+          },
+          "text": [
+            "“Ah yes, and Claire will tell you about it.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Laura",
+              "destination": "laura-art",
+              "effects": [
+                { "type": "learn-custom", "custom": "all-that-glitters" }
+              ]
+            }
+          ]
+        },
+        {
+          "art": {
+            "src": "assets/scenes/laura-art-shop-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a starship painting behind her."
+          },
+          "text": [
+            "“Ah yes, and Claire will tell you about it.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Laura",
+              "destination": "laura-art",
+              "effects": [
+                { "type": "learn-custom", "custom": "all-that-glitters" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "laura-prism-answer": {
+      "location": "Laura’s Art Shop, High Street",
+      "worldLocation": "high-street",
+      "variants": [
+        {
+          "when": { "itemsAbsent": ["laura-prism"] },
+          "art": {
+            "src": "assets/scenes/laura-art-shop-prism-ega.png",
+            "alt": "Laura paints in her art shop, with a glass prism on the worktable."
+          },
+          "text": [
+            "Laura shrugs. “I don't know. My cousin Jade gave it to me in the pub.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Laura",
+              "destination": "laura-art",
+              "effects": [
+                { "type": "set-flag", "flag": "laura-prism-asked", "value": true }
+              ]
+            }
+          ]
+        },
+        {
+          "art": {
+            "src": "assets/scenes/laura-art-shop-ega.png",
+            "alt": "Laura paints in her stone-walled art shop, with a starship painting behind her."
+          },
+          "text": [
+            "Laura shrugs. “I don't know. My cousin Jade gave it to me in the pub.”"
+          ],
+          "choices": [
+            {
+              "label": "Continue talking to Laura",
+              "destination": "laura-art",
+              "effects": [
+                { "type": "set-flag", "flag": "laura-prism-asked", "value": true }
+              ]
             }
           ]
         }
