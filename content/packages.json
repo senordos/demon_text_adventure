@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "defaultPackage": "demon",
+  "packages": {
+    "demon": "../games/demon/manifest.json"
+  }
+}
